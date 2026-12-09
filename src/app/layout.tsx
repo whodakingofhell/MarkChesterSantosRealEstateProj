@@ -6,6 +6,7 @@ import { Navbar } from '@/components/Navbar';
 import { SessionTimeout } from '@/components/SessionTimeout';
 import { Chatbot } from '@/components/Chatbot';
 import { SiteFooter } from '@/components/SiteFooter';
+import { MotionObserver } from '@/components/MotionObserver';
 
 const serif = Cormorant_Garamond({
   subsets: ['latin'],
@@ -92,6 +93,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
+                document.documentElement.classList.add('js');
                 try {
                   var theme = localStorage.getItem('theme');
                   var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -110,6 +112,7 @@ export default function RootLayout({
           <Navbar />
           {children}
           <SiteFooter />
+          <MotionObserver />
           <Chatbot />
         </Providers>
       </body>

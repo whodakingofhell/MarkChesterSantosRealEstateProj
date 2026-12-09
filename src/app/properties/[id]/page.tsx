@@ -5,6 +5,8 @@ import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { useSession } from 'next-auth/react';
 import { ContactButtons } from '@/components/ContactButtons';
+import { Flyover3D } from '@/components/Flyover3D';
+import { PinEditor } from '@/components/PinEditor';
 
 interface Property {
   id: string;
@@ -21,6 +23,8 @@ interface Property {
   floorArea?: number;
   lotArea?: number;
   carGarage?: number;
+  latitude?: number | null;
+  longitude?: number | null;
   features: string;
   images: string;
   broker: {
@@ -336,6 +340,27 @@ export default function PropertyPage() {
                 </>
               )}
             </div>
+            {property.latitude != null && property.longitude != null && (
+              <section aria-labelledby="flyover-heading" className="border-t border-secondary-200 pt-8 dark:border-secondary-750">
+                <h2 id="flyover-heading" className="font-serif text-2xl text-ink dark:text-white mb-1">Look around in 3D</h2>
+                <p className="mb-4 text-sm text-secondary-600 dark:text-secondary-400">Drag to explore the neighborhood. The map may not show recent construction.</p>
+                <Flyover3D
+                  lat={property.latitude}
+                  lng={property.longitude}
+                  label={property.title}
+                  className="aspect-[16/10] w-full"
+                />
+              </section>
+            )}
+
+            {canEditImages && (
+              <PinEditor
+                propertyId={property.id}
+                latitude={property.latitude}
+                longitude={property.longitude}
+                onSaved={(lat, lng) => setProperty({ ...property, latitude: lat, longitude: lng })}
+              />
+            )}
           </div>
 
           <div className="lg:col-span-1">

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
+import { Tilt } from '@/components/Tilt';
 
 const PROPERTY_TYPES = [
   { value: '', label: 'All Types' },
@@ -297,13 +298,15 @@ export default function PropertiesPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-            {properties.map((property) => (
+            {properties.map((property, i) => (
               <Link
                 key={property.id}
+                data-reveal="image"
+                style={{ ['--reveal-delay' as string]: `${(i % 3) * 80}ms` }}
                 href={`/properties/${property.id}`}
                 className="group block"
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-secondary-100 dark:bg-secondary-800">
+                <Tilt><div className="relative aspect-[4/3] overflow-hidden bg-secondary-100 dark:bg-secondary-800">
                   <img
                     src={getImageSrc(property)}
                     alt={property.title}
@@ -320,7 +323,7 @@ export default function PropertiesPage() {
                       {property.status}
                     </span>
                   </div>
-                </div>
+                </div></Tilt>
                 <div className="pt-4">
                   <h3 className="font-serif text-2xl leading-tight text-ink dark:text-white mb-1 line-clamp-1">{property.title}</h3>
                   <p className="text-secondary-500 dark:text-secondary-400 text-sm mb-2 flex items-center gap-1">
