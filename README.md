@@ -266,16 +266,7 @@ Additional protections:
 
 ## Test Accounts
 
-After running the seed script, the following accounts are available:
-
-| Role | Email | Password | Description |
-|------|-------|----------|-------------|
-| **Client** | `maria@test.com` | `Test@2026!` | Test client (Maria Santos) |
-| **Client** | `juan@test.com` | `Test@2026!` | Test client (Juan Dela Cruz) |
-| **Appraiser** | `roberto@test.com` | `Test@2026!` | Test appraiser (Roberto Reyes) |
-| **Admin** | `admin@philippineskyland.com` | `Admin@2026!` | Administrator account |
-
-> **Note:** These are test credentials. Change all passwords before production deployment.
+`node prisma/seed-test-accounts.js` creates local test accounts (client, appraiser, admin). It needs `SEED_TEST_PASSWORD` and `SEED_ADMIN_PASSWORD` set in your environment. Never commit real logins or passwords to this repo, and don't run the test seed against production.
 
 ---
 
