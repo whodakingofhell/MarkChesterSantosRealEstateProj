@@ -109,7 +109,9 @@ function LoginForm() {
       }
 
       if (result?.url) {
-        window.location.href = result.url;
+        // Stay on the current host (preview aliases differ from the auth base URL).
+        const target = new URL(result.url, window.location.origin);
+        window.location.href = target.pathname.startsWith('/') && !target.pathname.startsWith('//') ? target.pathname + target.search : '/dashboard';
       } else {
         window.location.href = '/dashboard';
       }
