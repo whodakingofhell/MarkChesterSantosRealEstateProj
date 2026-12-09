@@ -110,7 +110,7 @@ export default function Home() {
           {typeTiles.map((t) => (
             <li key={t.type}>
               <Link href={`/properties?type=${t.type}`} className="group block">
-                <ExampleImage photo={t.photo} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="aspect-[3/4]" imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+                <ExampleImage linkCredit={false} photo={t.photo} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="aspect-[3/4]" imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
                 <h3 className="mt-4 font-serif text-2xl text-ink dark:text-white">{t.label}</h3>
                 <p className="mt-1 text-sm text-secondary-600 dark:text-secondary-400">{t.line}</p>
               </Link>

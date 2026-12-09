@@ -8,10 +8,12 @@ interface Props {
   className?: string;
   imgClassName?: string;
   captionPosition?: 'left' | 'right';
+  /** Set false when the image sits inside another link (no nested anchors). */
+  linkCredit?: boolean;
 }
 
 /** Licensed example photo with a permanent "Example photo" credit caption. */
-export function ExampleImage({ photo, sizes, priority, className = '', imgClassName = '', captionPosition = 'left' }: Props) {
+export function ExampleImage({ photo, sizes, priority, className = '', imgClassName = '', captionPosition = 'left', linkCredit = true }: Props) {
   return (
     <figure className={`relative overflow-hidden bg-secondary-200 dark:bg-secondary-800 ${className}`}>
       <Image
@@ -26,9 +28,13 @@ export function ExampleImage({ photo, sizes, priority, className = '', imgClassN
         className={`absolute bottom-2 ${captionPosition === 'left' ? 'left-2' : 'right-2'} z-10 bg-ink/70 px-2 py-1 text-[11px] leading-none text-ivory`}
       >
         Example photo by{' '}
-        <a href={creditHref(photo)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-primary-200">
-          {photo.photographer}
-        </a>
+        {linkCredit ? (
+          <a href={creditHref(photo)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-primary-200">
+            {photo.photographer}
+          </a>
+        ) : (
+          photo.photographer
+        )}
         , Unsplash
       </figcaption>
     </figure>
