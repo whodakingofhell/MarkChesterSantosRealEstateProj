@@ -184,7 +184,7 @@ When reporting bugs, please include:
 
 ## Security Vulnerabilities
 
-If you discover a security vulnerability, **do not** open a public issue. Instead, email [nelsonaczon@gmail.com](mailto:nelsonaczon@gmail.com) with:
+If you discover a security vulnerability, **do not** open a public issue. Instead, email [demo-broker@example.com](mailto:demo-broker@example.com) with:
 
 - Description of the vulnerability
 - Steps to reproduce
@@ -197,10 +197,8 @@ You will receive a response within 48 hours.
 
 ## Questions?
 
-Contact Nelson Aczon:
-- **Email:** nelsonaczon@gmail.com
-- **Globe:** +63 917 472 2107
-- **Smart:** +63 960 477 4147
+Questions about this demo:
+- **Email:** demo-broker@example.com
 
 ---
 

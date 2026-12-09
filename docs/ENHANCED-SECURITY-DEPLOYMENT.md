@@ -1,5 +1,5 @@
 # Enhanced Security & Deployment Guide
-## Nelson Aczon License Broker & Appraiser Platform
+## Skyland Homes demo
 
 **Document ID:** ENHANCED-001  
 **Version:** 1.0  
@@ -227,7 +227,7 @@ if (signature verification fails) reject;
 #### Step 1: Build the Application
 ```powershell
 # On development machine
-cd "C:\Users\My PC\OneDrive\Desktop\Nelson Aczon License Broker and Appraiser"
+cd "C:\Users\My PC\OneDrive\Desktop\skyland"
 npm install
 npm run build
 ```
@@ -447,7 +447,7 @@ npm install -g iisnode
 
 ### 7.1 Elevator Pitch (30 seconds)
 
-> "Stop losing clients because you missed a license renewal. Stop wasting hours on paperwork that should take minutes. Nelson Aczon's License Broker Platform is the all-in-one system that automates your license management, streamlines your appraisal workflow, and keeps you compliant 24/7. It's like having a full-time compliance officer, a personal assistant, and a business manager—all in your pocket. Join 500+ brokers who never miss a deadline again."
+> "Stop losing clients because you missed a license renewal. Stop wasting hours on paperwork that should take minutes. Skyland Homes is the all-in-one system that automates your license management, streamlines your appraisal workflow, and keeps you compliant 24/7. It's like having a full-time compliance officer, a personal assistant, and a business manager—all in your pocket. Join 500+ brokers who never miss a deadline again."
 
 ### 7.2 Detailed Pitch
 
@@ -455,7 +455,7 @@ npm install -g iisnode
 > "As a licensed broker or appraiser, you're drowning in paperwork. License renewals slip through the cracks. Appraisal orders pile up. Compliance reports take hours. You're losing clients to competitors who respond faster, and you're risking fines for missed deadlines. You need a system that works as hard as you do."
 
 #### The Solution
-> "Nelson Aczon's License Broker Platform is the enterprise-grade system that automates everything. Track all your licenses in one dashboard. Get automatic reminders before renewals. Manage appraisal orders from start to finish. Generate reports in minutes, not hours. Stay compliant without lifting a finger."
+> "Skyland Homes is the enterprise-grade system that automates everything. Track all your licenses in one dashboard. Get automatic reminders before renewals. Manage appraisal orders from start to finish. Generate reports in minutes, not hours. Stay compliant without lifting a finger."
 
 #### The Difference
 > "Unlike other tools that do one thing, we do it all. License management. Appraisal workflows. Client CRM. Compliance monitoring. Document management. All integrated. All automated. All in one place. And because it's multi-tenant SaaS, you get enterprise-grade security and reliability without the enterprise price tag."
@@ -491,7 +491,7 @@ npm install -g iisnode
 
 #### One-Page Summary
 ```
-NELSON ACZON LICENSE BROKER PLATFORM
+SKYLAND HOMES (PORTFOLIO DEMO)
 The All-in-One Solution for Licensed Real Estate Professionals
 
 ✓ License Management - Track, verify, renew automatically

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { getAllBlogPosts } from '@/lib/blog';
 
 export const metadata: Metadata = {
-  title: 'Blog - Philippine Skyland',
+  title: 'Blog - Skyland Homes',
   description: 'Real estate tips, guides, and market insights for Philippine property buyers and investors.',
 };
 

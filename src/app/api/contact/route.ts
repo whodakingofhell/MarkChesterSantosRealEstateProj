@@ -24,7 +24,7 @@ export async function POST(request: NextRequest) {
     
     const data = validation.data;
     
-    const professionalEmail = process.env.SMTP_USER || 'nelsonaczon@gmail.com';
+    const professionalEmail = process.env.SMTP_USER || 'chesrakzxc@gmail.com';
     
     const emailSent = await sendContactNotification(
       professionalEmail,

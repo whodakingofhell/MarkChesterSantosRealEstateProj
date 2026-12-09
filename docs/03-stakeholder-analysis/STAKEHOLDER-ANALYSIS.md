@@ -1,5 +1,5 @@
 # Deliverable 3: Stakeholder Analysis
-## Nelson Aczon License Broker & Appraiser Platform
+## Skyland Homes demo
 
 **Document ID:** SA-001  
 **Version:** 1.0  
@@ -15,7 +15,7 @@
 
 | Stakeholder | Role | Interest | Influence | Priority |
 |-------------|------|----------|-----------|----------|
-| **Project Sponsor** | Nelson Aczon | Strategic direction | High | Critical |
+| **Project Sponsor** | the project owner | Strategic direction | High | Critical |
 | **Executive Team** | C-Suite | Business outcomes | High | Critical |
 | **Product Management** | Product Owners | Feature prioritization | High | High |
 | **Engineering Team** | Developers, Architects | Technical implementation | High | High |
@@ -85,7 +85,7 @@
 
 ## 3. Detailed Stakeholder Profiles
 
-### 3.1 Project Sponsor (Nelson Aczon)
+### 3.1 Project Sponsor (the project owner)
 
 | Attribute | Details |
 |-----------|---------|

@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 const envSchema = z.object({
   NEXT_PUBLIC_APP_URL: z.string().url().default('http://localhost:3000'),
-  NEXT_PUBLIC_APP_NAME: z.string().min(1).default('Philippine Skyland'),
+  NEXT_PUBLIC_APP_NAME: z.string().min(1).default('Skyland Homes'),
   NEXT_PUBLIC_APP_VERSION: z.string().min(1).default('1.0.0'),
   DATABASE_URL: z.string().min(1),
   NEXTAUTH_SECRET: z.string().min(16),
@@ -11,9 +11,9 @@ const envSchema = z.object({
   JWT_EXPIRES_IN: z.string().min(1).default('7d'),
   SMTP_HOST: z.string().min(1).default('smtp.gmail.com'),
   SMTP_PORT: z.coerce.number().int().positive().default(587),
-  SMTP_USER: z.string().default('nelsonaczon@gmail.com'),
+  SMTP_USER: z.string().default('chesrakzxc@gmail.com'),
   SMTP_PASS: z.string().default('not-configured'),
-  SMTP_FROM: z.string().min(1).default('Philippine Skyland <nelsonaczon@gmail.com>'),
+  SMTP_FROM: z.string().min(1).default('Skyland Homes <chesrakzxc@gmail.com>'),
   STORAGE_TYPE: z.enum(['local', 's3', 'minio']).default('local'),
   STORAGE_BUCKET: z.string().min(1).default('uploads'),
   STORAGE_ACCESS_KEY: z.string().default('dev'),

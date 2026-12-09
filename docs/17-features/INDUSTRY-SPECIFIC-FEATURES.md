@@ -1,5 +1,5 @@
 # Industry-Specific Features
-## Nelson Aczon License Broker & Appraiser Platform
+## Skyland Homes demo
 
 **Document ID:** FEAT-INDUSTRY-001  
 **Version:** 1.0  

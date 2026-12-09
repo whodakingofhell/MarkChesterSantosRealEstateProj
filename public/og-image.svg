@@ -43,13 +43,13 @@
   
   <!-- Text content -->
   <text x="600" y="180" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="bold" fill="white">
-    Philippine Skyland
+    Skyland Homes
   </text>
   <text x="600" y="230" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#bae6fd">
-    MGT and DEVT OPC (PPSMDO)
+    Real estate portfolio demo
   </text>
   <text x="600" y="270" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#e0f2fe">
-    Licensed Real Estate Broker and Appraiser
+    by Mark Chester Santos
   </text>
   
   <!-- Divider -->
@@ -57,7 +57,7 @@
   
   <!-- Contact info -->
   <text x="600" y="565" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#bae6fd">
-    Globe: +63 917 472 2107 | Smart: +63 960 477 4147 | nelsonaczon@gmail.com
+    Listings and photos are examples
   </text>
   <text x="600" y="600" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#7dd3fc">
     philippine-skyland.vercel.app

@@ -25,46 +25,11 @@ export default function Home() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             '@context': 'https://schema.org',
-            '@type': 'RealEstateAgent',
-            name: 'Philippine Skyland MGT and DEVT OPC (PPSMDO)',
-            description: 'PRC-licensed real estate broker and appraiser. Homes, lots and commercial property across the Philippines.',
+            '@type': 'WebSite',
+            name: 'Skyland Homes',
+            description: 'Portfolio demo of a Philippine property listing and appraisal platform.',
             url: 'https://philippine-skyland.vercel.app',
-            telephone: '+639174722107',
-            email: 'nelsonaczon@gmail.com',
-            address: {
-              '@type': 'PostalAddress',
-              addressCountry: 'PH',
-            },
-            areaServed: {
-              '@type': 'Country',
-              name: 'Philippines',
-            },
-            hasOfferCatalog: {
-              '@type': 'OfferCatalog',
-              name: 'Real Estate Services',
-              itemListElement: [
-                {
-                  '@type': 'Offer',
-                  itemOffered: {
-                    '@type': 'Service',
-                    name: 'Property Brokerage',
-                    description: 'Licensed real estate brokerage services for buying, selling, and leasing properties in the Philippines.',
-                  },
-                },
-                {
-                  '@type': 'Offer',
-                  itemOffered: {
-                    '@type': 'Service',
-                    name: 'Property Appraisal',
-                    description: 'Professional property appraisal and valuation services by PRC-licensed appraisers.',
-                  },
-                },
-              ],
-            },
-            founder: {
-              '@type': 'Person',
-              name: 'Nelson Aczon',
-            },
+            creator: { '@type': 'Person', name: 'Mark Chester Santos', url: 'https://mcs-portfolio.vercel.app' },
           }),
         }}
       />
@@ -82,7 +47,7 @@ export default function Home() {
             Find the home you&apos;ll want to stay in
           </h1>
           <p className="mx-auto mt-6 max-w-[60ch] text-base leading-relaxed text-secondary-600 sm:text-lg dark:text-secondary-300">
-            Houses, condos, lots and beachfront across the Philippines, listed by PRC-licensed brokers. Want to be sure the price is right? Our licensed appraiser can value it before you commit.
+            Houses, condos, lots and beachfront across the Philippines, with filters that get you to a shortlist fast. This is a portfolio demo, so the listings are examples.
           </p>
 
           <form action="/properties" method="get" role="search" data-reveal className="mx-auto mt-10 grid max-w-3xl grid-cols-1 border border-secondary-300 bg-white text-left sm:grid-cols-[minmax(0,1fr)_minmax(0,13rem)_auto] dark:border-secondary-700 dark:bg-secondary-900">
@@ -176,7 +141,7 @@ export default function Home() {
           <div className="max-w-xl px-6 py-16 sm:px-12 lg:px-16">
             <h2 id="appraisal-heading" data-reveal className="font-serif text-4xl leading-tight sm:text-5xl">Know what it&apos;s worth before you sign</h2>
             <p className="mt-6 leading-relaxed text-secondary-300">
-              Selling, buying, settling an estate or applying for a loan? A PRC-licensed appraiser inspects the property and writes up a market value you can show a bank or a buyer.
+              Selling, buying, settling an estate or applying for a loan? The platform tracks appraisal requests from inspection to final report, so a buyer or bank gets a clear market value.
             </p>
             <dl className="mt-10 grid grid-cols-1 gap-6 border-t border-white/15 pt-8 sm:grid-cols-3">
               <div><dt className="font-serif text-xl">Residential</dt><dd className="mt-1 text-sm text-secondary-400">Houses, condos, townhouses</dd></div>
@@ -184,26 +149,26 @@ export default function Home() {
               <div><dt className="font-serif text-xl">Commercial</dt><dd className="mt-1 text-sm text-secondary-400">Retail, office, mixed use</dd></div>
             </dl>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <Link href="/profile/nelson-aczon" className="inline-flex items-center justify-center bg-ivory px-6 py-3 text-sm font-medium tracking-wide text-ink transition-colors hover:bg-primary-200">Request an appraisal</Link>
-              <a href="tel:+639174722107" className="inline-flex items-center justify-center border border-ivory/60 px-6 py-3 text-sm font-medium tracking-wide transition-colors hover:bg-ivory hover:text-ink">Call +63 917 472 2107</a>
+              <a href="mailto:chesrakzxc@gmail.com?subject=Skyland%20Homes%20demo" className="inline-flex items-center justify-center bg-ivory px-6 py-3 text-sm font-medium tracking-wide text-ink transition-colors hover:bg-primary-200">Ask about this demo</a>
+              <Link href="/properties" className="inline-flex items-center justify-center border border-ivory/60 px-6 py-3 text-sm font-medium tracking-wide transition-colors hover:bg-ivory hover:text-ink">Browse listings</Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Broker */}
+      {/* About the demo */}
       <section aria-labelledby="broker-heading" className="wrap grid gap-10 py-20 sm:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <h2 id="broker-heading" data-reveal className="font-serif text-4xl text-ink sm:text-5xl dark:text-white">Work directly with the broker</h2>
+        <h2 id="broker-heading" data-reveal className="font-serif text-4xl text-ink sm:text-5xl dark:text-white">About this demo</h2>
         <div className="max-w-[62ch]">
           <p className="text-lg leading-relaxed text-secondary-700 dark:text-secondary-300">
-            Nelson Aczon leads Philippine Skyland as a PRC-licensed real estate broker and appraiser. Reach him directly by phone or email, or send a message through his profile and he&apos;ll get back to you.
+            I built Skyland Homes to show a full property platform end to end: search and filters, broker profiles, deal tracking, appraisals, sign-in and a 3D neighborhood view. The listings, photos and broker profile are examples.
           </p>
           <ul className="mt-8 divide-y divide-secondary-200 border-y border-secondary-200 text-sm dark:divide-secondary-750 dark:border-secondary-750">
-            <li className="flex justify-between gap-4 py-4"><span className="text-secondary-500">Globe</span><a className="text-ink hover:text-primary-700 dark:text-white" href="tel:+639174722107">+63 917 472 2107</a></li>
-            <li className="flex justify-between gap-4 py-4"><span className="text-secondary-500">Smart</span><a className="text-ink hover:text-primary-700 dark:text-white" href="tel:+639604774147">+63 960 477 4147</a></li>
-            <li className="flex justify-between gap-4 py-4"><span className="text-secondary-500">Email</span><a className="text-ink hover:text-primary-700 dark:text-white" href="mailto:nelsonaczon@gmail.com">nelsonaczon@gmail.com</a></li>
+            <li className="flex justify-between gap-4 py-4"><span className="text-secondary-500">Built by</span><a className="text-ink hover:text-primary-700 dark:text-white" href="https://mcs-portfolio.vercel.app">Mark Chester Santos</a></li>
+            <li className="flex justify-between gap-4 py-4"><span className="text-secondary-500">Email</span><a className="text-ink hover:text-primary-700 dark:text-white" href="mailto:chesrakzxc@gmail.com">chesrakzxc@gmail.com</a></li>
+            <li className="flex justify-between gap-4 py-4"><span className="text-secondary-500">Stack</span><span className="text-ink dark:text-white">Next.js, TypeScript, PostgreSQL, Prisma</span></li>
           </ul>
-          <div className="mt-8"><Link href="/profile/nelson-aczon" className="btn-primary">Send a message</Link></div>
+          <div className="mt-8"><a href="mailto:chesrakzxc@gmail.com?subject=Skyland%20Homes%20demo" className="btn-primary">Send me a message</a></div>
         </div>
       </section>
     </main>

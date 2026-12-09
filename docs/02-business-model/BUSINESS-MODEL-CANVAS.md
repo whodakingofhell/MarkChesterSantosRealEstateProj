@@ -1,5 +1,5 @@
 # Deliverable 2: Business Model Canvas
-## Nelson Aczon License Broker & Appraiser Platform
+## Skyland Homes demo
 
 **Document ID:** BMC-001  
 **Version:** 1.0  

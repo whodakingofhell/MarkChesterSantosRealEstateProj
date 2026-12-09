@@ -1,11 +1,9 @@
 @echo off
-title Philippine Skyland - Starting...
+title Skyland Homes - Starting...
 echo.
 echo ============================================
-echo   Philippine Skyland MGT and DEVT OPC
-echo   (PPSMDO) - Licensed Real Estate
-echo   Broker and Appraiser
-echo   Nelson Aczon
+echo   Skyland Homes
+echo   Portfolio demo by Mark Chester Santos
 echo ============================================
 echo.
 

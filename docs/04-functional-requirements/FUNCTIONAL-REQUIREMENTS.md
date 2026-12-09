@@ -1,5 +1,5 @@
 # Deliverable 4: Functional Requirements
-## Nelson Aczon License Broker & Appraiser Platform
+## Skyland Homes demo
 
 **Document ID:** FR-001  
 **Version:** 1.0  
@@ -12,7 +12,7 @@
 ## 1. Document Overview
 
 ### 1.1 Purpose
-This document defines the functional requirements for the Nelson Aczon License Broker & Appraiser Platform. It specifies what the system must do to meet business objectives and user needs.
+This document defines the functional requirements for the Skyland Homes demo. It specifies what the system must do to meet business objectives and user needs.
 
 ### 1.2 Scope
 - License Management System

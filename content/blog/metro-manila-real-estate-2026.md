@@ -2,7 +2,7 @@
 title: "Metro Manila Real Estate Market Guide 2026"
 slug: "metro-manila-real-estate-2026"
 date: "2026-07-23"
-author: "Nelson Aczon"
+author: "Skyland Homes (example article)"
 category: "Market Guide"
 description: "Complete guide to the Metro Manila real estate market in 2026. Learn about property prices, investment opportunities, and the best areas to buy."
 keywords: ["Metro Manila real estate", "Philippine property market", "real estate investment Manila", "property prices 2026"]
@@ -60,4 +60,3 @@ Metro Manila remains the economic heart of the Philippines, with property values
 
 The Metro Manila real estate market in 2026 offers something for every budget. Whether you're a first-time buyer or a seasoned investor, working with a licensed broker ensures you make informed decisions.
 
-*Contact Nelson Aczon at +63 917 472 2107 for personalized property consultation.*

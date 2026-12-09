@@ -1,5 +1,5 @@
 # Deliverable 17-20: API, Authentication, Authorization & Security
-## Nelson Aczon License Broker & Appraiser Platform
+## Skyland Homes demo
 
 **Document ID:** SEC-001  
 **Version:** 1.0  
@@ -12,7 +12,7 @@
 ## 1. Document Overview
 
 ### 1.1 Purpose
-This document defines the API specification, authentication design, authorization matrix (RBAC), and security threat model for the Nelson Aczon License Broker & Appraiser Platform.
+This document defines the API specification, authentication design, authorization matrix (RBAC), and security threat model for the Skyland Homes demo.
 
 ### 1.2 Scope
 - RESTful API Specification

@@ -1,5 +1,5 @@
 # Deliverable 1: Vision & Mission Statement
-## Nelson Aczon License Broker & Appraiser Platform
+## Skyland Homes demo
 
 **Document ID:** VISION-001  
 **Version:** 1.0  

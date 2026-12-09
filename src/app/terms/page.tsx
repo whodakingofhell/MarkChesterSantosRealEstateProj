@@ -1,8 +1,8 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | Philippine Skyland MGT and DEVT OPC (PPSMDO)',
-  description: 'Terms of Service for Philippine Skyland MGT and DEVT OPC (PPSMDO)',
+  title: 'Terms of Service | Skyland Homes',
+  description: 'Terms of Service for Skyland Homes',
 };
 
 export default function TermsPage() {
@@ -19,7 +19,7 @@ export default function TermsPage() {
               1. Acceptance of Terms
             </h2>
             <p className="text-secondary-600">
-              By accessing or using Philippine Skyland MGT and DEVT OPC (PPSMDO), you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our platform.
+              By accessing or using Skyland Homes, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our platform.
             </p>
           </section>
           
@@ -28,7 +28,7 @@ export default function TermsPage() {
               2. Description of Services
             </h2>
             <p className="text-secondary-600">
-              Philippine Skyland MGT and DEVT OPC (PPSMDO) provides a platform for licensed real estate brokers, appraisers, and clients to connect, manage properties, process transactions, and conduct appraisals. Our services include:
+              Skyland Homes provides a platform for licensed real estate brokers, appraisers, and clients to connect, manage properties, process transactions, and conduct appraisals. Our services include:
             </p>
             <ul className="list-disc list-inside text-secondary-600 space-y-2 mt-3">
               <li>Professional profile management</li>
@@ -77,7 +77,7 @@ export default function TermsPage() {
               5. Intellectual Property
             </h2>
             <p className="text-secondary-600">
-              All content on Philippine Skyland MGT and DEVT OPC (PPSMDO), including text, graphics, logos, and software, is the property of Philippine Skyland or its content suppliers and is protected by intellectual property laws.
+              All content on Skyland Homes, including text, graphics, logos, and software, is the property of Skyland Homes or its content suppliers and is protected by intellectual property laws.
             </p>
           </section>
           
@@ -86,7 +86,7 @@ export default function TermsPage() {
               6. Limitation of Liability
             </h2>
             <p className="text-secondary-600">
-              Philippine Skyland MGT and DEVT OPC (PPSMDO) is not liable for:
+              Skyland Homes is not liable for:
             </p>
             <ul className="list-disc list-inside text-secondary-600 space-y-2 mt-3">
               <li>Any indirect, incidental, or consequential damages</li>
@@ -122,9 +122,7 @@ export default function TermsPage() {
               For questions about these Terms of Service, please contact us at:
             </p>
             <p className="text-secondary-600 mt-2">
-              Globe: +63 917 472 2107<br />
-              Smart: +63 960 477 4147<br />
-              Email: nelsonaczon@gmail.com
+              Email: chesrakzxc@gmail.com
             </p>
           </section>
           

@@ -1,4 +1,4 @@
-# Philippine Skyland - MGT and DEVT OPC (PPSMDO)
+# Skyland Homes
 
 <!-- Logo placeholder: replace with your actual logo -->
 <!-- ![Philippine Skyland Logo](public/images/logo.png) -->
@@ -144,7 +144,7 @@ Copy `.env.example` to `.env.local` and fill in your values:
 NALBAP-App/
 ├── prisma/
 │   ├── schema.prisma          # Database schema (13 models)
-│   ├── seed-production.js     # Production seed (Nelson Aczon account)
+│   ├── seed-production.js     # Production seed (demo broker account)
 │   └── seed-test-accounts.js  # Test accounts (Client, Appraiser, Admin)
 ├── public/                    # Static assets
 ├── scripts/                   # Shell scripts (backup, restore)
@@ -270,7 +270,6 @@ After running the seed script, the following accounts are available:
 
 | Role | Email | Password | Description |
 |------|-------|----------|-------------|
-| **Broker** | `nelsonaczon@gmail.com` | `Nelson@2026!` | Primary broker account (Nelson Aczon) |
 | **Client** | `maria@test.com` | `Test@2026!` | Test client (Maria Santos) |
 | **Client** | `juan@test.com` | `Test@2026!` | Test client (Juan Dela Cruz) |
 | **Appraiser** | `roberto@test.com` | `Test@2026!` | Test appraiser (Roberto Reyes) |
@@ -339,7 +338,7 @@ node prisma/seed-production.js
 
 ## License
 
-This is proprietary software. All rights reserved by **Philippine Skyland MGT and DEVT OPC (PPSMDO)**.
+This is proprietary software. All rights reserved by **Mark Chester Santos**.
 
 Unauthorized copying, modification, distribution, or use of this software is strictly prohibited without explicit written permission from the owner.
 
@@ -347,13 +346,9 @@ Unauthorized copying, modification, distribution, or use of this software is str
 
 ## Contact
 
-**Nelson Aczon** — Licensed Real Estate Broker and Appraiser
+Skyland Homes is a portfolio demo built by **Mark Chester Santos** ([mcs-portfolio.vercel.app](https://mcs-portfolio.vercel.app)). Listings, profiles and photos are examples.
 
-| Channel | Details |
-|---------|---------|
-| **Globe** | +63 917 472 2107 |
-| **Smart** | +63 960 477 4147 |
-| **Email** | nelsonaczon@gmail.com |
+Email: chesrakzxc@gmail.com
 
 ---
 

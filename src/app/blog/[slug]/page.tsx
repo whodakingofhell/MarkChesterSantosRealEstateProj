@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return { title: 'Not Found' };
 
   return {
-    title: `${post.title} - Philippine Skyland`,
+    title: `${post.title} - Skyland Homes`,
     description: post.description,
     keywords: post.keywords,
     openGraph: {
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: 'article',
       publishedTime: post.date,
       authors: [post.author],
-      siteName: 'Philippine Skyland',
+      siteName: 'Skyland Homes',
     },
   };
 }
@@ -48,7 +48,7 @@ export default async function BlogPostPage({ params }: Props) {
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Philippine Skyland MGT and DEVT OPC',
+      name: 'Skyland Homes',
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
@@ -117,7 +117,7 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
             <div>
               <p className="text-sm font-medium text-secondary-900 dark:text-white">{post.author}</p>
-              <p className="text-xs text-secondary-500">Licensed Real Estate Broker</p>
+              <p className="text-xs text-secondary-500">Example article</p>
             </div>
           </div>
 
@@ -128,14 +128,11 @@ export default async function BlogPostPage({ params }: Props) {
 
           <div className="mt-10 pt-6 border-t border-secondary-200 dark:border-secondary-700">
             <p className="text-secondary-600 dark:text-secondary-400 mb-4">
-              Need personalized advice? Contact Nelson Aczon:
+              Questions about this demo?
             </p>
             <div className="flex flex-wrap gap-3">
-              <a href="tel:+639174722107" className="px-4 py-2 bg-primary-600 text-white rounded-lg text-sm font-medium hover:bg-primary-700 transition-colors">
-                Call: +63 917 472 2107
-              </a>
-              <a href="mailto:nelsonaczon@gmail.com" className="px-4 py-2 bg-secondary-200 dark:bg-secondary-700 text-secondary-900 dark:text-white rounded-lg text-sm font-medium hover:bg-secondary-300 dark:hover:bg-secondary-600 transition-colors">
-                Email: nelsonaczon@gmail.com
+              <a href="mailto:chesrakzxc@gmail.com" className="px-4 py-2 bg-secondary-200 dark:bg-secondary-700 text-secondary-900 dark:text-white rounded-lg text-sm font-medium hover:bg-secondary-300 dark:hover:bg-secondary-600 transition-colors">
+                Email: chesrakzxc@gmail.com
               </a>
             </div>
           </div>

@@ -19,19 +19,19 @@ const sans = Jost({ subsets: ['latin'], variable: '--font-sans', display: 'swap'
 
 export const metadata: Metadata = {
   title: {
-    default: 'Philippine Skyland MGT and DEVT OPC (PPSMDO) - Licensed Real Estate Broker and Appraiser | Nelson Aczon',
-    template: '%s | Philippine Skyland',
+    default: 'Skyland Homes: property listings and appraisal (portfolio demo)',
+    template: '%s | Skyland Homes',
   },
-  description: 'Homes, lots and commercial property across the Philippines, handled by a PRC-licensed broker and appraiser. Browse listings or book an appraisal. Globe +63 917 472 2107, Smart +63 960 477 4147.',
+  description: 'Skyland Homes is a portfolio demo of a Philippine property listing and appraisal platform, built by Mark Chester Santos. Listings are examples.',
   keywords: [
     'real estate broker Philippines', 'licensed real estate appraiser', 'property management Philippines',
-    'Nelson Aczon', 'PPSMDO', 'Philippine Skyland', 'real estate platform', 'property appraisal',
+    'Skyland Homes', 'real estate platform', 'property appraisal',
     'Manila real estate', 'Cebu properties', 'Davao real estate', 'Philippine property',
-    'broker license Philippines', 'PRC licensed broker', 'real estate transaction tracking',
+    'real estate transaction tracking',
   ],
-  authors: [{ name: 'Nelson Aczon' }],
-  creator: 'Nelson Aczon',
-  publisher: 'Philippine Skyland MGT and DEVT OPC (PPSMDO)',
+  authors: [{ name: 'Mark Chester Santos', url: 'https://mcs-portfolio.vercel.app' }],
+  creator: 'Mark Chester Santos',
+  publisher: 'Mark Chester Santos',
   metadataBase: new URL('https://philippine-skyland.vercel.app'),
   alternates: {
     canonical: '/',
@@ -40,22 +40,22 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_PH',
     url: 'https://philippine-skyland.vercel.app',
-    siteName: 'Philippine Skyland MGT and DEVT OPC (PPSMDO)',
-    title: 'Philippine Skyland: Licensed Real Estate Broker and Appraiser',
-    description: 'Homes, lots and commercial property across the Philippines, handled by a PRC-licensed broker and appraiser.',
+    siteName: 'Skyland Homes',
+    title: 'Skyland Homes (portfolio demo)',
+    description: 'Skyland Homes is a portfolio demo of a Philippine property listing and appraisal platform, built by Mark Chester Santos. Listings are examples.',
     images: [
       {
         url: '/og-image.svg',
         width: 1200,
         height: 630,
-        alt: 'Philippine Skyland MGT and DEVT OPC',
+        alt: 'Skyland Homes',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Philippine Skyland: Licensed Real Estate Broker and Appraiser',
-    description: 'Homes, lots and commercial property across the Philippines, handled by a PRC-licensed broker and appraiser.',
+    title: 'Skyland Homes (portfolio demo)',
+    description: 'Skyland Homes is a portfolio demo of a Philippine property listing and appraisal platform, built by Mark Chester Santos. Listings are examples.',
     images: ['/og-image.svg'],
   },
   robots: {

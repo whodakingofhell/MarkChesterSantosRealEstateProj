@@ -129,13 +129,10 @@ function LoginForm() {
       <div className="max-w-md w-full space-y-8">
         <div>
           <h1 className="text-center font-serif text-4xl font-medium text-secondary-900 dark:text-white">
-            Philippine Skyland
+            Skyland Homes
           </h1>
-          <h2 className="mt-2 text-center text-xl text-secondary-600 dark:text-secondary-400">
-            MGT and DEVT OPC (PPSMDO)
-          </h2>
           <p className="mt-1 text-center text-sm text-secondary-500 dark:text-secondary-500">
-            Licensed Real Estate Broker and Appraiser
+            Portfolio demo. Listings are examples.
           </p>
         </div>
 

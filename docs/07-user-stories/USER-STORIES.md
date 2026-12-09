@@ -1,5 +1,5 @@
 # Deliverable 7: User Stories
-## Nelson Aczon License Broker & Appraiser Platform
+## Skyland Homes demo
 
 **Document ID:** US-001  
 **Version:** 1.0  
@@ -12,7 +12,7 @@
 ## 1. Document Overview
 
 ### 1.1 Purpose
-This document defines the user stories for the Nelson Aczon License Broker & Appraiser Platform. User stories capture requirements from the user's perspective.
+This document defines the user stories for the Skyland Homes demo. User stories capture requirements from the user's perspective.
 
 ### 1.2 Format
 ```

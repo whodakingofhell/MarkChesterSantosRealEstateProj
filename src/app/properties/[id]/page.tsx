@@ -191,7 +191,7 @@ export default function PropertyPage() {
   try { contactInfo = JSON.parse(property.broker.contactInfo || '{}'); } catch {}
 
   const brokerContact = {
-    phone: contactInfo.phone || '+63 917 472 2107',
+    phone: contactInfo.phone || undefined,
     whatsapp: contactInfo.whatsapp,
     email: property.broker.user.email,
   };
@@ -370,7 +370,7 @@ export default function PropertyPage() {
                 <Link href={`/profile/${property.broker.slug}`} className="text-lg text-ink underline decoration-primary-400 underline-offset-4 hover:text-primary-700 dark:text-white">
                   {property.broker.user.name}
                 </Link>
-                <p className="text-sm text-secondary-500 dark:text-secondary-400">Licensed Real Estate Broker</p>
+                <p className="text-sm text-secondary-500 dark:text-secondary-400">Listing agent</p>
               </div>
 
               <ContactButtons
@@ -381,7 +381,7 @@ export default function PropertyPage() {
 
               <div className="mt-6 pt-6 border-t border-secondary-200 dark:border-secondary-700">
                 <p className="text-sm text-secondary-500 dark:text-secondary-400 text-center">
-                  Listed on Philippine Skyland
+                  Listed on Skyland Homes
                 </p>
               </div>
             </div>

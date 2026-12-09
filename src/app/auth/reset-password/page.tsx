@@ -104,7 +104,7 @@ function ResetPasswordForm() {
       <div className="max-w-md w-full space-y-8">
         <div>
           <h1 className="text-center font-serif text-4xl font-medium text-secondary-900 dark:text-white">
-            Philippine Skyland
+            Skyland Homes
           </h1>
           <h2 className="mt-2 text-center text-xl text-secondary-600 dark:text-secondary-400">
             Set New Password

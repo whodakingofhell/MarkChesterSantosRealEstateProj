@@ -22,11 +22,11 @@ async function getProfessionalBySlug(slug: string) {
       id: broker.id,
       userId: broker.userId,
       name: broker.user.name,
-      title: 'Licensed Real Estate Broker',
+      title: 'Real Estate Broker',
       licenseNumber: broker.licenseNumber,
       photo: broker.photo || '/images/default-avatar.png',
       location: 'Philippines',
-      bio: broker.bio || 'Licensed real estate broker under Philippine Skyland MGT and DEVT OPC (PPSMDO).',
+      bio: broker.bio || 'Broker profile on Skyland Homes, a portfolio demo.',
       yearsExperience: broker.yearsExperience || 0,
       specializations,
       averageRating: broker.averageRating || 0,
@@ -55,11 +55,11 @@ async function getProfessionalBySlug(slug: string) {
       id: appraiser.id,
       userId: appraiser.userId,
       name: appraiser.user.name,
-      title: 'Licensed Real Estate Appraiser',
+      title: 'Real Estate Appraiser',
       licenseNumber: appraiser.licenseNumber,
       photo: appraiser.photo || '/images/default-avatar.png',
       location: 'Philippines',
-      bio: appraiser.bio || 'Licensed real estate appraiser under Philippine Skyland MGT and DEVT OPC (PPSMDO).',
+      bio: appraiser.bio || 'Appraiser profile on Skyland Homes, a portfolio demo.',
       yearsExperience: appraiser.yearsExperience || 0,
       specializations,
       averageRating: appraiser.averageRating || 0,
@@ -87,7 +87,7 @@ export async function generateMetadata({ params }: ProfilePageProps): Promise<Me
   }
 
   return {
-    title: `${professional.name} - ${professional.title} | Philippine Skyland`,
+    title: `${professional.name} - ${professional.title} | Skyland Homes`,
     description: professional.bio,
     openGraph: {
       title: `${professional.name} - ${professional.title}`,

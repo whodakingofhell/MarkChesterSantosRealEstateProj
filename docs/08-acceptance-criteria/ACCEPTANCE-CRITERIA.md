@@ -1,5 +1,5 @@
 # Deliverable 8: Acceptance Criteria
-## Nelson Aczon License Broker & Appraiser Platform
+## Skyland Homes demo
 
 **Document ID:** AC-001  
 **Version:** 1.0  
@@ -12,7 +12,7 @@
 ## 1. Document Overview
 
 ### 1.1 Purpose
-This document defines the acceptance criteria for the user stories in the Nelson Aczon License Broker & Appraiser Platform. Acceptance criteria specify the conditions that must be met for a story to be considered complete.
+This document defines the acceptance criteria for the user stories in the Skyland Homes demo. Acceptance criteria specify the conditions that must be met for a story to be considered complete.
 
 ### 1.2 Format
 Each acceptance criterion follows the Given/When/Then format:

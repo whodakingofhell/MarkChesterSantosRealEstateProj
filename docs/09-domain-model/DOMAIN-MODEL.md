@@ -1,5 +1,5 @@
 # Deliverable 9: Domain Model
-## Nelson Aczon License Broker & Appraiser Platform
+## Skyland Homes demo
 
 **Document ID:** DM-001  
 **Version:** 1.0  
@@ -12,7 +12,7 @@
 ## 1. Document Overview
 
 ### 1.1 Purpose
-This document defines the domain model for the Nelson Aczon License Broker & Appraiser Platform. It identifies the core business entities, their attributes, and relationships.
+This document defines the domain model for the Skyland Homes demo. It identifies the core business entities, their attributes, and relationships.
 
 ### 1.2 Methodology
 Domain model is based on:

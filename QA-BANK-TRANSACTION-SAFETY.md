@@ -1,9 +1,9 @@
 # QA Report: Bank-to-Bank Transaction Safety
-## Philippine Skyland Platform - Philippine Skyland MGT and DEVT OPC (PPSMDO)
+## Philippine Skyland Platform - Skyland Homes
 
 **Date**: July 23, 2026  
 **QA Lead**: Chester Santos  
-**Reviewed by**: Nelson Aczon (CEO)
+**Reviewed by**: Mark Chester Santos
 
 ---
 
