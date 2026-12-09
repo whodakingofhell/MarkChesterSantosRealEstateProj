@@ -1,0 +1,36 @@
+import Image from 'next/image';
+import { ExamplePhoto, creditHref, unsplashSrc } from '@/lib/example-photos';
+
+interface Props {
+  photo: ExamplePhoto;
+  sizes: string;
+  priority?: boolean;
+  className?: string;
+  imgClassName?: string;
+  captionPosition?: 'left' | 'right';
+}
+
+/** Licensed example photo with a permanent "Example photo" credit caption. */
+export function ExampleImage({ photo, sizes, priority, className = '', imgClassName = '', captionPosition = 'left' }: Props) {
+  return (
+    <figure className={`relative overflow-hidden bg-secondary-200 dark:bg-secondary-800 ${className}`}>
+      <Image
+        src={unsplashSrc(photo.id)}
+        alt={photo.alt}
+        fill
+        sizes={sizes}
+        priority={priority}
+        className={`object-cover ${imgClassName}`}
+      />
+      <figcaption
+        className={`absolute bottom-2 ${captionPosition === 'left' ? 'left-2' : 'right-2'} z-10 bg-ink/70 px-2 py-1 text-[11px] leading-none text-ivory`}
+      >
+        Example photo by{' '}
+        <a href={creditHref(photo)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-primary-200">
+          {photo.photographer}
+        </a>
+        , Unsplash
+      </figcaption>
+    </figure>
+  );
+}

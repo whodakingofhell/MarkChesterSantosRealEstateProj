@@ -40,20 +40,9 @@ function formatPrice(price: number): string {
   }).format(price);
 }
 
-function getTypeColor(type: string): string {
-  const c: Record<string, string> = {
-    LOT_ONLY: '#22c55e', HOUSE_AND_LOT: '#0ea5e9', FARM_LOT: '#84cc16',
-    COMMERCIAL: '#8b5cf6', BEACHFRONT: '#06b6d4', CONDOMINIUM: '#ec4899',
-    TOWNHOUSE: '#f59e0b', MIXED_USE: '#6366f1', INDUSTRIAL: '#f97316',
-    LAND: '#10b981', RESIDENTIAL: '#3b82f6', CONDO: '#ec4899', APARTMENT: '#a855f7',
-  };
-  return c[type] || '#64748b';
-}
-
 function getPlaceholderImage(type: string): string {
-  const color = getTypeColor(type);
   const label = type.replace(/_/g, ' ');
-  return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect fill="%23${color}20" width="800" height="500"/><rect fill="%23${color}40" x="350" y="180" width="100" height="100" rx="10"/><text fill="%23${color}" font-family="system-ui" font-size="28" font-weight="bold" x="400" y="330" text-anchor="middle">${label}</text><text fill="%23${color}80" font-family="system-ui" font-size="14" x="400" y="355" text-anchor="middle">No image available</text></svg>`)}`;
+  return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect fill="#F3F0EA" width="800" height="500"/><path d="M340 270 L400 220 L460 270 V320 H340 Z" fill="none" stroke="#A39B90" stroke-width="2"/><text fill="#5C564F" font-family="Georgia, serif" font-size="28" x="400" y="370" text-anchor="middle">${label}</text><text fill="#776F66" font-family="system-ui" font-size="13" letter-spacing="2" x="400" y="398" text-anchor="middle">PHOTOS COMING SOON</text></svg>`)}`;
 }
 
 export default function PropertyPage() {
@@ -171,7 +160,7 @@ export default function PropertyPage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center dark:bg-secondary-900">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
+        <p className="text-sm text-secondary-500" role="status">Loading property</p>
       </div>
     );
   }
@@ -180,7 +169,7 @@ export default function PropertyPage() {
     return (
       <div className="min-h-screen flex items-center justify-center dark:bg-secondary-900">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-secondary-900 dark:text-white mb-4">Property Not Found</h1>
+          <h1 className="font-serif text-4xl text-ink dark:text-white mb-4">Property not found</h1>
           <Link href="/properties" className="text-primary-600 hover:text-primary-700">Back to Properties</Link>
         </div>
       </div>
@@ -205,9 +194,9 @@ export default function PropertyPage() {
 
   return (
     <main className="min-h-screen bg-secondary-50 dark:bg-secondary-900">
-      <div className="bg-white dark:bg-secondary-800 border-b border-secondary-200 dark:border-secondary-700">
-        <div className="container mx-auto px-4 py-3">
-          <nav className="text-sm text-secondary-600 dark:text-secondary-400">
+      <div className="bg-white dark:bg-secondary-900">
+        <div className="wrap py-4">
+          <nav aria-label="Breadcrumb" className="text-sm text-secondary-600 dark:text-secondary-400">
             <Link href="/" className="hover:text-primary-600">Home</Link>
             <span className="mx-2">/</span>
             <Link href="/properties" className="hover:text-primary-600">Properties</Link>
@@ -217,15 +206,15 @@ export default function PropertyPage() {
         </div>
       </div>
 
-      <div className="container mx-auto px-4 py-8">
-        <div className="grid lg:grid-cols-3 gap-8">
+      <div className="wrap pb-16 pt-4">
+        <div className="grid gap-10 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">
-            <div className="bg-white dark:bg-secondary-800 rounded-lg shadow-md overflow-hidden">
-              <div className="aspect-video bg-secondary-200 dark:bg-secondary-700">
+            <div className="bg-white dark:bg-secondary-900">
+              <div className="aspect-[16/10] bg-secondary-100 dark:bg-secondary-800">
                 <img src={imageUrls[selectedImage]} alt={property.title} className="w-full h-full object-cover" />
               </div>
               {imageUrls.length > 1 && (
-                <div className="p-3 flex gap-2 overflow-x-auto">
+                <div className="py-3 flex gap-2 overflow-x-auto">
                   {imageUrls.map((url, i) => (
                     <div key={i} className="relative flex-shrink-0 group">
                       <button
@@ -281,68 +270,63 @@ export default function PropertyPage() {
               )}
             </div>
 
-            <div className="bg-white dark:bg-secondary-800 rounded-lg shadow-md p-6">
+            <div className="border-t border-secondary-200 pt-8 dark:border-secondary-750">
               <div className="flex items-center gap-2 mb-4">
-                <span
-                  className="text-white text-sm font-bold px-3 py-1 rounded-full"
-                  style={{ backgroundColor: getTypeColor(property.propertyType) }}
-                >
+                <span className="kicker">
                   {property.propertyType.replace(/_/g, ' ')}
                 </span>
-                <span className={`text-sm px-3 py-1 rounded-full ${
-                  property.status === 'ACTIVE' ? 'bg-green-100 text-green-800' : 'bg-secondary-100 text-secondary-800'
-                }`}>
+                <span className="border border-secondary-300 px-2.5 py-0.5 text-xs text-secondary-700 dark:border-secondary-700 dark:text-secondary-300">
                   {property.status}
                 </span>
               </div>
 
-              <h1 className="text-3xl font-bold text-secondary-900 dark:text-white mb-4">{property.title}</h1>
-              <p className="text-xl text-primary-600 font-bold mb-4">{formatPrice(property.price)}</p>
-              <p className="text-secondary-600 dark:text-secondary-400 mb-6">📍 {property.address}, {property.city}, {property.province}</p>
+              <h1 className="font-serif text-4xl leading-tight text-ink sm:text-5xl dark:text-white mb-4">{property.title}</h1>
+              <p className="font-serif text-3xl text-ink dark:text-primary-200 mb-3">{formatPrice(property.price)}</p>
+              <p className="text-secondary-600 dark:text-secondary-400 mb-8">{property.address}, {property.city}, {property.province}</p>
 
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+              <div className="mb-8 grid grid-cols-2 border-y border-secondary-200 md:grid-cols-4 dark:border-secondary-750">
                 {property.bedrooms != null && property.bedrooms > 0 && (
-                  <div className="text-center p-3 bg-secondary-50 dark:bg-secondary-700 rounded-lg">
-                    <p className="text-2xl font-bold text-secondary-900 dark:text-white">{property.bedrooms}</p>
+                  <div className="py-5 pr-4">
+                    <p className="font-serif text-3xl text-ink dark:text-white">{property.bedrooms}</p>
                     <p className="text-sm text-secondary-600 dark:text-secondary-400">Bedrooms</p>
                   </div>
                 )}
                 {property.bathrooms != null && property.bathrooms > 0 && (
-                  <div className="text-center p-3 bg-secondary-50 dark:bg-secondary-700 rounded-lg">
-                    <p className="text-2xl font-bold text-secondary-900 dark:text-white">{property.bathrooms}</p>
+                  <div className="py-5 pr-4">
+                    <p className="font-serif text-3xl text-ink dark:text-white">{property.bathrooms}</p>
                     <p className="text-sm text-secondary-600 dark:text-secondary-400">Bathrooms</p>
                   </div>
                 )}
                 {property.floorArea && (
-                  <div className="text-center p-3 bg-secondary-50 dark:bg-secondary-700 rounded-lg">
-                    <p className="text-2xl font-bold text-secondary-900 dark:text-white">{property.floorArea.toLocaleString()}</p>
+                  <div className="py-5 pr-4">
+                    <p className="font-serif text-3xl text-ink dark:text-white">{property.floorArea.toLocaleString()}</p>
                     <p className="text-sm text-secondary-600 dark:text-secondary-400">Floor Area (sqm)</p>
                   </div>
                 )}
                 {property.lotArea && (
-                  <div className="text-center p-3 bg-secondary-50 dark:bg-secondary-700 rounded-lg">
-                    <p className="text-2xl font-bold text-secondary-900 dark:text-white">{property.lotArea.toLocaleString()}</p>
+                  <div className="py-5 pr-4">
+                    <p className="font-serif text-3xl text-ink dark:text-white">{property.lotArea.toLocaleString()}</p>
                     <p className="text-sm text-secondary-600 dark:text-secondary-400">Lot Area (sqm)</p>
                   </div>
                 )}
                 {property.carGarage != null && property.carGarage > 0 && (
-                  <div className="text-center p-3 bg-secondary-50 dark:bg-secondary-700 rounded-lg">
-                    <p className="text-2xl font-bold text-secondary-900 dark:text-white">{property.carGarage}</p>
+                  <div className="py-5 pr-4">
+                    <p className="font-serif text-3xl text-ink dark:text-white">{property.carGarage}</p>
                     <p className="text-sm text-secondary-600 dark:text-secondary-400">Car Garage</p>
                   </div>
                 )}
               </div>
 
-              <h2 className="text-xl font-semibold text-secondary-900 dark:text-white mb-3">Description</h2>
+              <h2 className="font-serif text-2xl text-ink dark:text-white mb-3">Description</h2>
               <p className="text-secondary-600 dark:text-secondary-400 whitespace-pre-line mb-6">{property.description}</p>
 
               {features.length > 0 && (
                 <>
-                  <h2 className="text-xl font-semibold text-secondary-900 dark:text-white mb-3">Features</h2>
+                  <h2 className="font-serif text-2xl text-ink dark:text-white mb-3">Features</h2>
                   <ul className="grid grid-cols-2 gap-2 mb-6">
                     {features.map((feature) => (
                       <li key={feature} className="flex items-center gap-2 text-secondary-600 dark:text-secondary-400">
-                        <svg className="w-5 h-5 text-green-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg aria-hidden="true" className="w-4 h-4 text-primary-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                         </svg>
                         {feature}
@@ -355,10 +339,10 @@ export default function PropertyPage() {
           </div>
 
           <div className="lg:col-span-1">
-            <div className="bg-white dark:bg-secondary-800 rounded-lg shadow-md p-6 sticky top-8">
-              <h2 className="text-xl font-semibold text-secondary-900 dark:text-white mb-4">Contact Agent</h2>
+            <div className="sticky top-24 border border-secondary-200 bg-white p-6 dark:border-secondary-750 dark:bg-secondary-800">
+              <h2 className="font-serif text-2xl text-ink dark:text-white mb-4">Talk to the broker</h2>
               <div className="mb-4 pb-4 border-b border-secondary-200 dark:border-secondary-700">
-                <Link href={`/profile/${property.broker.slug}`} className="text-primary-600 hover:text-primary-700 font-medium">
+                <Link href={`/profile/${property.broker.slug}`} className="text-lg text-ink underline decoration-primary-400 underline-offset-4 hover:text-primary-700 dark:text-white">
                   {property.broker.user.name}
                 </Link>
                 <p className="text-sm text-secondary-500 dark:text-secondary-400">Licensed Real Estate Broker</p>

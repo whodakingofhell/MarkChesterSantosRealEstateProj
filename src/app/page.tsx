@@ -1,14 +1,22 @@
-'use client';
-
 import Link from 'next/link';
-import { useSession } from 'next-auth/react';
+import { ExampleImage } from '@/components/ExampleImage';
+import { HomeActions } from '@/components/HomeActions';
+import { heroPhotos, typeTiles, styleExamples, appraisalPhoto } from '@/lib/example-photos';
+
+const SEARCH_TYPES = [
+  { value: '', label: 'Any type' },
+  { value: 'HOUSE_AND_LOT', label: 'House and Lot' },
+  { value: 'CONDOMINIUM', label: 'Condominium' },
+  { value: 'TOWNHOUSE', label: 'Townhouse' },
+  { value: 'LOT_ONLY', label: 'Lot Only' },
+  { value: 'BEACHFRONT', label: 'Beachfront' },
+  { value: 'FARM_LOT', label: 'Farm Lot' },
+  { value: 'COMMERCIAL', label: 'Commercial' },
+];
 
 export default function Home() {
-  const { data: session, status } = useSession();
-  const isLoggedIn = status === 'authenticated' && session;
-
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen bg-white dark:bg-secondary-900">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -16,7 +24,7 @@ export default function Home() {
             '@context': 'https://schema.org',
             '@type': 'RealEstateAgent',
             name: 'Philippine Skyland MGT and DEVT OPC (PPSMDO)',
-            description: 'Licensed real estate broker and appraiser. Enterprise-grade property management platform for Philippine real estate professionals.',
+            description: 'PRC-licensed real estate broker and appraiser. Homes, lots and commercial property across the Philippines.',
             url: 'https://philippine-skyland.vercel.app',
             telephone: '+639174722107',
             email: 'nelsonaczon@gmail.com',
@@ -57,157 +65,121 @@ export default function Home() {
           }),
         }}
       />
-      {/* Hero Section */}
-      <section className="bg-gradient-to-r from-primary-600 to-primary-800 text-white py-20">
-        <div className="container mx-auto px-4 text-center">
-          {isLoggedIn && (
-            <div className="mb-6 inline-flex items-center gap-2 bg-white/15 backdrop-blur px-4 py-2 rounded-full text-sm">
-              <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-              Logged in as <span className="font-semibold">{session.user?.name}</span>
-              <span className="text-primary-200">({(session.user as any)?.role})</span>
-            </div>
-          )}
-          <h1 className="text-4xl md:text-6xl font-bold mb-6">
-            Philippine Skyland
+
+      {/* Split hero */}
+      <section aria-label="Featured homes" className="grid grid-cols-1 md:grid-cols-2">
+        <ExampleImage photo={heroPhotos[0]} sizes="(min-width: 768px) 50vw, 100vw" priority className="aspect-[4/5] md:aspect-auto md:h-[min(78vh,760px)]" />
+        <ExampleImage photo={heroPhotos[1]} sizes="(min-width: 768px) 50vw, 100vw" priority captionPosition="right" className="hidden md:block md:h-[min(78vh,760px)]" />
+      </section>
+
+      {/* Intro + search */}
+      <section className="bg-secondary-50 dark:bg-secondary-950">
+        <div className="wrap py-20 text-center sm:py-24">
+          <h1 className="mx-auto max-w-3xl font-serif text-5xl leading-[1.05] text-ink sm:text-6xl lg:text-7xl dark:text-white">
+            Find the home you&apos;ll want to stay in
           </h1>
-          <p className="text-xl md:text-2xl mb-8 text-primary-100">
-            MGT and DEVT OPC (PPSMDO) Licensed Real Estate Broker and Appraiser
+          <p className="mx-auto mt-6 max-w-[60ch] text-base leading-relaxed text-secondary-600 sm:text-lg dark:text-secondary-300">
+            Houses, condos, lots and beachfront across the Philippines, listed by PRC-licensed brokers. Want to be sure the price is right? Our licensed appraiser can value it before you commit.
           </p>
-          <p className="text-lg mb-12 text-primary-200 max-w-2xl mx-auto">
-            Enterprise-grade property appraisal management platform for Philippine real estate professionals
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            {isLoggedIn ? (
-              <>
-                <Link
-                  href="/dashboard"
-                  className="bg-white text-primary-600 px-8 py-3 rounded-lg font-semibold hover:bg-primary-50 transition-colors"
-                >
-                  Go to Dashboard
-                </Link>
-                <Link
-                  href="/properties"
-                  className="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white/10 transition-colors"
-                >
-                  Browse Properties
-                </Link>
-              </>
-            ) : (
-              <>
-                <Link
-                  href="/auth/register"
-                  className="bg-white text-primary-600 px-8 py-3 rounded-lg font-semibold hover:bg-primary-50 transition-colors"
-                >
-                  Get Started
-                </Link>
-                <Link
-                  href="/auth/login"
-                  className="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white/10 transition-colors"
-                >
-                  Sign In
-                </Link>
-              </>
-            )}
-          </div>
+
+          <form action="/properties" method="get" role="search" className="mx-auto mt-10 grid max-w-3xl grid-cols-1 border border-secondary-300 bg-white text-left sm:grid-cols-[minmax(0,1fr)_minmax(0,13rem)_auto] dark:border-secondary-700 dark:bg-secondary-900">
+            <label className="block border-b border-secondary-200 px-5 py-3 sm:border-b-0 sm:border-r dark:border-secondary-700">
+              <span className="block text-xs text-secondary-500">Where</span>
+              <input name="query" type="search" placeholder="City, province or property name" className="w-full bg-transparent py-1 text-base text-ink placeholder-secondary-400 focus:outline-none dark:text-white" />
+            </label>
+            <label className="block border-b border-secondary-200 px-5 py-3 sm:border-b-0 dark:border-secondary-700">
+              <span className="block text-xs text-secondary-500">Type</span>
+              <select name="type" defaultValue="" className="w-full bg-transparent py-1 text-base text-ink focus:outline-none dark:text-white dark:[&>option]:bg-secondary-900">
+                {SEARCH_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
+              </select>
+            </label>
+            <button type="submit" className="btn-primary min-h-[56px] sm:px-8">Search</button>
+          </form>
+
+          <div className="mt-8 flex justify-center"><HomeActions /></div>
         </div>
       </section>
 
-      {/* Features Section */}
-      <section className="py-20 bg-secondary-50 dark:bg-secondary-900">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12 text-secondary-900 dark:text-white">
-            Platform Features
-          </h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              { icon: 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z', title: 'Professional Profiles', desc: 'Public profiles with direct contact buttons for brokers and appraisers' },
-              { icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6', title: 'Property Management', desc: 'List, search, and manage properties with advanced filters' },
-              { icon: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z', title: 'Transaction Tracking', desc: 'Complete transaction lifecycle with commission tracking' },
-              { icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01', title: 'Appraisal Management', desc: 'Mobile-first field work with automated report generation' },
-              { icon: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z', title: 'Enterprise Security', desc: '10-layer defense-in-depth security stack' },
-              { icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z', title: 'Multi-Tenant Support', desc: 'SaaS-ready with company isolation and branding' },
-            ].map((feature) => (
-              <div key={feature.title} className="bg-white dark:bg-secondary-800 p-6 rounded-lg shadow-md">
-                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center mb-4">
-                  <svg className="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={feature.icon} />
-                  </svg>
-                </div>
-                <h3 className="text-xl font-semibold mb-2 text-secondary-900 dark:text-white">{feature.title}</h3>
-                <p className="text-secondary-600 dark:text-secondary-400">{feature.desc}</p>
-              </div>
+      {/* Browse by type */}
+      <section aria-labelledby="types-heading" className="wrap py-20 sm:py-24">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <h2 id="types-heading" className="font-serif text-4xl text-ink sm:text-5xl dark:text-white">Browse by property type</h2>
+          <Link href="/properties" className="link-underline self-start text-sm text-ink sm:self-auto dark:text-white">See all listings</Link>
+        </div>
+        <ul className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {typeTiles.map((t) => (
+            <li key={t.type}>
+              <Link href={`/properties?type=${t.type}`} className="group block">
+                <ExampleImage photo={t.photo} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="aspect-[3/4]" imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+                <h3 className="mt-4 font-serif text-2xl text-ink dark:text-white">{t.label}</h3>
+                <p className="mt-1 text-sm text-secondary-600 dark:text-secondary-400">{t.line}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Style examples */}
+      <section aria-labelledby="styles-heading" className="border-t border-secondary-200 bg-secondary-50 dark:border-secondary-750 dark:bg-secondary-950">
+        <div className="wrap py-20 sm:py-24">
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
+            <h2 id="styles-heading" className="font-serif text-4xl text-ink sm:text-5xl dark:text-white">The kind of homes we look for</h2>
+            <p className="max-w-[60ch] text-secondary-600 dark:text-secondary-400">
+              Tell us the feel you&apos;re after and we&apos;ll shortlist what fits your budget. These are example photos to set the mood. For real, available properties, open the listings.
+            </p>
+          </div>
+          <ul className="mt-12 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+            {styleExamples.map((s) => (
+              <li key={s.title}>
+                <ExampleImage photo={s.photo} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="aspect-[4/3]" />
+                <h3 className="mt-4 font-serif text-2xl text-ink dark:text-white">{s.title}</h3>
+                <p className="mt-1 text-sm text-secondary-600 dark:text-secondary-400">{s.note}</p>
+              </li>
             ))}
+          </ul>
+          <div className="mt-12">
+            <Link href="/properties" className="btn-primary">View current listings</Link>
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 bg-secondary-900 text-white">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-6">
-            Ready to Transform Your Real Estate Business?
-          </h2>
-          <p className="text-xl mb-8 text-secondary-300 max-w-2xl mx-auto">
-            Join thousands of licensed brokers and appraisers using Philippine Skyland
+      {/* Appraisal */}
+      <section id="appraisal" aria-labelledby="appraisal-heading" className="grid grid-cols-1 lg:grid-cols-2">
+        <ExampleImage photo={appraisalPhoto} sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[4/3] lg:aspect-auto lg:min-h-[560px]" />
+        <div className="flex items-center bg-ink text-ivory dark:bg-black">
+          <div className="max-w-xl px-6 py-16 sm:px-12 lg:px-16">
+            <h2 id="appraisal-heading" className="font-serif text-4xl leading-tight sm:text-5xl">Know what it&apos;s worth before you sign</h2>
+            <p className="mt-6 leading-relaxed text-secondary-300">
+              Selling, buying, settling an estate or applying for a loan? A PRC-licensed appraiser inspects the property and writes up a market value you can show a bank or a buyer.
+            </p>
+            <dl className="mt-10 grid grid-cols-1 gap-6 border-t border-white/15 pt-8 sm:grid-cols-3">
+              <div><dt className="font-serif text-xl">Residential</dt><dd className="mt-1 text-sm text-secondary-400">Houses, condos, townhouses</dd></div>
+              <div><dt className="font-serif text-xl">Land</dt><dd className="mt-1 text-sm text-secondary-400">Lots, farm and beachfront</dd></div>
+              <div><dt className="font-serif text-xl">Commercial</dt><dd className="mt-1 text-sm text-secondary-400">Retail, office, mixed use</dd></div>
+            </dl>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <Link href="/profile/nelson-aczon" className="inline-flex items-center justify-center bg-ivory px-6 py-3 text-sm font-medium tracking-wide text-ink transition-colors hover:bg-primary-200">Request an appraisal</Link>
+              <a href="tel:+639174722107" className="inline-flex items-center justify-center border border-ivory/60 px-6 py-3 text-sm font-medium tracking-wide transition-colors hover:bg-ivory hover:text-ink">Call +63 917 472 2107</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Broker */}
+      <section aria-labelledby="broker-heading" className="wrap grid gap-10 py-20 sm:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <h2 id="broker-heading" className="font-serif text-4xl text-ink sm:text-5xl dark:text-white">Work directly with the broker</h2>
+        <div className="max-w-[62ch]">
+          <p className="text-lg leading-relaxed text-secondary-700 dark:text-secondary-300">
+            Nelson Aczon leads Philippine Skyland as a PRC-licensed real estate broker and appraiser. Reach him directly by phone or email, or send a message through his profile and he&apos;ll get back to you.
           </p>
-          {isLoggedIn ? (
-            <Link
-              href="/dashboard"
-              className="bg-primary-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-primary-700 transition-colors"
-            >
-              Go to Dashboard
-            </Link>
-          ) : (
-            <Link
-              href="/auth/register"
-              className="bg-primary-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-primary-700 transition-colors"
-            >
-              Start Free Trial
-            </Link>
-          )}
+          <ul className="mt-8 divide-y divide-secondary-200 border-y border-secondary-200 text-sm dark:divide-secondary-750 dark:border-secondary-750">
+            <li className="flex justify-between gap-4 py-4"><span className="text-secondary-500">Globe</span><a className="text-ink hover:text-primary-700 dark:text-white" href="tel:+639174722107">+63 917 472 2107</a></li>
+            <li className="flex justify-between gap-4 py-4"><span className="text-secondary-500">Smart</span><a className="text-ink hover:text-primary-700 dark:text-white" href="tel:+639604774147">+63 960 477 4147</a></li>
+            <li className="flex justify-between gap-4 py-4"><span className="text-secondary-500">Email</span><a className="text-ink hover:text-primary-700 dark:text-white" href="mailto:nelsonaczon@gmail.com">nelsonaczon@gmail.com</a></li>
+          </ul>
+          <div className="mt-8"><Link href="/profile/nelson-aczon" className="btn-primary">Send a message</Link></div>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="py-12 bg-secondary-100 dark:bg-secondary-800">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-4 gap-8">
-            <div>
-              <h3 className="font-semibold text-secondary-900 dark:text-white mb-4">Philippine Skyland</h3>
-              <p className="text-secondary-600 dark:text-secondary-400 text-sm">
-                MGT and DEVT OPC (PPSMDO) Licensed Real Estate Broker and Appraiser
-              </p>
-              <p className="text-secondary-600 dark:text-secondary-400 text-sm mt-2">Nelson Aczon</p>
-            </div>
-            <div>
-              <h4 className="font-semibold text-secondary-900 dark:text-white mb-4">Platform</h4>
-              <ul className="space-y-2 text-sm text-secondary-600 dark:text-secondary-400">
-                <li><Link href="/properties" className="hover:text-primary-600">Properties</Link></li>
-                <li><Link href="/faq" className="hover:text-primary-600">FAQ</Link></li>
-                <li><Link href="/profile/nelson-aczon" className="hover:text-primary-600">Our Broker</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-semibold text-secondary-900 dark:text-white mb-4">Contact Us</h4>
-              <ul className="space-y-2 text-sm text-secondary-600 dark:text-secondary-400">
-                <li>Globe: +63 917 472 2107</li>
-                <li>Smart: +63 960 477 4147</li>
-                <li>Email: nelsonaczon@gmail.com</li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-semibold text-secondary-900 dark:text-white mb-4">Legal</h4>
-              <ul className="space-y-2 text-sm text-secondary-600 dark:text-secondary-400">
-                <li><Link href="/privacy" className="hover:text-primary-600">Privacy Policy</Link></li>
-                <li><Link href="/terms" className="hover:text-primary-600">Terms of Service</Link></li>
-              </ul>
-            </div>
-          </div>
-          <div className="border-t border-secondary-200 dark:border-secondary-700 mt-8 pt-8 text-center text-sm text-secondary-600 dark:text-secondary-400">
-            © {new Date().getFullYear()} Philippine Skyland MGT and DEVT OPC (PPSMDO). All rights reserved.
-          </div>
-        </div>
-      </footer>
     </main>
   );
 }

@@ -1,19 +1,27 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Cormorant_Garamond, Jost } from 'next/font/google';
 import '@/styles/globals.css';
 import { Providers } from '@/components/Providers';
 import { Navbar } from '@/components/Navbar';
 import { SessionTimeout } from '@/components/SessionTimeout';
 import { Chatbot } from '@/components/Chatbot';
+import { SiteFooter } from '@/components/SiteFooter';
 
-const inter = Inter({ subsets: ['latin'] });
+const serif = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  style: ['normal'],
+  variable: '--font-serif',
+  display: 'swap',
+});
+const sans = Jost({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 
 export const metadata: Metadata = {
   title: {
     default: 'Philippine Skyland MGT and DEVT OPC (PPSMDO) - Licensed Real Estate Broker and Appraiser | Nelson Aczon',
     template: '%s | Philippine Skyland',
   },
-  description: 'Enterprise-grade real estate platform for licensed Philippine brokers and appraisers. Manage properties, track transactions, handle appraisals, and grow your client base. Contact Globe +63 917 472 2107 or Smart +63 960 477 4147.',
+  description: 'Homes, lots and commercial property across the Philippines, handled by a PRC-licensed broker and appraiser. Browse listings or book an appraisal. Globe +63 917 472 2107, Smart +63 960 477 4147.',
   keywords: [
     'real estate broker Philippines', 'licensed real estate appraiser', 'property management Philippines',
     'Nelson Aczon', 'PPSMDO', 'Philippine Skyland', 'real estate platform', 'property appraisal',
@@ -32,8 +40,8 @@ export const metadata: Metadata = {
     locale: 'en_PH',
     url: 'https://philippine-skyland.vercel.app',
     siteName: 'Philippine Skyland MGT and DEVT OPC (PPSMDO)',
-    title: 'Philippine Skyland - Licensed Real Estate Broker and Appraiser Platform',
-    description: 'Enterprise-grade real estate platform for licensed Philippine brokers and appraisers. Manage properties, track transactions, and grow your client base.',
+    title: 'Philippine Skyland: Licensed Real Estate Broker and Appraiser',
+    description: 'Homes, lots and commercial property across the Philippines, handled by a PRC-licensed broker and appraiser.',
     images: [
       {
         url: '/og-image.svg',
@@ -45,8 +53,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Philippine Skyland - Licensed Real Estate Broker and Appraiser',
-    description: 'Enterprise-grade real estate platform for licensed Philippine brokers and appraisers.',
+    title: 'Philippine Skyland: Licensed Real Estate Broker and Appraiser',
+    description: 'Homes, lots and commercial property across the Philippines, handled by a PRC-licensed broker and appraiser.',
     images: ['/og-image.svg'],
   },
   robots: {
@@ -76,7 +84,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${serif.variable} ${sans.variable}`}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -96,11 +104,12 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.className} bg-secondary-50 dark:bg-secondary-900 text-secondary-900 dark:text-secondary-100`}>
+      <body className="bg-secondary-50 dark:bg-secondary-900 text-ink dark:text-secondary-100">
         <Providers>
           <SessionTimeout />
           <Navbar />
           {children}
+          <SiteFooter />
           <Chatbot />
         </Providers>
       </body>
