@@ -266,10 +266,9 @@ Additional protections:
 
 ## Test Accounts
 
-After running the seed script, the following accounts are available:
+`node prisma/seed-test-accounts.js` creates local test accounts (client, appraiser, admin). It needs `SEED_TEST_PASSWORD` and `SEED_ADMIN_PASSWORD` set in your environment. Never commit real logins or passwords to this repo, and don't run the test seed against production.
 
-| Role | Email | Password | Description |
-|------|-------|----------|-------------|
+------|-------|----------|-------------|
 | **Broker** | `nelsonaczon@gmail.com` | `Nelson@2026!` | Primary broker account (Nelson Aczon) |
 | **Client** | `maria@test.com` | `Test@2026!` | Test client (Maria Santos) |
 | **Client** | `juan@test.com` | `Test@2026!` | Test client (Juan Dela Cruz) |
