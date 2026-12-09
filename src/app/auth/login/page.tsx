@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, Suspense } from 'react';
-import { signIn } from 'next-auth/react';
+import { signIn, getSession } from 'next-auth/react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { AuthPhoto } from '@/components/AuthPhoto';
@@ -96,7 +96,19 @@ function LoginForm() {
       if (result?.error) {
         setError('Invalid email or password. Please try again.');
         setIsLoading(false);
-      } else if (result?.url) {
+        return;
+      }
+
+      // Confirm the session cookie really exists before leaving the page, so a
+      // server misconfiguration shows an error instead of a silent bounce.
+      const session = await getSession();
+      if (!session?.user) {
+        setError('We could not start your session. Please try again in a moment, and contact support if it keeps happening.');
+        setIsLoading(false);
+        return;
+      }
+
+      if (result?.url) {
         window.location.href = result.url;
       } else {
         window.location.href = '/dashboard';
