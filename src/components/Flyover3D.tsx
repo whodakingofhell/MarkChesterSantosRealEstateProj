@@ -110,6 +110,8 @@ export function Flyover3D({ lat, lng, label, range = 550, className = '', note }
             });
             new maplibregl.Marker({ color: '#866737' }).setLngLat([lng, lat]).addTo(map);
             mapRef.current = map;
+            const giveUp = setTimeout(() => { if (!cancelled && !map.loaded()) setState('error'); }, 20000);
+            map.once('load', () => clearTimeout(giveUp));
             map.on('mousedown', () => pause());
             map.on('touchstart', () => pause());
             map.once('load', () => {
