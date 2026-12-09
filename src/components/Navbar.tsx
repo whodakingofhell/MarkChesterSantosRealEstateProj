@@ -121,7 +121,7 @@ export function Navbar() {
       )}
 
       {!isLoading && !isLoggedIn && (
-        <Link href="/auth/login" className="flex min-h-[44px] items-center px-2 text-sm text-secondary-700 hover:text-ink dark:text-secondary-300 dark:hover:text-white">
+        <Link href="/auth/login" className="flex min-h-[44px] items-center whitespace-nowrap px-2 text-sm text-secondary-700 hover:text-ink dark:text-secondary-300 dark:hover:text-white">
           Sign in
         </Link>
       )}
@@ -134,8 +134,9 @@ export function Navbar() {
     <header className="relative z-50 bg-white dark:bg-secondary-900">
       <div className="bg-ink text-ivory dark:bg-black">
         <p className="wrap py-2 text-center text-xs tracking-wide">
-          PRC-licensed real estate broker and appraiser.{' '}
-          <a href="tel:+639174722107" className="underline underline-offset-2 hover:text-primary-200">Call +63 917 472 2107</a>
+          <span className="hidden sm:inline">PRC-licensed real estate broker and appraiser. </span>
+          <span className="sm:hidden">PRC-licensed broker. </span>
+          <a href="tel:+639174722107" className="whitespace-nowrap underline underline-offset-2 hover:text-primary-200">Call +63 917 472 2107</a>
         </p>
       </div>
 
@@ -160,7 +161,7 @@ export function Navbar() {
         </button>
 
         <Link href="/" className="text-center leading-none" aria-label="Philippine Skyland home">
-          <span className="block font-serif text-2xl text-ink sm:text-[1.9rem] dark:text-white">Philippine Skyland</span>
+          <span className="block whitespace-nowrap font-serif text-xl text-ink min-[400px]:text-2xl sm:text-[1.9rem] dark:text-white">Philippine Skyland</span>
           <span className="mt-1 hidden text-[10px] uppercase tracking-luxe text-secondary-500 sm:block">Brokerage and Appraisal</span>
         </Link>
 
