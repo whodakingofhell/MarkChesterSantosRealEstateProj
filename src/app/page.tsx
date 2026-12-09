@@ -69,7 +69,7 @@ export default function Home() {
       {/* Split hero */}
       <section aria-label="Featured homes" className="grid grid-cols-1 md:grid-cols-2">
         <ExampleImage photo={heroPhotos[0]} sizes="(min-width: 768px) 50vw, 100vw" priority className="aspect-[4/5] md:aspect-auto md:h-[min(78vh,760px)]" />
-        <ExampleImage photo={heroPhotos[1]} sizes="(min-width: 768px) 50vw, 100vw" priority captionPosition="right" className="hidden md:block md:h-[min(78vh,760px)]" />
+        <ExampleImage photo={heroPhotos[1]} sizes="(min-width: 768px) 50vw, 100vw" priority className="hidden md:block md:h-[min(78vh,760px)]" />
       </section>
 
       {/* Intro + search */}
