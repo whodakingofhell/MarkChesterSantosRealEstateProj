@@ -3,8 +3,13 @@ const bcrypt = require('bcryptjs');
 
 const prisma = new PrismaClient();
 
-const testPassword = process.env.SEED_TEST_PASSWORD || 'Test@2026!';
-const adminPassword = process.env.SEED_ADMIN_PASSWORD || 'Admin@2026!';
+const testPassword = process.env.SEED_TEST_PASSWORD;
+const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+
+if (!testPassword || !adminPassword) {
+  console.error('ERROR: SEED_TEST_PASSWORD and SEED_ADMIN_PASSWORD environment variables are required');
+  process.exit(1);
+}
 
 const accounts = [
   {
