@@ -1,5 +1,5 @@
 # Deployment-Ready Package Configuration
-## Nelson Aczon License Broker & Appraiser Platform
+## Skyland Homes demo
 
 **Document ID:** DEPLOY-PKG-001  
 **Version:** 1.0  
@@ -104,7 +104,7 @@ nalbap-deployment/
 {
   "name": "nalbap-platform",
   "version": "1.0.0",
-  "description": "Nelson Aczon License Broker & Appraiser Platform",
+  "description": "Skyland Homes demo",
   "main": "dist/index.js",
   "scripts": {
     "dev": "next dev",

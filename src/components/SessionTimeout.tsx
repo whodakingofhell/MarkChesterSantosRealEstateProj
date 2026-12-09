@@ -110,72 +110,8 @@ export function SessionTimeout() {
     };
   }, [status, resetTimer]);
 
-  // Tab close: signout via beacon + browser warning
-  useEffect(() => {
-    if (status !== 'authenticated') return;
-
-    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
-      performSignout('tab_closed');
-      e.preventDefault();
-      e.returnValue = '';
-    };
-
-    const handleUnload = () => {
-      performSignout('tab_closed');
-    };
-
-    window.addEventListener('beforeunload', handleBeforeUnload);
-    window.addEventListener('unload', handleUnload);
-
-    return () => {
-      window.removeEventListener('beforeunload', handleBeforeUnload);
-      window.removeEventListener('unload', handleUnload);
-    };
-  }, [status, performSignout]);
-
-  // Tab hidden: show custom warning, auto-signout after 60s
-  useEffect(() => {
-    if (status !== 'authenticated') return;
-
-    const handleVisibility = () => {
-      if (document.hidden) {
-        if (statusRef.current !== 'authenticated') return;
-
-        setShowCloseWarning(true);
-        setBgCountdown(BACKGROUND_SIGNOUT_SECONDS);
-
-        bgCountdownRef.current = setInterval(() => {
-          setBgCountdown((prev) => {
-            if (prev <= 1) {
-              cleanup();
-              performSignout('tab_hidden');
-              signOut({ callbackUrl: '/auth/login?reason=tab_closed' });
-              return 0;
-            }
-            return prev - 1;
-          });
-        }, 1000);
-
-        bgTimerRef.current = setTimeout(() => {
-          cleanup();
-          performSignout('tab_hidden');
-          signOut({ callbackUrl: '/auth/login?reason=tab_closed' });
-        }, BACKGROUND_SIGNOUT_SECONDS * 1000);
-      } else {
-        if (bgTimerRef.current) clearTimeout(bgTimerRef.current);
-        if (bgCountdownRef.current) clearInterval(bgCountdownRef.current);
-        setShowCloseWarning(false);
-      }
-    };
-
-    document.addEventListener('visibilitychange', handleVisibility);
-
-    return () => {
-      document.removeEventListener('visibilitychange', handleVisibility);
-      if (bgTimerRef.current) clearTimeout(bgTimerRef.current);
-      if (bgCountdownRef.current) clearInterval(bgCountdownRef.current);
-    };
-  }, [status, cleanup, performSignout]);
+  // Switching tabs, reloading or following a link no longer prompts or signs
+  // the user out. The inactivity timeout below still ends idle sessions.
 
   // Inactivity warning
   if (showWarning && status === 'authenticated') {

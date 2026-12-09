@@ -163,3 +163,57 @@ export async function DELETE(
     return NextResponse.json({ error: 'Failed to delete property image' }, { status: 500 });
   }
 }
+
+// Set or clear the map pin used by the 3D flyover. Owner or admin only.
+// Body: { latitude: number, longitude: number } or { latitude: null, longitude: null }
+export async function PATCH(
+  request: NextRequest,
+  context: { params: Promise<{ id: string }> }
+) {
+  const rateLimited = await apiLimiter(request);
+  if (rateLimited) return rateLimited;
+
+  try {
+    const { id } = await context.params;
+    const session = await getServerSession(authOptions);
+    if (!session?.user) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    const userRole = (session.user as any).role;
+    const userId = (session.user as any).id;
+
+    const property = await prisma.property.findUnique({
+      where: { id },
+      include: { broker: { select: { userId: true } } },
+    });
+    if (!property) {
+      return NextResponse.json({ error: 'Property not found' }, { status: 404 });
+    }
+    if (property.broker.userId !== userId && userRole !== 'ADMIN') {
+      return NextResponse.json({ error: 'Only the property owner or admin can set the map pin' }, { status: 403 });
+    }
+
+    const body = await request.json().catch(() => null);
+    const lat = body?.latitude;
+    const lng = body?.longitude;
+    const clearing = lat === null && lng === null;
+    const valid =
+      typeof lat === 'number' && typeof lng === 'number' &&
+      Number.isFinite(lat) && Number.isFinite(lng) &&
+      lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
+    if (!clearing && !valid) {
+      return NextResponse.json({ error: 'Enter a valid latitude and longitude' }, { status: 400 });
+    }
+
+    const updated = await prisma.property.update({
+      where: { id },
+      data: { latitude: clearing ? null : lat, longitude: clearing ? null : lng },
+      select: { id: true, latitude: true, longitude: true },
+    });
+    return NextResponse.json({ success: true, data: updated });
+  } catch (error) {
+    logError('Failed to update property location', { error: String(error) });
+    return NextResponse.json({ error: 'Failed to update location' }, { status: 500 });
+  }
+}

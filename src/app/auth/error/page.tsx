@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Suspense } from 'react';
+import { AuthPhoto } from '@/components/AuthPhoto';
 
 function AuthErrorContent() {
   const searchParams = useSearchParams();
@@ -18,7 +19,9 @@ function AuthErrorContent() {
   const message = errorMessages[error || ''] || errorMessages.Default;
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-secondary-50 py-12 px-4">
+    <main className="grid min-h-[calc(100vh-8rem)] bg-white lg:grid-cols-2 dark:bg-secondary-900">
+      <AuthPhoto />
+      <div className="flex items-center justify-center px-5 py-16 sm:px-8">
       <div className="max-w-md w-full text-center space-y-6">
         <div className="bg-white rounded-lg shadow-md p-8">
           <svg className="w-16 h-16 text-red-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -46,6 +49,7 @@ function AuthErrorContent() {
           </div>
         </div>
       </div>
+    </div>
     </main>
   );
 }
@@ -53,7 +57,7 @@ function AuthErrorContent() {
 export default function AuthErrorPage() {
   return (
     <Suspense fallback={
-      <main className="min-h-screen flex items-center justify-center bg-secondary-50">
+      <main className="min-h-[60vh] flex items-center justify-center bg-white dark:bg-secondary-900">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600"></div>
       </main>
     }>

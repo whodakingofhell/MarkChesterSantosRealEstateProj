@@ -51,8 +51,8 @@ export function ContactButtons({
   
   const shareProfile = () => {
     const shareData = {
-      title: `${professionalName} - Philippine Skyland`,
-      text: `Check out ${professionalName}'s profile on Philippine Skyland MGT and DEVT OPC (PPSMDO)`,
+      title: `${professionalName} - Skyland Homes`,
+      text: `Check out ${professionalName}'s profile on Skyland Homes`,
       url: `${window.location.origin}/profile/${professionalId}`,
     };
     
@@ -83,7 +83,7 @@ export function ContactButtons({
         
         {contactInfo.whatsapp && (
           <a
-            href={`https://wa.me/${contactInfo.whatsapp}?text=${encodeURIComponent(`Hi ${professionalName}, I found your profile on Philippine Skyland and would like to inquire about your services.`)}`}
+            href={`https://wa.me/${contactInfo.whatsapp}?text=${encodeURIComponent(`Hi ${professionalName}, I found your profile on Skyland Homes and would like to inquire about your services.`)}`}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => handleTrackClick('whatsapp')}
@@ -111,7 +111,7 @@ export function ContactButtons({
         
         {contactInfo.email && (
           <a
-            href={`mailto:${contactInfo.email}?subject=${encodeURIComponent('Inquiry from Philippine Skyland')}`}
+            href={`mailto:${contactInfo.email}?subject=${encodeURIComponent('Inquiry from Skyland Homes')}`}
             onClick={() => handleTrackClick('email')}
             className="flex items-center justify-center gap-2 bg-blue-500 text-white px-4 py-3 rounded-lg font-medium hover:bg-blue-600 transition-colors"
           >

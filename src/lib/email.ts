@@ -86,7 +86,7 @@ export async function sendContactNotification(
           <h1>New Client Inquiry</h1>
         </div>
         <div class="content">
-          <p>You have received a new inquiry through your Philippine Skyland profile.</p>
+          <p>You have received a new inquiry through your Skyland Homes profile.</p>
           <h3>Client Information</h3>
           <p><span class="label">Name:</span> ${sanitizeForEmailHtml(clientName)}</p>
           <p><span class="label">Email:</span> ${sanitizeForEmailHtml(clientEmail)}</p>
@@ -96,8 +96,8 @@ export async function sendContactNotification(
           <p>${sanitizeForEmailHtml(message)}</p>
         </div>
         <div class="footer">
-          <p>This message was sent through your Philippine Skyland profile.</p>
-          <p>&copy; ${new Date().getFullYear()} Philippine Skyland MGT and DEVT OPC (PPSMDO). All rights reserved.</p>
+          <p>This message was sent through your Skyland Homes profile.</p>
+          <p>&copy; ${new Date().getFullYear()} Skyland Homes. All rights reserved.</p>
         </div>
       </div>
     </body>
@@ -131,16 +131,16 @@ export async function sendWelcomeEmail(
     <body>
       <div class="container">
         <div class="header">
-          <h1>Welcome to Philippine Skyland!</h1>
+          <h1>Welcome to Skyland Homes!</h1>
         </div>
         <div class="content">
           <p>Hello ${sanitizeForEmailHtml(name)},</p>
-          <p>Thank you for joining Philippine Skyland MGT and DEVT OPC (PPSMDO) as a ${sanitizeForEmailHtml(role)}.</p>
+          <p>Thank you for joining Skyland Homes as a ${sanitizeForEmailHtml(role)}.</p>
           <p>You can now access your dashboard and start using the platform.</p>
           <p>If you have any questions, please don't hesitate to contact us.</p>
         </div>
         <div class="footer">
-          <p>&copy; ${new Date().getFullYear()} Philippine Skyland MGT and DEVT OPC (PPSMDO). All rights reserved.</p>
+          <p>&copy; ${new Date().getFullYear()} Skyland Homes. All rights reserved.</p>
         </div>
       </div>
     </body>
@@ -149,7 +149,7 @@ export async function sendWelcomeEmail(
   
   return sendEmail({
     to: email,
-    subject: 'Welcome to Philippine Skyland!',
+    subject: 'Welcome to Skyland Homes!',
     html,
   });
 }
@@ -183,7 +183,7 @@ export async function sendVerificationEmail(
         </div>
         <div class="content">
           <p>Hello ${sanitizeForEmailHtml(name)},</p>
-          <p>Thank you for registering with Philippine Skyland. Please verify your email address by clicking the button below:</p>
+          <p>Thank you for registering with Skyland Homes. Please verify your email address by clicking the button below:</p>
           <p style="text-align: center; margin: 30px 0;">
             <a href="${verifyUrl}" class="btn">Verify Email Address</a>
           </p>
@@ -193,7 +193,7 @@ export async function sendVerificationEmail(
           <p style="font-size: 12px; color: #64748b; word-break: break-all;">If the button doesn't work, copy and paste this link into your browser:<br/>${verifyUrl}</p>
         </div>
         <div class="footer">
-          <p>&copy; ${new Date().getFullYear()} Philippine Skyland MGT and DEVT OPC (PPSMDO). All rights reserved.</p>
+          <p>&copy; ${new Date().getFullYear()} Skyland Homes. All rights reserved.</p>
         </div>
       </div>
     </body>
@@ -202,7 +202,7 @@ export async function sendVerificationEmail(
   
   return sendEmail({
     to: email,
-    subject: 'Verify Your Email - Philippine Skyland',
+    subject: 'Verify Your Email - Skyland Homes',
     html,
   });
 }
@@ -246,7 +246,7 @@ export async function sendPasswordResetEmail(
           <p style="font-size: 12px; color: #64748b; word-break: break-all;">If the button doesn't work, copy and paste this link into your browser:<br/>${resetUrl}</p>
         </div>
         <div class="footer">
-          <p>&copy; ${new Date().getFullYear()} Philippine Skyland MGT and DEVT OPC (PPSMDO). All rights reserved.</p>
+          <p>&copy; ${new Date().getFullYear()} Skyland Homes. All rights reserved.</p>
         </div>
       </div>
     </body>
@@ -255,7 +255,7 @@ export async function sendPasswordResetEmail(
   
   return sendEmail({
     to: email,
-    subject: 'Reset Your Password - Philippine Skyland',
+    subject: 'Reset Your Password - Skyland Homes',
     html,
   });
 }
@@ -288,7 +288,7 @@ export async function sendEmailChangeConfirmation(
           <h1>Confirm Email Change</h1>
         </div>
         <div class="content">
-          <p>You requested to change your email address on Philippine Skyland.</p>
+          <p>You requested to change your email address on Skyland Homes.</p>
           <p><strong>From:</strong> ${currentEmail}</p>
           <p><strong>To:</strong> ${newEmail}</p>
           <p style="text-align: center; margin: 30px 0;">
@@ -299,7 +299,7 @@ export async function sendEmailChangeConfirmation(
           </div>
         </div>
         <div class="footer">
-          <p>&copy; ${new Date().getFullYear()} Philippine Skyland MGT and DEVT OPC (PPSMDO). All rights reserved.</p>
+          <p>&copy; ${new Date().getFullYear()} Skyland Homes. All rights reserved.</p>
         </div>
       </div>
     </body>
@@ -308,7 +308,7 @@ export async function sendEmailChangeConfirmation(
   
   return sendEmail({
     to: currentEmail,
-    subject: 'Confirm Email Change - Philippine Skyland',
+    subject: 'Confirm Email Change - Skyland Homes',
     html,
   });
 }

@@ -22,11 +22,11 @@ async function getProfessionalBySlug(slug: string) {
       id: broker.id,
       userId: broker.userId,
       name: broker.user.name,
-      title: 'Licensed Real Estate Broker',
+      title: 'Real Estate Broker',
       licenseNumber: broker.licenseNumber,
       photo: broker.photo || '/images/default-avatar.png',
       location: 'Philippines',
-      bio: broker.bio || 'Licensed real estate broker under Philippine Skyland MGT and DEVT OPC (PPSMDO).',
+      bio: broker.bio || 'Broker profile on Skyland Homes, a portfolio demo.',
       yearsExperience: broker.yearsExperience || 0,
       specializations,
       averageRating: broker.averageRating || 0,
@@ -55,11 +55,11 @@ async function getProfessionalBySlug(slug: string) {
       id: appraiser.id,
       userId: appraiser.userId,
       name: appraiser.user.name,
-      title: 'Licensed Real Estate Appraiser',
+      title: 'Real Estate Appraiser',
       licenseNumber: appraiser.licenseNumber,
       photo: appraiser.photo || '/images/default-avatar.png',
       location: 'Philippines',
-      bio: appraiser.bio || 'Licensed real estate appraiser under Philippine Skyland MGT and DEVT OPC (PPSMDO).',
+      bio: appraiser.bio || 'Appraiser profile on Skyland Homes, a portfolio demo.',
       yearsExperience: appraiser.yearsExperience || 0,
       specializations,
       averageRating: appraiser.averageRating || 0,
@@ -87,7 +87,7 @@ export async function generateMetadata({ params }: ProfilePageProps): Promise<Me
   }
 
   return {
-    title: `${professional.name} - ${professional.title} | Philippine Skyland`,
+    title: `${professional.name} - ${professional.title} | Skyland Homes`,
     description: professional.bio,
     openGraph: {
       title: `${professional.name} - ${professional.title}`,
@@ -106,20 +106,20 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
   }
 
   return (
-    <main className="min-h bg-secondary-50">
-      <section className="bg-white shadow-sm">
-        <div className="container mx-auto px-4 py-8">
+    <main className="min-h-screen bg-secondary-50 dark:bg-secondary-900">
+      <section className="bg-white dark:bg-secondary-900">
+        <div className="wrap py-12">
           <div className="flex flex-col md:flex-row gap-8">
             <div className="flex-shrink-0">
               <img
                 src={professional.photo}
                 alt={professional.name}
-                className="w-32 h-32 rounded-full object-cover border-4 border-primary-100"
+                className="w-32 h-32 rounded-full object-cover border border-secondary-300"
               />
             </div>
             <div className="flex-grow">
               <div className="flex items-center gap-2 mb-2">
-                <h1 className="text-3xl font-bold text-secondary-900">
+                <h1 className="font-serif text-5xl text-ink dark:text-white">
                   {professional.name}
                 </h1>
                 {professional.isVerified && (
@@ -131,14 +131,14 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
                   </span>
                 )}
               </div>
-              <p className="text-primary-600 font-medium mb-2">
+              <p className="kicker mb-3">
                 {professional.title}
               </p>
-              <p className="text-secondary-600 mb-2">
+              <p className="text-secondary-600 dark:text-secondary-400 mb-2">
                 License: {professional.licenseNumber}
               </p>
-              <p className="text-secondary-600 mb-4">
-                📍 {professional.location}
+              <p className="text-secondary-600 dark:text-secondary-400 mb-4">
+                {professional.location}
               </p>
               <div className="flex items-center gap-2 mb-4">
                 <div className="flex text-yellow-400">
@@ -160,7 +160,7 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
                 {professional.specializations.map((spec) => (
                   <span
                     key={spec}
-                    className="bg-primary-100 text-primary-800 text-sm px-3 py-1 rounded-full"
+                    className="border border-secondary-300 px-3 py-1 text-sm text-secondary-700 dark:border-secondary-700 dark:text-secondary-300"
                   >
                     {spec}
                   </span>
@@ -170,11 +170,11 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
           </div>
         </div>
       </section>
-      <section className="container mx-auto px-4 py-8">
-        <div className="grid lg:grid-cols-3 gap-8">
+      <section className="wrap py-12">
+        <div className="grid lg:grid-cols-3 gap-10">
           <div className="lg:col-span-1">
-            <div className="bg-white rounded-lg shadow-md p-6 sticky top-8">
-              <h2 className="text-xl font-semibold mb-4 text-secondary-900">
+            <div className="sticky top-24 border border-secondary-200 bg-white p-6 dark:border-secondary-750 dark:bg-secondary-800">
+              <h2 className="font-serif text-3xl mb-4 text-ink dark:text-white">
                 Contact {professional.name.split(' ')[0]}
               </h2>
               <ContactButtons
@@ -183,7 +183,7 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
                 professionalId={professional.id}
               />
               <div className="mt-6 pt-6 border-t border-secondary-200">
-                <h3 className="font-medium text-secondary-900 mb-3">
+                <h3 className="font-medium text-ink dark:text-white mb-3">
                   Send a Message
                 </h3>
                 <ContactForm
@@ -195,17 +195,17 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
             </div>
           </div>
           <div className="lg:col-span-2 space-y-6">
-            <div className="bg-white rounded-lg shadow-md p-6">
-              <h2 className="text-xl font-semibold mb-4 text-secondary-900">
+            <div className="border-t border-secondary-200 pt-8 dark:border-secondary-750">
+              <h2 className="font-serif text-3xl mb-4 text-ink dark:text-white">
                 About
               </h2>
-              <p className="text-secondary-600 whitespace-pre-line">
+              <p className="max-w-[65ch] text-secondary-700 dark:text-secondary-300 leading-relaxed whitespace-pre-line">
                 {professional.bio}
               </p>
               <div className="grid grid-cols-2 gap-4 mt-6">
                 <div>
                   <p className="text-sm text-secondary-500">Experience</p>
-                  <p className="font-medium text-secondary-900">
+                  <p className="font-serif text-xl text-ink dark:text-white">
                     {professional.yearsExperience} years
                   </p>
                 </div>
@@ -216,8 +216,8 @@ export default async function ProfilePage({ params }: ProfilePageProps) {
               </div>
             </div>
             {professional.socialMedia && Object.keys(professional.socialMedia).length > 0 && (
-              <div className="bg-white rounded-lg shadow-md p-6">
-                <h2 className="text-xl font-semibold mb-4 text-secondary-900">
+              <div className="border-t border-secondary-200 pt-8 dark:border-secondary-750">
+                <h2 className="font-serif text-3xl mb-4 text-ink dark:text-white">
                   Social Media
                 </h2>
                 <div className="flex gap-4">

@@ -2,7 +2,7 @@
 title: "Real Estate Investment Guide: Building Wealth Through Property"
 slug: "investment-guide-real-estate"
 date: "2026-07-18"
-author: "Nelson Aczon"
+author: "Skyland Homes (example article)"
 category: "Investment"
 description: "Learn how to build wealth through real estate investment in the Philippines. Tips for beginners and experienced investors."
 keywords: ["real estate investment Philippines", "property investment", "build wealth real estate", "Philippine investment guide"]
@@ -64,4 +64,3 @@ Real estate has long been one of the most reliable ways to build wealth. Here's 
 
 Real estate investment in the Philippines offers excellent opportunities for wealth building. Start small, learn the market, and scale as you gain experience.
 
-*Looking for investment properties? Contact Nelson Aczon at +63 917 472 2107 for personalized recommendations.*

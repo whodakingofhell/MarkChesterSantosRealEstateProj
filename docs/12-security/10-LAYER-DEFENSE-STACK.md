@@ -1,5 +1,5 @@
 # 10-Layer Defense-in-Depth Security Stack
-## Nelson Aczon License Broker & Appraiser Platform
+## Skyland Homes demo
 
 **Document ID:** SEC-STACK-001  
 **Version:** 1.0  

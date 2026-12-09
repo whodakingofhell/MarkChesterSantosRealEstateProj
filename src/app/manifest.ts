@@ -2,8 +2,8 @@ import { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Philippine Skyland MGT and DEVT OPC (PPSMDO)',
-    short_name: 'Philippine Skyland',
+    name: 'Skyland Homes',
+    short_name: 'Skyland Homes',
     description: 'Enterprise-grade real estate platform for licensed Philippine brokers and appraisers. Manage properties, track transactions, and grow your client base.',
     start_url: '/',
     display: 'standalone',

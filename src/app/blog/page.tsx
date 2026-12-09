@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { getAllBlogPosts } from '@/lib/blog';
 
 export const metadata: Metadata = {
-  title: 'Blog - Philippine Skyland',
+  title: 'Blog - Skyland Homes',
   description: 'Real estate tips, guides, and market insights for Philippine property buyers and investors.',
 };
 
@@ -34,8 +34,8 @@ export default function BlogPage() {
                 href={`/blog/${post.slug}`}
                 className="bg-white dark:bg-secondary-800 rounded-lg shadow-md hover:shadow-lg transition-shadow overflow-hidden"
               >
-                <div className="h-48 bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center">
-                  <span className="text-white text-lg font-bold px-6 text-center">{post.category}</span>
+                <div className="h-48 bg-secondary-100 dark:bg-secondary-750 flex items-center justify-center">
+                  <span className="font-serif text-3xl text-ink dark:text-white px-6 text-center">{post.category}</span>
                 </div>
                 <div className="p-6">
                   <div className="flex items-center gap-2 mb-2">

@@ -1,28 +1,37 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Cormorant_Garamond, Jost } from 'next/font/google';
 import '@/styles/globals.css';
 import { Providers } from '@/components/Providers';
 import { Navbar } from '@/components/Navbar';
 import { SessionTimeout } from '@/components/SessionTimeout';
 import { Chatbot } from '@/components/Chatbot';
+import { SiteFooter } from '@/components/SiteFooter';
+import { MotionObserver } from '@/components/MotionObserver';
 
-const inter = Inter({ subsets: ['latin'] });
+const serif = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  style: ['normal'],
+  variable: '--font-serif',
+  display: 'swap',
+});
+const sans = Jost({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 
 export const metadata: Metadata = {
   title: {
-    default: 'Philippine Skyland MGT and DEVT OPC (PPSMDO) - Licensed Real Estate Broker and Appraiser | Nelson Aczon',
-    template: '%s | Philippine Skyland',
+    default: 'Skyland Homes: property listings and appraisal (portfolio demo)',
+    template: '%s | Skyland Homes',
   },
-  description: 'Enterprise-grade real estate platform for licensed Philippine brokers and appraisers. Manage properties, track transactions, handle appraisals, and grow your client base. Contact Globe +63 917 472 2107 or Smart +63 960 477 4147.',
+  description: 'Skyland Homes is a portfolio demo of a Philippine property listing and appraisal platform, built by Mark Chester Santos. Listings are examples.',
   keywords: [
     'real estate broker Philippines', 'licensed real estate appraiser', 'property management Philippines',
-    'Nelson Aczon', 'PPSMDO', 'Philippine Skyland', 'real estate platform', 'property appraisal',
+    'Skyland Homes', 'real estate platform', 'property appraisal',
     'Manila real estate', 'Cebu properties', 'Davao real estate', 'Philippine property',
-    'broker license Philippines', 'PRC licensed broker', 'real estate transaction tracking',
+    'real estate transaction tracking',
   ],
-  authors: [{ name: 'Nelson Aczon' }],
-  creator: 'Nelson Aczon',
-  publisher: 'Philippine Skyland MGT and DEVT OPC (PPSMDO)',
+  authors: [{ name: 'Mark Chester Santos', url: 'https://mcs-portfolio.vercel.app' }],
+  creator: 'Mark Chester Santos',
+  publisher: 'Mark Chester Santos',
   metadataBase: new URL('https://philippine-skyland.vercel.app'),
   alternates: {
     canonical: '/',
@@ -31,22 +40,22 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_PH',
     url: 'https://philippine-skyland.vercel.app',
-    siteName: 'Philippine Skyland MGT and DEVT OPC (PPSMDO)',
-    title: 'Philippine Skyland - Licensed Real Estate Broker and Appraiser Platform',
-    description: 'Enterprise-grade real estate platform for licensed Philippine brokers and appraisers. Manage properties, track transactions, and grow your client base.',
+    siteName: 'Skyland Homes',
+    title: 'Skyland Homes (portfolio demo)',
+    description: 'Skyland Homes is a portfolio demo of a Philippine property listing and appraisal platform, built by Mark Chester Santos. Listings are examples.',
     images: [
       {
         url: '/og-image.svg',
         width: 1200,
         height: 630,
-        alt: 'Philippine Skyland MGT and DEVT OPC',
+        alt: 'Skyland Homes',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Philippine Skyland - Licensed Real Estate Broker and Appraiser',
-    description: 'Enterprise-grade real estate platform for licensed Philippine brokers and appraisers.',
+    title: 'Skyland Homes (portfolio demo)',
+    description: 'Skyland Homes is a portfolio demo of a Philippine property listing and appraisal platform, built by Mark Chester Santos. Listings are examples.',
     images: ['/og-image.svg'],
   },
   robots: {
@@ -76,7 +85,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${serif.variable} ${sans.variable}`}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -84,6 +93,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
+                document.documentElement.classList.add('js');
                 try {
                   var theme = localStorage.getItem('theme');
                   var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -96,11 +106,13 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.className} bg-secondary-50 dark:bg-secondary-900 text-secondary-900 dark:text-secondary-100`}>
+      <body className="bg-secondary-50 dark:bg-secondary-900 text-ink dark:text-secondary-100">
         <Providers>
           <SessionTimeout />
           <Navbar />
           {children}
+          <SiteFooter />
+          <MotionObserver />
           <Chatbot />
         </Providers>
       </body>

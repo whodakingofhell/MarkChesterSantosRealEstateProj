@@ -2,7 +2,7 @@
 title: "How to Buy a House in the Philippines: Complete Guide"
 slug: "how-to-buy-house-philippines"
 date: "2026-07-20"
-author: "Nelson Aczon"
+author: "Skyland Homes (example article)"
 category: "Buyer Guide"
 description: "Step-by-step guide for first-time homebuyers in the Philippines. Learn about requirements, financing options, and the buying process."
 keywords: ["buy house Philippines", "first-time homebuyer", "Philippine real estate buying guide", "house purchase process"]
@@ -86,4 +86,3 @@ Before making an offer:
 
 Buying a house in the Philippines requires careful planning and professional guidance. A licensed real estate broker can help you navigate the process smoothly and avoid costly mistakes.
 
-*Need help finding your dream home? Contact Nelson Aczon at +63 917 472 2107.*

@@ -87,7 +87,7 @@ export async function POST(request: NextRequest) {
             <h1>Confirm Email Change</h1>
           </div>
           <div class="content">
-            <p>You requested to change your email address on Philippine Skyland.</p>
+            <p>You requested to change your email address on Skyland Homes.</p>
             <p><strong>From:</strong> ${user.email}</p>
             <p><strong>To:</strong> ${normalizedEmail}</p>
             <p style="text-align: center; margin: 30px 0;">
@@ -98,7 +98,7 @@ export async function POST(request: NextRequest) {
             </div>
           </div>
           <div class="footer">
-            <p>&copy; ${new Date().getFullYear()} Philippine Skyland MGT and DEVT OPC (PPSMDO). All rights reserved.</p>
+            <p>&copy; ${new Date().getFullYear()} Skyland Homes. All rights reserved.</p>
           </div>
         </div>
       </body>
@@ -107,7 +107,7 @@ export async function POST(request: NextRequest) {
 
     await sendEmail({
       to: user.email,
-      subject: 'Confirm Email Change - Philippine Skyland',
+      subject: 'Confirm Email Change - Skyland Homes',
       html,
     });
 

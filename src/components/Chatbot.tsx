@@ -11,11 +11,11 @@ interface Message {
 
 const FAQ_RESPONSES: Record<string, string> = {
   'properties': 'We list various property types including Lot Only, House and Lot, Farm Lot, Commercial, Beachfront, Condominium, Townhouse, Mixed Use, Industrial, and more. Visit our Properties page to browse all listings with advanced search filters.',
-  'contact': 'You can reach Nelson Aczon at:\n• Globe: +63 917 472 2107\n• Smart: +63 960 477 4147\n• Email: nelsonaczon@gmail.com',
+  'contact': 'Skyland Homes is a portfolio demo by Mark Chester Santos. For questions about the site, email chesrakzxc@gmail.com.',
   'register': 'To register, click the "Sign In" button on the top right, then select "Create an Account". You can register as a Broker, Appraiser, or Client.',
   'login': 'To log in, click "Sign In" on the top navigation bar. Enter your registered email and password. Your session stays active for security.',
-  'broker': 'Nelson Aczon is a Licensed Real Estate Broker and Appraiser with over 10 years of experience (REA-001-2024). He specializes in residential, commercial, land, and industrial properties across the Philippines.',
-  'appraisal': 'Property appraisal services are available through our platform. Licensed appraisers can assess your property value. Contact Nelson Aczon to schedule an appraisal.',
+  'broker': 'This is a portfolio demo, so the broker profiles and listings are examples. Brokers can register an account, publish listings and receive inquiries through the site.',
+  'appraisal': 'The platform includes an appraisal workflow. Appraisers can register an account to manage requests.',
   'price': 'Property prices vary by type and location. Use our Budget Range filter on the Properties page to narrow down options from Under ₱1M to Over ₱50M.',
   'location': 'Our properties are located across the Philippines including Metro Manila (Makati, Taguig, Quezon City), Cavite, Batangas, Laguna, and more. Use the City and Province filters to search specific areas.',
   'filter': 'Our advanced search filters let you filter by:\n• Property Type (13 categories)\n• Budget Range (7 brackets)\n• Lot Size (5 ranges)\n• Bedrooms & Bathrooms\n• City & Province',
@@ -36,7 +36,7 @@ function findResponse(input: string): string {
   if (lower.includes('register') || lower.includes('sign up') || lower.includes('create account')) return FAQ_RESPONSES['register'];
   if (lower.includes('login') || lower.includes('log in') || lower.includes('sign in')) return FAQ_RESPONSES['login'];
   if (lower.includes('password') || lower.includes('change password')) return FAQ_RESPONSES['password'];
-  if (lower.includes('broker') || lower.includes('nelson') || lower.includes('about')) return FAQ_RESPONSES['broker'];
+  if (lower.includes('broker') || lower.includes('about') || lower.includes('demo')) return FAQ_RESPONSES['broker'];
   if (lower.includes('apprais') || lower.includes('valuation') || lower.includes('assess')) return FAQ_RESPONSES['appraisal'];
   if (lower.includes('price') || lower.includes('budget') || lower.includes('cost') || lower.includes('expensive')) return FAQ_RESPONSES['price'];
   if (lower.includes('location') || lower.includes('where') || lower.includes('city') || lower.includes('province') || lower.includes('area')) return FAQ_RESPONSES['location'];
@@ -48,7 +48,7 @@ function findResponse(input: string): string {
   if (lower.includes('dark') || lower.includes('theme') || lower.includes('mode')) return FAQ_RESPONSES['dark mode'];
   if (lower.includes('property') || lower.includes('listing') || lower.includes('lot') || lower.includes('house') || lower.includes('condo')) return FAQ_RESPONSES['properties'];
   if (lower.includes('hello') || lower.includes('hi') || lower.includes('hey') || lower.includes('good morning') || lower.includes('good afternoon')) {
-    return 'Hello! Welcome to Philippine Skyland. I\'m here to help you with any questions about our properties, services, or the platform. How can I assist you today?';
+    return 'Hello! Welcome to Skyland Homes. I\'m here to help you with any questions about our properties, services, or the platform. How can I assist you today?';
   }
   if (lower.includes('thank')) {
     return 'You\'re welcome! If you have any other questions, feel free to ask. Happy property hunting!';
@@ -67,7 +67,7 @@ export function Chatbot() {
     {
       id: generateId(),
       role: 'assistant',
-      content: 'Hello! I\'m the Philippine Skyland assistant. Ask me anything about our properties, services, or how to use the platform.',
+      content: 'Hello! I\'m the Skyland Homes assistant. Ask me anything about our properties, services, or how to use the platform.',
       timestamp: new Date(),
     },
   ]);
@@ -138,7 +138,7 @@ export function Chatbot() {
               </svg>
             </div>
             <div>
-              <h4 className="font-semibold text-sm">Philippine Skyland</h4>
+              <h4 className="font-semibold text-sm">Skyland Homes</h4>
               <p className="text-xs text-primary-100">Ask us anything</p>
             </div>
           </div>

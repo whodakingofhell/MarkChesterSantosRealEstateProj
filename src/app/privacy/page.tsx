@@ -1,8 +1,8 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Philippine Skyland MGT and DEVT OPC (PPSMDO)',
-  description: 'Privacy Policy for Philippine Skyland MGT and DEVT OPC (PPSMDO)',
+  title: 'Privacy Policy | Skyland Homes',
+  description: 'Privacy Policy for Skyland Homes',
 };
 
 export default function PrivacyPage() {
@@ -19,7 +19,7 @@ export default function PrivacyPage() {
               1. Introduction
             </h2>
             <p className="text-secondary-600">
-              Welcome to Philippine Skyland MGT and DEVT OPC (PPSMDO). We respect your privacy and are committed to protecting your personal data. This privacy policy explains how we collect, use, and protect your information when you use our platform.
+              Welcome to Skyland Homes. We respect your privacy and are committed to protecting your personal data. This privacy policy explains how we collect, use, and protect your information when you use our platform.
             </p>
           </section>
           
@@ -104,9 +104,7 @@ export default function PrivacyPage() {
               If you have questions about this privacy policy, please contact us at:
             </p>
             <p className="text-secondary-600 mt-2">
-              Globe: +63 917 472 2107<br />
-              Smart: +63 960 477 4147<br />
-              Email: nelsonaczon@gmail.com
+              Email: chesrakzxc@gmail.com
             </p>
           </section>
           

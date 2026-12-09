@@ -1,5 +1,5 @@
 # Deliverable 10-16: Architecture Diagrams
-## Nelson Aczon License Broker & Appraiser Platform
+## Skyland Homes demo
 
 **Document ID:** AD-001  
 **Version:** 1.0  
@@ -12,7 +12,7 @@
 ## 1. Document Overview
 
 ### 1.1 Purpose
-This document defines the architecture diagrams for the Nelson Aczon License Broker & Appraiser Platform. It includes system context, container, component, sequence, activity, and state diagrams.
+This document defines the architecture diagrams for the Skyland Homes demo. It includes system context, container, component, sequence, activity, and state diagrams.
 
 ### 1.2 Notation
 - **C4 Model:** System, Container, Component, Code
@@ -48,7 +48,7 @@ graph TB
     end
     
     subgraph "NALBAP System"
-        Platform[Nelson Aczon Platform]
+        Platform[Skyland Homes Platform]
     end
     
     Brokers --> Platform

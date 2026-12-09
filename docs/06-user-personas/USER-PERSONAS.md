@@ -1,5 +1,5 @@
 # Deliverable 6: User Personas
-## Nelson Aczon License Broker & Appraiser Platform
+## Skyland Homes demo
 
 **Document ID:** UP-001  
 **Version:** 1.0  
@@ -12,7 +12,7 @@
 ## 1. Document Overview
 
 ### 1.1 Purpose
-This document defines the user personas for the Nelson Aczon License Broker & Appraiser Platform. Personas represent the primary user types who will interact with the system.
+This document defines the user personas for the Skyland Homes demo. Personas represent the primary user types who will interact with the system.
 
 ### 1.2 Methodology
 Personas are based on:

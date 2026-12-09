@@ -1,5 +1,5 @@
 # Social Media & Contact Integration Design
-## Nelson Aczon License Broker & Appraiser Platform
+## Skyland Homes demo
 
 **Document ID:** INT-SOCIAL-001  
 **Version:** 1.0  
@@ -72,7 +72,7 @@ https://nalbap.com/profile/{professional-slug}
 **Examples:**
 - `https://nalbap.com/profile/john-santos-broker`
 - `https://nalbap.com/profile/maria-reyes-appraiser`
-- `https://nalbap.com/profile/nelson-aczon-broker`
+- `https://nalbap.com/profile/demo-broker`
 
 ### 3.2 Profile Page Layout
 

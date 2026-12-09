@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
+import { AuthPhoto } from '@/components/AuthPhoto';
 
 const Turnstile = dynamic(() => import('@/components/Turnstile'), { ssr: false });
 
@@ -49,11 +50,13 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-secondary-50 dark:bg-secondary-900 py-12 px-4">
+    <main className="grid min-h-[calc(100vh-8rem)] bg-white lg:grid-cols-2 dark:bg-secondary-900">
+      <AuthPhoto />
+      <div className="flex items-center justify-center px-5 py-16 sm:px-8">
       <div className="max-w-md w-full space-y-8">
         <div>
-          <h1 className="text-center text-3xl font-bold text-secondary-900 dark:text-white">
-            Philippine Skyland
+          <h1 className="text-center font-serif text-4xl font-medium text-secondary-900 dark:text-white">
+            Skyland Homes
           </h1>
           <h2 className="mt-2 text-center text-xl text-secondary-600 dark:text-secondary-400">
             Reset Your Password
@@ -88,7 +91,7 @@ export default function ForgotPasswordPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3 py-2 border border-secondary-300 dark:border-secondary-600 rounded-lg shadow-sm bg-white dark:bg-secondary-800 text-secondary-900 dark:text-white placeholder-secondary-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+              className="input-field"
               placeholder="you@example.com"
             />
           </div>
@@ -107,7 +110,7 @@ export default function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full flex justify-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="btn-primary w-full"
             >
               {isLoading ? 'Sending...' : 'Send Reset Link'}
             </button>
@@ -116,13 +119,14 @@ export default function ForgotPasswordPage() {
           <div className="text-center">
             <p className="text-sm text-secondary-600 dark:text-secondary-400">
               Remember your password?{' '}
-              <Link href="/auth/login" className="text-primary-600 hover:text-primary-700 font-medium">
+              <Link href="/auth/login" className="text-primary-700 underline underline-offset-4 hover:text-ink dark:text-primary-300">
                 Sign in
               </Link>
             </p>
           </div>
         </form>
       </div>
+    </div>
     </main>
   );
 }

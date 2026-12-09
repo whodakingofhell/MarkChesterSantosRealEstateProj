@@ -1,4 +1,4 @@
-# Project Summary: Nelson Aczon License Broker & Appraiser Platform
+# Project Summary: Skyland Homes demo
 ## Elite Global Engineering Council Review
 
 **Document ID:** SUMMARY-001  
@@ -11,7 +11,7 @@
 
 ## 1. Executive Summary
 
-The Nelson Aczon License Broker & Appraiser Platform (NALBAP) is an enterprise-grade License Broker & Property Appraisal Management Platform designed to support multi-tenant SaaS deployment for brokerage firms, licensed appraisers, and real estate professionals.
+The Skyland Homes demo (NALBAP) is an enterprise-grade License Broker & Property Appraisal Management Platform designed to support multi-tenant SaaS deployment for brokerage firms, licensed appraisers, and real estate professionals.
 
 ### 1.1 Project Status
 

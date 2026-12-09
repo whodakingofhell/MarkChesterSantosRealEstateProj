@@ -69,7 +69,7 @@ export async function GET() {
       const testResult = await transporter.sendMail({
         from: smtpFrom || smtpUser,
         to: smtpUser,
-        subject: 'Philippine Skyland - SMTP Test',
+        subject: 'Skyland Homes - SMTP Test',
         html: `
           <h2>SMTP Test Successful</h2>
           <p>If you received this email, your SMTP configuration is working correctly.</p>

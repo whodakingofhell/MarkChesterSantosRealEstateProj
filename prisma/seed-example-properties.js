@@ -94,22 +94,22 @@ const exampleProperties = [
 
 async function seedProperties() {
   try {
-    const nelsonUser = await prisma.user.findUnique({
-      where: { email: 'nelsonaczon@gmail.com' },
+    const brokerUser = await prisma.user.findUnique({
+      where: { email: 'demo-broker@example.com' },
       select: { id: true, brokerProfile: { select: { id: true } } },
     });
 
-    if (!nelsonUser) {
-      console.error('ERROR: Nelson Aczon account not found in database');
+    if (!brokerUser) {
+      console.error('ERROR: Demo broker account not found in database');
       process.exit(1);
     }
 
-    if (!nelsonUser.brokerProfile) {
-      console.error('ERROR: Nelson Aczon does not have a broker profile');
+    if (!brokerUser.brokerProfile) {
+      console.error('ERROR: Demo broker does not have a broker profile');
       process.exit(1);
     }
 
-    const brokerId = nelsonUser.brokerProfile.id;
+    const brokerId = brokerUser.brokerProfile.id;
     let created = 0;
 
     for (const property of exampleProperties) {

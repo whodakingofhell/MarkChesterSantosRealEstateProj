@@ -13,12 +13,12 @@ async function main() {
   const passwordHash = await bcrypt.hash(password, 12);
 
   const user = await prisma.user.upsert({
-    where: { email: 'nelsonaczon@gmail.com' },
+    where: { email: 'demo-broker@example.com' },
     update: {},
     create: {
-      email: 'nelsonaczon@gmail.com',
+      email: 'demo-broker@example.com',
       passwordHash,
-      name: 'Nelson Aczon',
+      name: 'Demo Broker',
       role: 'BROKER',
       isVerified: true,
       isActive: true,
@@ -31,27 +31,15 @@ async function main() {
     update: {},
     create: {
       userId: user.id,
-      licenseNumber: 'REA-001-2024',
-      licenseExpiry: new Date('2028-12-31'),
+      licenseNumber: 'DEMO-0001',
+      licenseExpiry: new Date('2099-12-31'),
       specializations: JSON.stringify(['Residential', 'Commercial', 'Land', 'Industrial']),
       yearsExperience: 10,
-      bio: 'Licensed Real Estate Broker and Appraiser with over 10 years of experience in the Philippine real estate market. Specializing in residential, commercial, and industrial properties across Metro Manila and surrounding areas. Committed to providing professional, ethical, and results-driven real estate services.',
-      photo: '/images/nelson-aczon.jpg',
-      socialMedia: JSON.stringify({
-        facebook: 'https://facebook.com/nelsonaczon',
-        instagram: 'https://instagram.com/nelsonaczon',
-        linkedin: 'https://linkedin.com/in/nelsonaczon',
-      }),
-      contactInfo: JSON.stringify({
-        phone: '+639174722107',
-        whatsapp: '+639174722107',
-        viber: '+639174722107',
-        email: 'nelsonaczon@gmail.com',
-      }),
-      slug: 'nelson-aczon',
+      bio: 'Example broker profile for the Skyland Homes portfolio demo. Listings shown under this profile are examples.',
+      socialMedia: JSON.stringify({}),
+      contactInfo: JSON.stringify({}),
+      slug: 'demo-broker',
       isVerified: true,
-      averageRating: 4.8,
-      totalReviews: 25,
     },
   });
   console.log('Broker profile created:', broker.id);

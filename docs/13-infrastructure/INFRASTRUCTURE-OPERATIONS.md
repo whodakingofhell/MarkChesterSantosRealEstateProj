@@ -1,5 +1,5 @@
 # Deliverable 21-30: Infrastructure & Operations
-## Nelson Aczon License Broker & Appraiser Platform
+## Skyland Homes demo
 
 **Document ID:** INFRA-001  
 **Version:** 1.0  
@@ -12,7 +12,7 @@
 ## 1. Document Overview
 
 ### 1.1 Purpose
-This document defines the infrastructure and operations strategy for the Nelson Aczon License Broker & Appraiser Platform. It covers disaster recovery, backup, monitoring, logging, CI/CD, infrastructure, deployment, testing, and release management.
+This document defines the infrastructure and operations strategy for the Skyland Homes demo. It covers disaster recovery, backup, monitoring, logging, CI/CD, infrastructure, deployment, testing, and release management.
 
 ### 1.2 Scope
 - Disaster Recovery Plan
