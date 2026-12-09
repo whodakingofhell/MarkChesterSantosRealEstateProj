@@ -3,6 +3,7 @@
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import { AuthPhoto } from '@/components/AuthPhoto';
 
 function ResetPasswordForm() {
   const searchParams = useSearchParams();
@@ -81,23 +82,28 @@ function ResetPasswordForm() {
 
   if (!token) {
     return (
-      <main className="min-h-screen flex items-center justify-center bg-secondary-50 dark:bg-secondary-900 py-12 px-4">
+      <main className="grid min-h-[calc(100vh-8rem)] bg-white lg:grid-cols-2 dark:bg-secondary-900">
+      <AuthPhoto />
+      <div className="flex items-center justify-center px-5 py-16 sm:px-8">
         <div className="max-w-md w-full text-center space-y-4">
           <h1 className="text-2xl font-bold text-secondary-900 dark:text-white">Invalid Reset Link</h1>
           <p className="text-secondary-600">This password reset link is invalid or has expired.</p>
-          <Link href="/auth/forgot-password" className="text-primary-600 hover:text-primary-700 font-medium">
+          <Link href="/auth/forgot-password" className="text-primary-700 underline underline-offset-4 hover:text-ink dark:text-primary-300">
             Request a new reset link
           </Link>
         </div>
-      </main>
+      </div>
+    </main>
     );
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-secondary-50 dark:bg-secondary-900 py-12 px-4">
+    <main className="grid min-h-[calc(100vh-8rem)] bg-white lg:grid-cols-2 dark:bg-secondary-900">
+      <AuthPhoto />
+      <div className="flex items-center justify-center px-5 py-16 sm:px-8">
       <div className="max-w-md w-full space-y-8">
         <div>
-          <h1 className="text-center text-3xl font-bold text-secondary-900 dark:text-white">
+          <h1 className="text-center font-serif text-4xl font-medium text-secondary-900 dark:text-white">
             Philippine Skyland
           </h1>
           <h2 className="mt-2 text-center text-xl text-secondary-600 dark:text-secondary-400">
@@ -133,7 +139,7 @@ function ResetPasswordForm() {
                   required
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full px-3 py-2 border border-secondary-300 dark:border-secondary-600 rounded-lg shadow-sm bg-white dark:bg-secondary-800 text-secondary-900 dark:text-white placeholder-secondary-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+                  className="input-field"
                   placeholder="At least 8 characters"
                 />
               </div>
@@ -148,7 +154,7 @@ function ResetPasswordForm() {
                   required
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full px-3 py-2 border border-secondary-300 dark:border-secondary-600 rounded-lg shadow-sm bg-white dark:bg-secondary-800 text-secondary-900 dark:text-white placeholder-secondary-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+                  className="input-field"
                   placeholder="Re-enter your password"
                 />
               </div>
@@ -169,7 +175,7 @@ function ResetPasswordForm() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full flex justify-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="btn-primary w-full"
               >
                 {isLoading ? 'Resetting...' : 'Reset Password'}
               </button>
@@ -177,6 +183,7 @@ function ResetPasswordForm() {
           </form>
         )}
       </div>
+    </div>
     </main>
   );
 }
@@ -184,7 +191,7 @@ function ResetPasswordForm() {
 export default function ResetPasswordPage() {
   return (
     <Suspense fallback={
-      <main className="min-h-screen flex items-center justify-center bg-secondary-50 dark:bg-secondary-900">
+      <main className="min-h-[60vh] flex items-center justify-center bg-white dark:bg-secondary-900">
         <div className="text-secondary-500">Loading...</div>
       </main>
     }>

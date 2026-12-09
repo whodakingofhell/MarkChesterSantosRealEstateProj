@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
+import { AuthPhoto } from '@/components/AuthPhoto';
 
 const Turnstile = dynamic(() => import('@/components/Turnstile'), { ssr: false });
 
@@ -70,13 +71,15 @@ export default function RegisterPage() {
   };
   
   return (
-    <main className="min-h-screen flex items-center justify-center bg-secondary-50 py-12 px-4 sm:px-6 lg:px-8">
+    <main className="grid min-h-[calc(100vh-8rem)] bg-white lg:grid-cols-2 dark:bg-secondary-900">
+      <AuthPhoto />
+      <div className="flex items-center justify-center px-5 py-16 sm:px-8">
       <div className="max-w-md w-full space-y-8">
         <div>
-          <h1 className="text-center text-3xl font-bold text-secondary-900">
+          <h1 className="text-center font-serif text-4xl font-medium text-secondary-900 dark:text-white">
             Philippine Skyland
           </h1>
-          <h2 className="mt-2 text-center text-xl text-secondary-600">
+          <h2 className="mt-2 text-center text-xl text-secondary-600 dark:text-secondary-400">
             MGT and DEVT OPC (PPSMDO)
           </h2>
           <p className="mt-1 text-center text-sm text-secondary-500">
@@ -205,13 +208,14 @@ export default function RegisterPage() {
           <div className="text-center">
             <p className="text-secondary-600">
               Already have an account?{' '}
-              <Link href="/auth/login" className="text-primary-600 hover:text-primary-700 font-medium">
+              <Link href="/auth/login" className="text-primary-700 underline underline-offset-4 hover:text-ink dark:text-primary-300">
                 Sign in
               </Link>
             </p>
           </div>
         </form>
       </div>
+    </div>
     </main>
   );
 }
