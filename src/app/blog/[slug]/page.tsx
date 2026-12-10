@@ -17,10 +17,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return { title: 'Not Found' };
 
   return {
-    title: `${post.title} - Skyland Homes`,
+    title: post.title,
     description: post.description,
     keywords: post.keywords,
+    alternates: { canonical: `/blog/${slug}` },
     openGraph: {
+      url: `/blog/${slug}`,
       title: post.title,
       description: post.description,
       type: 'article',
@@ -56,39 +58,72 @@ export default async function BlogPostPage({ params }: Props) {
     },
   };
 
+  // Small markdown renderer for our own posts in content/blog. Line based so lists
+  // get a real <ul>/<ol>, tables get a <table>, and the post's own "# " title is
+  // dropped (the page already renders post.title as the only <h1>).
   function renderMarkdown(content: string): string {
-    return content
-      .replace(/^### (.*$)/gm, '<h3 class="text-xl font-semibold text-secondary-900 dark:text-white mt-8 mb-3">$1</h3>')
-      .replace(/^## (.*$)/gm, '<h2 class="text-2xl font-bold text-secondary-900 dark:text-white mt-10 mb-4">$1</h2>')
-      .replace(/^# (.*$)/gm, '<h1 class="text-3xl font-bold text-secondary-900 dark:text-white mb-6">$1</h1>')
-      .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-secondary-900 dark:text-white">$1</strong>')
-      .replace(/\*(.*?)\*/g, '<em>$1</em>')
-      .replace(/`(.*?)`/g, '<code class="bg-secondary-100 dark:bg-secondary-700 px-1.5 py-0.5 rounded text-sm">$1</code>')
-      .replace(/^\| (.*?) \|$/gm, (match) => {
-        const cells = match.split('|').filter(Boolean).map((c) => c.trim());
-        return `<tr>${cells.map((c) => `<td class="border border-secondary-200 dark:border-secondary-700 px-4 py-2">${c}</td>`).join('')}</tr>`;
-      })
-      .replace(/^---$/gm, '<hr class="my-8 border-secondary-200 dark:border-secondary-700" />')
-      .replace(/^- (.*$)/gm, '<li class="ml-6 mb-1">$1</li>')
-      .replace(/^[0-9]+\. (.*$)/gm, '<li class="ml-6 mb-1 list-decimal">$1</li>')
-      .replace(/\n\n/g, '</p><p class="mb-4 text-secondary-700 dark:text-secondary-300 leading-relaxed">')
-      .replace(/\n/g, '<br/>');
+    const inline = (t: string) =>
+      t
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-secondary-900 dark:text-white">$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+        .replace(/`(.*?)`/g, '<code class="bg-secondary-100 dark:bg-secondary-700 px-1.5 py-0.5 rounded text-sm">$1</code>');
+    const out: string[] = [];
+    let list: 'ul' | 'ol' | null = null;
+    let table = false;
+    let para: string[] = [];
+    const flushPara = () => {
+      if (para.length) out.push(`<p class="mb-4 text-secondary-700 dark:text-secondary-300 leading-relaxed">${inline(para.join(' '))}</p>`);
+      para = [];
+    };
+    const closeBlocks = () => {
+      flushPara();
+      if (list) { out.push(`</${list}>`); list = null; }
+      if (table) { out.push('</tbody></table></div>'); table = false; }
+    };
+    for (const raw of content.split('\n')) {
+      const line = raw.trimEnd();
+      let m: RegExpMatchArray | null;
+      if (!line.trim()) { closeBlocks(); continue; }
+      if (/^# /.test(line)) { closeBlocks(); continue; }
+      if ((m = line.match(/^### (.*)$/))) { closeBlocks(); out.push(`<h3 class="text-xl font-semibold text-secondary-900 dark:text-white mt-8 mb-3">${inline(m[1])}</h3>`); continue; }
+      if ((m = line.match(/^## (.*)$/))) { closeBlocks(); out.push(`<h2 class="text-2xl font-bold text-secondary-900 dark:text-white mt-10 mb-4">${inline(m[1])}</h2>`); continue; }
+      if (/^---$/.test(line)) { closeBlocks(); out.push('<hr class="my-8 border-secondary-200 dark:border-secondary-700" />'); continue; }
+      if (/^\|.*\|$/.test(line)) {
+        if (/^\|[\s:|-]+\|$/.test(line)) continue; // header separator row
+        if (!table) { closeBlocks(); out.push('<div class="overflow-x-auto my-6" tabindex="0" role="region" aria-label="Table"><table class="border-collapse"><tbody>'); table = true; }
+        const cells = line.split('|').slice(1, -1).map((c) => c.trim());
+        out.push(`<tr>${cells.map((c) => `<td class="border border-secondary-200 dark:border-secondary-700 px-4 py-2">${inline(c)}</td>`).join('')}</tr>`);
+        continue;
+      }
+      const ul = line.match(/^- (.*)$/);
+      const ol = line.match(/^[0-9]+\. (.*)$/);
+      if (ul || ol) {
+        const kind = ul ? 'ul' : 'ol';
+        if (list !== kind) { closeBlocks(); out.push(kind === 'ul' ? '<ul class="list-disc ml-6 mb-4">' : '<ol class="list-decimal ml-6 mb-4">'); list = kind; }
+        out.push(`<li class="mb-1">${inline((ul ?? ol)![1])}</li>`);
+        continue;
+      }
+      if (list || table) closeBlocks();
+      para.push(line.trim());
+    }
+    closeBlocks();
+    return out.join('\n');
   }
 
   return (
     <main className="min-h-screen bg-secondary-50 dark:bg-secondary-900">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       <div className="bg-white dark:bg-secondary-800 border-b border-secondary-200 dark:border-secondary-700">
         <div className="container mx-auto px-4 py-3">
-          <nav className="text-sm text-secondary-600 dark:text-secondary-400">
+          <nav aria-label="Breadcrumb" className="text-sm text-secondary-600 dark:text-secondary-400">
             <Link href="/" className="hover:text-primary-600">Home</Link>
-            <span className="mx-2">/</span>
+            <span className="mx-2" aria-hidden="true">/</span>
             <Link href="/blog" className="hover:text-primary-600">Blog</Link>
-            <span className="mx-2">/</span>
+            <span className="mx-2" aria-hidden="true">/</span>
             <span className="text-secondary-900 dark:text-white">{post.title}</span>
           </nav>
         </div>

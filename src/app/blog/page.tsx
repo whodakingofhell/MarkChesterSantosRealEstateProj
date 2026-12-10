@@ -3,8 +3,9 @@ import Link from 'next/link';
 import { getAllBlogPosts } from '@/lib/blog';
 
 export const metadata: Metadata = {
-  title: 'Blog - Skyland Homes',
-  description: 'Real estate tips, guides, and market insights for Philippine property buyers and investors.',
+  title: 'Blog: buying and investing in Philippine property',
+  description: 'Guides for Philippine property buyers and investors: how buying works, what to check, and how the Metro Manila market moves. Part of a portfolio demo.',
+  alternates: { canonical: '/blog' },
 };
 
 export default function BlogPage() {
