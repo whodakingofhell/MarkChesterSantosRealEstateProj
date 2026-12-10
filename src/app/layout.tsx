@@ -40,7 +40,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_PH',
-    url: 'https://philippine-skyland.vercel.app',
     siteName: 'Skyland Homes',
     title: 'Skyland Homes (portfolio demo)',
     description: 'Skyland Homes is a portfolio demo of a Philippine property listing and appraisal platform, built by Mark Chester Santos. Listings are examples.',
