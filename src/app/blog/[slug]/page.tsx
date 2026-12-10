@@ -29,6 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: post.date,
       authors: [post.author],
       siteName: 'Skyland Homes',
+      images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Skyland Homes, a portfolio demo by Mark Chester Santos' }],
     },
   };
 }
