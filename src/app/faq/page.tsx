@@ -1,8 +1,9 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'FAQ | Skyland Homes',
+  title: 'FAQ',
   description: 'Frequently asked questions about Skyland Homes, a real estate portfolio demo by Mark Chester Santos.',
+  alternates: { canonical: '/faq' },
 };
 
 const faqs = [

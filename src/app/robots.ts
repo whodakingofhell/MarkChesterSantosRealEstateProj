@@ -6,7 +6,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/dashboard/', '/auth/', '/_next/'],
+        // /_next/ stays crawlable: Google needs the CSS and JS to render pages.
+        disallow: ['/api/', '/dashboard/', '/auth/'],
       },
     ],
     sitemap: 'https://philippine-skyland.vercel.app/sitemap.xml',

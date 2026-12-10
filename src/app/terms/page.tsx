@@ -1,8 +1,9 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | Skyland Homes',
-  description: 'Terms of Service for Skyland Homes',
+  title: 'Terms of Service',
+  description: 'The terms for using Skyland Homes, a real estate portfolio demo by Mark Chester Santos. Listings on it are examples.',
+  alternates: { canonical: '/terms' },
 };
 
 export default function TermsPage() {

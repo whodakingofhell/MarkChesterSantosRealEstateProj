@@ -1,8 +1,9 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Skyland Homes',
-  description: 'Privacy Policy for Skyland Homes',
+  title: 'Privacy Policy',
+  description: 'What Skyland Homes, a real estate portfolio demo, collects, how it is used and protected, who sees it, and your rights.',
+  alternates: { canonical: '/privacy' },
 };
 
 export default function PrivacyPage() {

@@ -37,30 +37,17 @@ export const metadata: Metadata = {
   creator: 'Mark Chester Santos',
   publisher: 'Mark Chester Santos',
   metadataBase: new URL('https://philippine-skyland.vercel.app'),
-  alternates: {
-    canonical: '/',
-  },
   openGraph: {
     type: 'website',
     locale: 'en_PH',
-    url: 'https://philippine-skyland.vercel.app',
     siteName: 'Skyland Homes',
     title: 'Skyland Homes (portfolio demo)',
     description: 'Skyland Homes is a portfolio demo of a Philippine property listing and appraisal platform, built by Mark Chester Santos. Listings are examples.',
-    images: [
-      {
-        url: '/og-image.svg',
-        width: 1200,
-        height: 630,
-        alt: 'Skyland Homes',
-      },
-    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Skyland Homes (portfolio demo)',
     description: 'Skyland Homes is a portfolio demo of a Philippine property listing and appraisal platform, built by Mark Chester Santos. Listings are examples.',
-    images: ['/og-image.svg'],
   },
   robots: {
     index: true,
@@ -78,9 +65,11 @@ export const metadata: Metadata = {
     shortcut: '/favicon.svg',
     apple: '/favicon.svg',
   },
-  verification: {
-    google: 'google745da16c350fda3d',
-  },
+  // Search Console: the HTML-file method lives at /google745da16c350fda3d.html.
+  // To use the meta-tag method instead, set NEXT_PUBLIC_GSC_VERIFICATION to the tag's content value.
+  verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION }
+    : undefined,
 };
 
 export default function RootLayout({
@@ -91,8 +80,6 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className={`${serif.variable} ${sans.variable}`}>
       <head>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <script
           dangerouslySetInnerHTML={{
             __html: `

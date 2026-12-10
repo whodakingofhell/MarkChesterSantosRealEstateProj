@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ExampleImage } from '@/components/ExampleImage';
 import { HomeActions } from '@/components/HomeActions';
@@ -9,6 +10,8 @@ import { ChipWords } from '@/components/studio/ChipWords';
 import { HouseStage } from '@/components/studio/HouseStage';
 import { TypeStrip } from '@/components/studio/TypeStrip';
 import { AreaPile } from '@/components/studio/AreaPile';
+
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 const SEARCH_TYPES = [
   { value: '', label: 'Any type' },

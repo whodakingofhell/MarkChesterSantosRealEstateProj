@@ -1,21 +1,41 @@
 import { MetadataRoute } from 'next';
+import { getAllBlogPosts } from '@/lib/blog';
+import { prisma } from '@/lib/prisma';
 
 const BASE_URL = 'https://philippine-skyland.vercel.app';
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPages = [
-    { url: BASE_URL, lastModified: new Date(), changeFrequency: 'weekly' as const, priority: 1.0 },
-    { url: `${BASE_URL}/properties`, lastModified: new Date(), changeFrequency: 'daily' as const, priority: 0.9 },
-    { url: `${BASE_URL}/blog`, lastModified: new Date(), changeFrequency: 'weekly' as const, priority: 0.8 },
-    { url: `${BASE_URL}/blog/metro-manila-real-estate-2026`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.7 },
-    { url: `${BASE_URL}/blog/how-to-buy-house-philippines`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.7 },
-    { url: `${BASE_URL}/blog/investment-guide-real-estate`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.7 },
-    { url: `${BASE_URL}/faq`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.5 },
-    { url: `${BASE_URL}/privacy`, lastModified: new Date(), changeFrequency: 'yearly' as const, priority: 0.3 },
-    { url: `${BASE_URL}/terms`, lastModified: new Date(), changeFrequency: 'yearly' as const, priority: 0.3 },
-    { url: `${BASE_URL}/auth/login`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.4 },
-    { url: `${BASE_URL}/auth/register`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.4 },
+// Rebuilt at most once an hour so new listings show up without a redeploy.
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const pages: MetadataRoute.Sitemap = [
+    { url: BASE_URL, changeFrequency: 'weekly', priority: 1.0 },
+    { url: `${BASE_URL}/properties`, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${BASE_URL}/blog`, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${BASE_URL}/faq`, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${BASE_URL}/privacy`, changeFrequency: 'yearly', priority: 0.2 },
+    { url: `${BASE_URL}/terms`, changeFrequency: 'yearly', priority: 0.2 },
   ];
 
-  return staticPages;
+  for (const post of getAllBlogPosts()) {
+    pages.push({ url: `${BASE_URL}/blog/${post.slug}`, lastModified: new Date(post.date), changeFrequency: 'monthly', priority: 0.6 });
+  }
+
+  // Auth pages are left out on purpose: robots.txt blocks /auth/, and a sitemap
+  // must not list URLs that robots.txt blocks.
+  try {
+    const listings = await prisma.property.findMany({
+      where: { status: 'ACTIVE' },
+      select: { id: true, updatedAt: true },
+      orderBy: { updatedAt: 'desc' },
+      take: 5000,
+    });
+    for (const p of listings) {
+      pages.push({ url: `${BASE_URL}/properties/${p.id}`, lastModified: p.updatedAt, changeFrequency: 'weekly', priority: 0.8 });
+    }
+  } catch {
+    // Database unreachable at build time: ship the static pages rather than fail the build.
+  }
+
+  return pages;
 }

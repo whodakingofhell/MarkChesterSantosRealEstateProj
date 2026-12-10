@@ -27,7 +27,7 @@ export async function GET() {
       host: smtpHost || 'NOT SET',
       port: smtpPort || 'NOT SET',
       user: smtpUser ? `${smtpUser.substring(0, 3)}***` : 'NOT SET',
-      pass: smtpPass ? `${'*'.repeat(smtpPass.length)}` : 'NOT SET',
+      pass: smtpPass ? 'SET' : 'NOT SET',
       from: smtpFrom || 'NOT SET',
       secure: smtpPort === '465',
     };

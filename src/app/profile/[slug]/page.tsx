@@ -87,12 +87,14 @@ export async function generateMetadata({ params }: ProfilePageProps): Promise<Me
   }
 
   return {
-    title: `${professional.name} - ${professional.title} | Skyland Homes`,
+    title: `${professional.name}, ${professional.title}`,
     description: professional.bio,
+    alternates: { canonical: `/profile/${slug}` },
     openGraph: {
-      title: `${professional.name} - ${professional.title}`,
+      title: `${professional.name}, ${professional.title}`,
       description: professional.bio,
       type: 'profile',
+      images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Skyland Homes, a portfolio demo by Mark Chester Santos' }],
     },
   };
 }
