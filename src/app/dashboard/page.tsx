@@ -136,7 +136,7 @@ export default function DashboardPage() {
                   </p>
                   <button
                     onClick={() => setShowRevenue(!showRevenue)}
-                    className="text-secondary-400 hover:text-secondary-600 dark:hover:text-secondary-300 transition-colors"
+                    className="text-secondary-500 hover:text-secondary-600 dark:hover:text-secondary-300 transition-colors"
                     aria-label={showRevenue ? 'Hide revenue' : 'Show revenue'}
                   >
                     {showRevenue ? (

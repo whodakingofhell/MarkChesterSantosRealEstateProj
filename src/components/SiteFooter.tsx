@@ -4,7 +4,7 @@ import { ChipWords } from './studio/ChipWords';
 export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-secondary-200 bg-white dark:border-secondary-750 dark:bg-secondary-950">
+    <footer className="border-t rule-gold bg-white dark:border-secondary-750 dark:bg-secondary-950">
       <div className="wrap grid gap-4 pt-16 sm:grid-cols-2">
         <div className="note note-a">
           <p className="note-k">Buying or renting</p>
@@ -51,7 +51,7 @@ export function SiteFooter() {
           </ul>
         </nav>
       </div>
-      <div className="wrap flex flex-col gap-2 border-t border-secondary-200 py-6 text-xs text-secondary-500 dark:border-secondary-750 dark:text-secondary-500 sm:flex-row sm:justify-between">
+      <div className="wrap flex flex-col gap-2 border-t border-secondary-200 py-6 text-xs text-secondary-500 dark:border-secondary-750 dark:text-secondary-400 sm:flex-row sm:justify-between">
         <p>© {year} Skyland Homes. A portfolio demo by Mark Chester Santos.</p>
         <p>Home page photos are licensed examples from Unsplash, not current listings.</p>
       </div>

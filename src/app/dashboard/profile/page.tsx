@@ -415,7 +415,7 @@ export default function DashboardProfilePage() {
               {photoError && (
                 <p className="text-xs text-red-500 mt-1">{photoError}</p>
               )}
-              <p className="text-xs text-secondary-400 dark:text-secondary-500 mt-1">
+              <p className="text-xs text-secondary-500 dark:text-secondary-400 mt-1">
                 JPEG, PNG, or WebP. Max 5MB.
               </p>
             </div>
@@ -425,7 +425,7 @@ export default function DashboardProfilePage() {
                 Account
               </h4>
               <div className="flex items-center gap-2 text-sm text-secondary-700 dark:text-secondary-300">
-                <svg className="w-4 h-4 text-secondary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-secondary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
                 <span className="truncate">{session.user?.email}</span>
@@ -544,13 +544,13 @@ export default function DashboardProfilePage() {
                 onClick={() => docInputRef.current?.click()}
                 className="border-2 border-dashed border-secondary-300 dark:border-secondary-600 rounded-lg p-8 text-center cursor-pointer hover:border-primary-400 transition-colors"
               >
-                <svg className="w-10 h-10 text-secondary-400 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-10 h-10 text-secondary-500 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                 </svg>
                 <p className="text-sm text-secondary-600 dark:text-secondary-400 font-medium">
                   Drop files here or click to browse
                 </p>
-                <p className="text-xs text-secondary-400 dark:text-secondary-500 mt-1">
+                <p className="text-xs text-secondary-500 dark:text-secondary-400 mt-1">
                   PDF, JPG, PNG accepted
                 </p>
               </div>
@@ -590,7 +590,7 @@ export default function DashboardProfilePage() {
                           e.stopPropagation();
                           removeDocument(i);
                         }}
-                        className="ml-3 text-secondary-400 hover:text-red-500 transition-colors shrink-0"
+                        className="ml-3 text-secondary-500 hover:text-red-500 transition-colors shrink-0"
                       >
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -646,7 +646,7 @@ export default function DashboardProfilePage() {
                 </div>
               </div>
 
-              <p className="text-xs text-secondary-400 dark:text-secondary-500 mt-2 mb-4">
+              <p className="text-xs text-secondary-500 dark:text-secondary-400 mt-2 mb-4">
                 Min 8 chars, 1 uppercase, 1 lowercase, 1 number, 1 special character.
               </p>
 

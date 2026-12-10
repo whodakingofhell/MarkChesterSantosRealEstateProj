@@ -263,8 +263,8 @@ export function InteriorTour(props: Props) {
               <div className="flex items-end gap-3">
                 <VoiceRing level={level} speaking={speaking} className="h-12 w-12 shrink-0 sm:h-14 sm:w-14" />
                 <div className="pointer-events-auto min-w-0 max-w-xl text-white">
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-[#e8d3a4]">{label(current)}</p>
-                  <p aria-live="polite" className="mt-1 text-[13px] leading-relaxed sm:text-sm">{line.text}</p>
+                  <p className="text-xs uppercase tracking-[0.18em] text-[#e8d3a4]">{label(current)}</p>
+                  <p aria-live="polite" className="mt-1 text-xs leading-relaxed sm:text-sm">{line.text}</p>
                   {!isPlaying && !speaking && nextIds.length > 0 && (
                     <div className="mt-2.5 flex flex-wrap gap-2">
                       {nextIds.map((id, i) => (
