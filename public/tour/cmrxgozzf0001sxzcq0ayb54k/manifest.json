@@ -1,0 +1,120 @@
+{
+ "version": 1,
+ "voice": "kokoro:bm_george",
+ "stops": {
+  "r0": {
+   "pano": "r0.webp",
+   "heading": -2.147,
+   "pos": [
+    4.671,
+    3.333
+   ],
+   "audio": "r0.mp3",
+   "text": "The living room, about 26 square meters. The floor-to-ceiling windows come straight from the listing, and they draw the eye out to the garden. Rather good for a quiet Sunday."
+  },
+  "r1": {
+   "pano": "r1.webp",
+   "heading": -2.5968,
+   "pos": [
+    7.957,
+    3.333
+   ],
+   "audio": "r1.mp3",
+   "text": "The dining room, about 13 square meters, open to the living area. Nobody is tucked away in a corner here."
+  },
+  "r3": {
+   "pano": "r3.webp",
+   "heading": -0.7289,
+   "pos": [
+    2.639,
+    5.368
+   ],
+   "audio": "r3.mp3",
+   "text": "And the kitchen, about 14 square meters. The listing mentions a modular kitchen. A sensible run of counter along the wall."
+  },
+  "r2": {
+   "pano": "r2.webp",
+   "heading": 2.8222,
+   "pos": [
+    9.604,
+    3.333
+   ],
+   "audio": "r2.mp3",
+   "text": "This is the lanai. The landscaped garden is just beyond. Weekends would be spent out here, I suspect."
+  },
+  "r5": {
+   "pano": "r5.webp",
+   "heading": 1.0877,
+   "pos": [
+    5.818,
+    5.368
+   ],
+   "audio": "r5.mp3",
+   "text": "The garage. Room for 2 cars, as the listing states. Most welcome in the rainy season."
+  },
+  "r4": {
+   "pano": "r4.webp",
+   "heading": -0.0424,
+   "pos": [
+    3.868,
+    5.368
+   ],
+   "audio": "r4.mp3",
+   "text": "The powder room, so guests needn't go upstairs."
+  },
+  "r10": {
+   "pano": "r10.webp",
+   "heading": 0.7383,
+   "pos": [
+    8.132,
+    5.347
+   ],
+   "audio": "r10.mp3",
+   "text": "The family room upstairs, about 14 square meters, set up here as a study. Quiet enough for proper work."
+  },
+  "r6": {
+   "pano": "r6.webp",
+   "heading": -2.1074,
+   "pos": [
+    4.993,
+    3.312
+   ],
+   "audio": "r6.mp3",
+   "text": "Upstairs now. The principal bedroom, about 27 square meters. It sits on the quieter side of the house. There are 2 more bedrooms along the hall."
+  },
+  "r7": {
+   "pano": "r7.webp",
+   "heading": 2.3234,
+   "pos": [
+    7.335,
+    3.312
+   ],
+   "audio": "r7.mp3",
+   "text": "Bedroom 2, about 20 square meters. Well suited to a guest or a child."
+  },
+  "r8": {
+   "pano": "r8.webp",
+   "heading": -0.96,
+   "pos": [
+    4.008,
+    5.347
+   ],
+   "audio": "r8.mp3",
+   "text": "Bedroom 3, about 20 square meters. It could serve as a home office just as well."
+  },
+  "r9": {
+   "pano": "r9.webp",
+   "heading": -0.3694,
+   "pos": [
+    6.431,
+    5.347
+   ],
+   "audio": "r9.mp3",
+   "text": "The bathroom, about 8 square meters. There are 2 in total. Bright and simple."
+  },
+  "overview": {
+   "audio": "overview.mp3",
+   "text": "Welcome. Do come in. This is the Modern 3-Bedroom House and Lot in BGC. 3 bedrooms, two floors, about 90 square meters each.  A word of caution: these rooms are an illustration built from the listing details, not photographs of the property. Where would you like to begin?"
+  }
+ }
+}
