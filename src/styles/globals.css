@@ -139,3 +139,13 @@ html.js [data-reveal].is-in { opacity: 1; transform: none; }
   [data-parallax] > [data-parallax-layer] { transform: none; }
   .tilt { transform: none; }
 }
+
+/* ---------- Tour voice ring ---------- */
+.voice-ring__orbit { transform-origin: 50% 50%; animation: vr-orbit 18s linear infinite; }
+.voice-ring.is-speaking .voice-ring__orbit { animation-duration: 6s; }
+.voice-ring { filter: drop-shadow(0 0 0 rgba(201,169,110,0)); transition: filter .4s ease; }
+.voice-ring.is-speaking { filter: drop-shadow(0 0 10px rgba(232,211,164,0.45)); }
+@keyframes vr-orbit { to { transform: rotate(360deg) } }
+@media (prefers-reduced-motion: reduce) {
+  .voice-ring__orbit { animation: none; }
+}

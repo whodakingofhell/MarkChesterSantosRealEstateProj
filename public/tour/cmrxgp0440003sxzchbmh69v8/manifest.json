@@ -1,0 +1,50 @@
+{
+ "version": 1,
+ "voice": "kokoro:bm_george",
+ "stops": {
+  "road": {
+   "pano": "road.webp",
+   "heading": 0.0,
+   "pos": [
+    9.119,
+    -6
+   ],
+   "audio": "road.mp3",
+   "text": "This is the approach from Laiya-Apbuy Road. The listing notes it is accessible via SLEX, which matters a great deal if you intend to build. The posts mark the corners."
+  },
+  "center": {
+   "pano": "center.webp",
+   "heading": 0.0776,
+   "pos": [
+    7.119,
+    11.708
+   ],
+   "audio": "center.mp3",
+   "text": "We are now at the middle of the lot. According to the listing, electricity and a water source are available. The trees, I am told, are part of the charm."
+  },
+  "shore": {
+   "pano": "shore.webp",
+   "heading": 0.0,
+   "pos": [
+    9.119,
+    31.415
+   ],
+   "audio": "shore.mp3",
+   "text": "Now, the shoreline. The water sits right at the edge of the lot. White sand, as the listing promises. Mornings here would be rather pleasant."
+  },
+  "corner": {
+   "pano": "corner.webp",
+   "heading": -2.6488,
+   "pos": [
+    19.738,
+    28.915
+   ],
+   "audio": "corner.mp3",
+   "text": "Finally, the far corner, where you can take in the full width. At 12 million pesos, that comes to about 24,000 pesos a square meter. Shall I put you in touch with the broker?"
+  },
+  "overview": {
+   "audio": "overview.mp3",
+   "text": "Good day. This is the lot in San Juan. 500 square meters, roughly 18 by 27 meters. A word of caution: these views are an illustration built from the listing details, not a survey or photographs. Shall we begin at the road?"
+  }
+ }
+}

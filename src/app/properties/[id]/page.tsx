@@ -7,6 +7,7 @@ import { useSession } from 'next-auth/react';
 import { ContactButtons } from '@/components/ContactButtons';
 import { Flyover3D } from '@/components/Flyover3D';
 import { PinEditor } from '@/components/PinEditor';
+import { InteriorTour } from '@/components/tour/InteriorTour';
 
 interface Property {
   id: string;
@@ -212,7 +213,7 @@ export default function PropertyPage() {
 
       <div className="wrap pb-16 pt-4">
         <div className="grid gap-10 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+          <div className="min-w-0 lg:col-span-2 space-y-6">
             <div className="bg-white dark:bg-secondary-900">
               <div className="aspect-[16/10] bg-secondary-100 dark:bg-secondary-800">
                 <img src={imageUrls[selectedImage]} alt={property.title} className="w-full h-full object-cover" />
@@ -340,6 +341,28 @@ export default function PropertyPage() {
                 </>
               )}
             </div>
+            <section aria-labelledby="tour-heading" className="border-t border-secondary-200 pt-8 mb-10 dark:border-secondary-750">
+              <p className="kicker mb-2">3D tour</p>
+              <h2 id="tour-heading" className="font-serif text-3xl text-ink dark:text-white mb-4">
+                {['LOT_ONLY', 'FARM_LOT', 'LAND'].includes(property.propertyType) || (property.propertyType === 'BEACHFRONT' && !property.floorArea) ? 'Walk the lot' : 'Step inside'}
+              </h2>
+              <InteriorTour
+                id={property.id}
+                title={property.title}
+                address={property.address}
+                city={property.city}
+                province={property.province}
+                price={property.price}
+                propertyType={property.propertyType}
+                bedrooms={property.bedrooms}
+                bathrooms={property.bathrooms}
+                floorArea={property.floorArea}
+                lotArea={property.lotArea}
+                carGarage={property.carGarage}
+                features={features}
+              />
+            </section>
+
             {property.latitude != null && property.longitude != null && (
               <section aria-labelledby="flyover-heading" className="border-t border-secondary-200 pt-8 dark:border-secondary-750">
                 <h2 id="flyover-heading" className="font-serif text-2xl text-ink dark:text-white mb-1">Look around in 3D</h2>

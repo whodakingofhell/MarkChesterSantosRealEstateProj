@@ -1,0 +1,50 @@
+{
+ "version": 1,
+ "voice": "kokoro:bm_george",
+ "stops": {
+  "r0": {
+   "pano": "r0.webp",
+   "heading": 1.919,
+   "pos": [
+    1.72,
+    4.572
+   ],
+   "audio": "r0.mp3",
+   "text": "The main floor, about 73 square meters. Ground floor, so the glass frontage works hard for you. Centralized AC as well."
+  },
+  "r3": {
+   "pano": "r3.webp",
+   "heading": -0.7269,
+   "pos": [
+    7.154,
+    6.681
+   ],
+   "audio": "r3.mp3",
+   "text": "A small pantry at the back, so staff can take a break away from the front."
+  },
+  "r4": {
+   "pano": "r4.webp",
+   "heading": 0.9262,
+   "pos": [
+    9.159,
+    6.681
+   ],
+   "audio": "r4.mp3",
+   "text": "The back office, about 17 square meters. Fiber internet ready, so video calls are no trouble."
+  },
+  "r1": {
+   "pano": "r1.webp",
+   "heading": -0.4811,
+   "pos": [
+    1.532,
+    6.681
+   ],
+   "audio": "r1.mp3",
+   "text": "The restrooms, about 9 square meters. There are 2 in total. Kept simple and easy to clean."
+  },
+  "overview": {
+   "audio": "overview.mp3",
+   "text": "Welcome. This is the space in Makati, on Ayala Avenue. 120 square meters, open plan. A word of caution: these rooms are an illustration built from the listing details, not photographs of the property. Shall we step inside?"
+  }
+ }
+}
