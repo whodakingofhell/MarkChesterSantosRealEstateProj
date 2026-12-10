@@ -8,6 +8,9 @@ import { SessionTimeout } from '@/components/SessionTimeout';
 import { Chatbot } from '@/components/Chatbot';
 import { SiteFooter } from '@/components/SiteFooter';
 import { MotionObserver } from '@/components/MotionObserver';
+import { StairWipe } from '@/components/studio/StairWipe';
+import { stairBootScript } from '@/components/studio/boot';
+import { Shortcuts } from '@/components/studio/Shortcuts';
 
 const serif = Cormorant_Garamond({
   subsets: ['latin'],
@@ -95,6 +98,7 @@ export default function RootLayout({
             __html: `
               (function() {
                 document.documentElement.classList.add('js');
+                ${stairBootScript}
                 try {
                   var theme = localStorage.getItem('theme');
                   var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -115,6 +119,8 @@ export default function RootLayout({
           <SiteFooter />
           <MotionObserver />
           <Chatbot />
+          <Shortcuts />
+          <StairWipe />
         </Providers>
         <Analytics />
       </body>

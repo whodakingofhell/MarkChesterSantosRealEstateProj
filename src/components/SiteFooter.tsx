@@ -1,9 +1,26 @@
 import Link from 'next/link';
+import { ChipWords } from './studio/ChipWords';
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
     <footer className="border-t border-secondary-200 bg-white dark:border-secondary-750 dark:bg-secondary-950">
+      <div className="wrap grid gap-4 pt-16 sm:grid-cols-2">
+        <div className="note note-a">
+          <p className="note-k">Buying or renting</p>
+          <p className="mt-2 text-sm leading-relaxed">Search by city or type, then open a listing for photos, the 3D neighborhood view and the broker's contact options.</p>
+          <Link href="/properties" className="note-link">Open the listings</Link>
+        </div>
+        <div className="note note-b sm:justify-self-end">
+          <p className="note-k">About this demo</p>
+          <p className="mt-2 text-sm leading-relaxed">Built by Mark Chester Santos to show a full property platform. Questions about how it works are welcome.</p>
+          <a href="mailto:chesrakzxc@gmail.com?subject=Skyland%20Homes%20demo" className="note-link">Send a message</a>
+        </div>
+      </div>
+      <div className="wrap flex justify-center pt-14">
+        <ChipWords as="p" className="justify-center font-serif text-[clamp(1.3rem,1rem+1.4vw,2.1rem)] text-ink dark:text-white"
+          words={[{ w: 'Homes' }, { w: 'worth' }, { w: 'the' }, { w: 'drive', tone: 'gold' }]} cycle={['drive', 'visit', 'wait', 'move']} cycleAt={3} />
+      </div>
       <div className="wrap grid gap-10 py-16 md:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
         <div>
           <p className="font-serif text-3xl text-ink dark:text-white">Skyland Homes</p>
