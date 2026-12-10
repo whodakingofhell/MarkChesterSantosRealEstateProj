@@ -43,21 +43,21 @@ Types of financing available:
 
 Consider these factors:
 
-1. **Location** — Proximity to work, schools, hospitals, and public transportation
-2. **Size** — Number of bedrooms, lot area, floor area
-3. **Type** — House and lot, condo, townhouse, or lot only
-4. **Budget** — Include all costs: down payment, monthly amortization, association dues, property tax
-5. **Future Value** — Will the property appreciate over time?
+1. **Location**: Proximity to work, schools, hospitals, and public transportation
+2. **Size**: Number of bedrooms, lot area, floor area
+3. **Type**: House and lot, condo, townhouse, or lot only
+4. **Budget**: Include all costs: down payment, monthly amortization, association dues, property tax
+5. **Future Value**: Will the property appreciate over time?
 
 ## Step 4: Due Diligence
 
 Before making an offer:
 
-- **Verify the Title** — Check with the Registry of Deeds
-- **Check for Encumbrances** — Ensure no liens or mortgages
-- **Inspect the Property** — Physical inspection for structural issues
-- **Verify the Developer** — If buying new, check PSHDA registration
-- **Flood History** — Check if the area is flood-prone
+- **Verify the Title**: Check with the Registry of Deeds
+- **Check for Encumbrances**: Ensure no liens or mortgages
+- **Inspect the Property**: Physical inspection for structural issues
+- **Verify the Developer**: If buying new, check PSHDA registration
+- **Flood History**: Check if the area is flood-prone
 
 ## Step 5: Make an Offer and Close the Deal
 

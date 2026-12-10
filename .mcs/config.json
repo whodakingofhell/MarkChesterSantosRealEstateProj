@@ -1,0 +1,20 @@
+{
+  "project": "skyland",
+  "include": [
+    "src",
+    "content",
+    "README.md"
+  ],
+  "exclude": [],
+  "disable": [],
+  "allow": [
+    {
+      "file": "^(src/app/auth/register/page\\.tsx|src/i18n/messages/.*\\.json|src/app/faq/page\\.tsx)$",
+      "pattern": "^licensed broker$"
+    },
+    {
+      "file": "^content/blog/",
+      "pattern": "licensed (real estate )?broker"
+    }
+  ]
+}

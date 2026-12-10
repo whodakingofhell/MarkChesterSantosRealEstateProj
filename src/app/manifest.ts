@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Skyland Homes',
     short_name: 'Skyland Homes',
-    description: 'Enterprise-grade real estate platform for licensed Philippine brokers and appraisers. Manage properties, track transactions, and grow your client base.',
+    description: 'Skyland Homes is a portfolio demo of a Philippine property platform: search listings, compare homes, and book a viewing.',
     start_url: '/',
     display: 'standalone',
     background_color: '#f8fafc',

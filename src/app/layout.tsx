@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Cormorant_Garamond, Jost } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
 import '@/styles/globals.css';
 import { Providers } from '@/components/Providers';
 import { Navbar } from '@/components/Navbar';
@@ -115,6 +116,7 @@ export default function RootLayout({
           <MotionObserver />
           <Chatbot />
         </Providers>
+        <Analytics />
       </body>
     </html>
   );
