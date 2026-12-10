@@ -66,10 +66,8 @@ export const metadata: Metadata = {
     apple: '/favicon.svg',
   },
   // Search Console: the HTML-file method lives at /google745da16c350fda3d.html.
-  // To use the meta-tag method instead, set NEXT_PUBLIC_GSC_VERIFICATION to the tag's content value.
-  verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION
-    ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION }
-    : undefined,
+  // Meta-tag method: the owner's Search Console token (override with NEXT_PUBLIC_GSC_VERIFICATION).
+  verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION ?? 'YcaeUuoo-kEFDwEuasEwqpO5Ihl06qTV3i_UCVUo3NI' },
 };
 
 export default function RootLayout({
