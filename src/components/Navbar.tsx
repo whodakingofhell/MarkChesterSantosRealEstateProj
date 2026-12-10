@@ -6,6 +6,8 @@ import { useSession, signOut } from 'next-auth/react';
 import { ThemeToggle } from './ThemeToggle';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useState, useEffect, FormEvent } from 'react';
+import { Scramble } from './studio/Scramble';
+import { ShortcutHint } from './studio/Shortcuts';
 
 const links = [
   { href: '/properties', label: 'Properties' },
@@ -172,19 +174,15 @@ export function Navbar() {
       </div>
 
       <nav aria-label="Main" className="hidden border-b border-secondary-200 md:block dark:border-secondary-750">
-        <ul className="wrap flex flex-wrap items-center justify-center gap-x-8 pb-3">
+        <ul className="wrap pill-nav flex flex-wrap items-center justify-center gap-1.5 pb-3">
           {links.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
                 aria-current={linkActive(link.href) ? 'page' : undefined}
-                className={`inline-flex min-h-[40px] items-center text-sm transition-colors ${
-                  linkActive(link.href)
-                    ? 'text-ink underline decoration-primary-500 underline-offset-8 dark:text-white'
-                    : 'text-secondary-700 hover:text-ink dark:text-secondary-300 dark:hover:text-white'
-                }`}
+                className="pill"
               >
-                {link.label}
+                <Scramble text={link.label} />
               </Link>
             </li>
           ))}
@@ -193,12 +191,13 @@ export function Navbar() {
               <Link
                 href="/dashboard"
                 aria-current={pathname.startsWith('/dashboard') ? 'page' : undefined}
-                className="inline-flex min-h-[40px] items-center text-sm text-primary-700 hover:text-ink dark:text-primary-300 dark:hover:text-white"
+                className="pill pill-gold"
               >
                 Dashboard
               </Link>
             </li>
           )}
+          <li className="hidden xl:block"><ShortcutHint /></li>
         </ul>
       </nav>
 

@@ -4,7 +4,11 @@ import { HomeActions } from '@/components/HomeActions';
 import { Tilt } from '@/components/Tilt';
 import { Flyover3D } from '@/components/Flyover3D';
 import { MAPS_KEY } from '@/lib/google-maps';
-import { heroPhotos, typeTiles, styleExamples, appraisalPhoto } from '@/lib/example-photos';
+import { heroPhotos, styleExamples, appraisalPhoto } from '@/lib/example-photos';
+import { ChipWords } from '@/components/studio/ChipWords';
+import { HouseStage } from '@/components/studio/HouseStage';
+import { TypeStrip } from '@/components/studio/TypeStrip';
+import { AreaPile } from '@/components/studio/AreaPile';
 
 const SEARCH_TYPES = [
   { value: '', label: 'Any type' },
@@ -40,54 +44,39 @@ export default function Home() {
         <ExampleImage photo={heroPhotos[1]} parallax={0.2} sizes="(min-width: 768px) 50vw, 100vw" priority className="hidden md:block md:h-[min(78vh,760px)]" />
       </section>
 
-      {/* Intro + search */}
+      {/* Intro + search + 3D model */}
       <section className="bg-secondary-50 dark:bg-secondary-950">
-        <div className="wrap py-20 text-center sm:py-24">
-          <h1 className="mx-auto max-w-3xl font-serif text-5xl leading-[1.05] text-ink sm:text-6xl lg:text-7xl dark:text-white">
-            Find the home you&apos;ll want to stay in
-          </h1>
-          <p className="mx-auto mt-6 max-w-[60ch] text-base leading-relaxed text-secondary-600 sm:text-lg dark:text-secondary-300">
-            Houses, condos, lots and beachfront across the Philippines, with filters that get you to a shortlist fast. This is a portfolio demo, so the listings are examples.
-          </p>
+        <div className="wrap grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+          <div>
+            <ChipWords
+              className="max-w-3xl font-serif text-5xl leading-[1.05] text-ink sm:text-6xl lg:text-7xl dark:text-white"
+              words={[{ w: 'Find' }, { w: 'the' }, { w: 'home' }, { w: "you'll" }, { w: 'want' }, { w: 'to' }, { w: 'stay', tone: 'gold' }, { w: 'in' }]}
+            />
+            <p className="mt-6 max-w-[60ch] text-base leading-relaxed text-secondary-600 sm:text-lg dark:text-secondary-300">
+              Houses, condos, lots and beachfront across the Philippines, with filters that get you to a shortlist fast. This is a portfolio demo, so the listings are examples.
+            </p>
 
-          <form action="/properties" method="get" role="search" data-reveal className="mx-auto mt-10 grid max-w-3xl grid-cols-1 border border-secondary-300 bg-white text-left sm:grid-cols-[minmax(0,1fr)_minmax(0,13rem)_auto] dark:border-secondary-700 dark:bg-secondary-900">
-            <label className="block border-b border-secondary-200 px-5 py-3 sm:border-b-0 sm:border-r dark:border-secondary-700">
-              <span className="block text-xs text-secondary-500">Where</span>
-              <input name="query" type="search" placeholder="City, province or property name" className="w-full bg-transparent py-1 text-base text-ink placeholder-secondary-400 focus:outline-none dark:text-white" />
-            </label>
-            <label className="block border-b border-secondary-200 px-5 py-3 sm:border-b-0 dark:border-secondary-700">
-              <span className="block text-xs text-secondary-500">Type</span>
-              <select name="type" defaultValue="" className="w-full bg-transparent py-1 text-base text-ink focus:outline-none dark:text-white dark:[&>option]:bg-secondary-900">
-                {SEARCH_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
-              </select>
-            </label>
-            <button type="submit" className="btn-primary min-h-[56px] sm:px-8">Search</button>
-          </form>
+            <form action="/properties" method="get" role="search" className="mt-10 grid max-w-3xl grid-cols-1 border border-secondary-300 bg-white text-left sm:grid-cols-[minmax(0,1fr)_minmax(0,11rem)_auto] dark:border-secondary-700 dark:bg-secondary-900">
+              <label className="block border-b border-secondary-200 px-5 py-3 sm:border-b-0 sm:border-r dark:border-secondary-700">
+                <span className="block text-xs text-secondary-500">Where</span>
+                <input name="query" type="search" placeholder="City, province or property name" className="w-full bg-transparent py-1 text-base text-ink placeholder-secondary-400 focus:outline-none dark:text-white" />
+              </label>
+              <label className="block border-b border-secondary-200 px-5 py-3 sm:border-b-0 dark:border-secondary-700">
+                <span className="block text-xs text-secondary-500">Type</span>
+                <select name="type" defaultValue="" className="w-full bg-transparent py-1 text-base text-ink focus:outline-none dark:text-white dark:[&>option]:bg-secondary-900">
+                  {SEARCH_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
+                </select>
+              </label>
+              <button type="submit" className="btn-prompt min-h-[56px] sm:px-6"><span className="pr" aria-hidden="true">&gt;/</span> Search</button>
+            </form>
 
-          <div className="mt-8 flex justify-center"><HomeActions /></div>
+            <div className="mt-8"><HomeActions /></div>
+          </div>
+          <HouseStage className="w-full" />
         </div>
       </section>
 
-      {/* Browse by type */}
-      <section aria-labelledby="types-heading" className="wrap py-20 sm:py-24">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <h2 id="types-heading" data-reveal className="font-serif text-4xl text-ink sm:text-5xl dark:text-white">Browse by property type</h2>
-          <Link href="/properties" className="link-underline self-start text-sm text-ink sm:self-auto dark:text-white">See all listings</Link>
-        </div>
-        <ul className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-          {typeTiles.map((t, i) => (
-            <li key={t.type} data-reveal="image" style={{ ['--reveal-delay' as string]: `${i * 90}ms` }}>
-              <Link href={`/properties?type=${t.type}`} className="group block">
-                <Tilt>
-                  <ExampleImage linkCredit={false} photo={t.photo} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="aspect-[3/4]" imgClassName="transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
-                </Tilt>
-                <h3 className="mt-4 font-serif text-2xl text-ink dark:text-white">{t.label}</h3>
-                <p className="mt-1 text-sm text-secondary-600 dark:text-secondary-400">{t.line}</p>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <TypeStrip />
 
       {/* Style examples */}
       <section aria-labelledby="styles-heading" className="border-t border-secondary-200 bg-secondary-50 dark:border-secondary-750 dark:bg-secondary-950">
@@ -171,6 +160,7 @@ export default function Home() {
           <div className="mt-8"><a href="mailto:chesrakzxc@gmail.com?subject=Skyland%20Homes%20demo" className="btn-primary">Send me a message</a></div>
         </div>
       </section>
+      <AreaPile />
     </main>
   );
 }
