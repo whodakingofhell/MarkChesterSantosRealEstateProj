@@ -134,7 +134,7 @@ export function Navbar() {
 
   return (
     <header className="relative z-50 bg-white dark:bg-secondary-900">
-      <div className="bg-ink text-ivory dark:bg-black">
+      <div className="bg-ink text-ivory dark:bg-secondary-950">
         <p className="wrap py-2 text-center text-xs tracking-wide">
           Portfolio demo by Mark Chester Santos. Listings are examples.{' '}
           <a href="https://mcs-portfolio.vercel.app" className="whitespace-nowrap underline underline-offset-2 hover:text-primary-200">See the portfolio</a>
@@ -163,7 +163,7 @@ export function Navbar() {
 
         <Link href="/" className="text-center leading-none">
           <span className="block whitespace-nowrap font-serif text-xl text-ink min-[400px]:text-2xl sm:text-[1.9rem] dark:text-white">Skyland Homes</span>
-          <span className="mt-1 hidden text-[10px] uppercase tracking-luxe text-secondary-500 sm:block">Brokerage and Appraisal</span>
+          <span className="mt-1 hidden text-xs uppercase tracking-luxe text-secondary-500 sm:block">Brokerage and Appraisal</span>
         </Link>
 
         <div className="flex items-center justify-end gap-1">

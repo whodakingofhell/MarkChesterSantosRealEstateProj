@@ -150,7 +150,7 @@ export default function DashboardInquiriesPage() {
               <p className="text-sm text-secondary-600">Responded</p>
             </div>
             <div className="bg-white rounded-lg shadow-md p-4 text-center">
-              <p className="text-2xl font-bold text-secondary-400">{closedCount}</p>
+              <p className="text-2xl font-bold text-secondary-500">{closedCount}</p>
               <p className="text-sm text-secondary-600">Closed</p>
             </div>
           </div>
@@ -206,7 +206,7 @@ export default function DashboardInquiriesPage() {
                       </div>
                     </div>
                     <svg
-                      className={`w-5 h-5 text-secondary-400 shrink-0 transition-transform ${
+                      className={`w-5 h-5 text-secondary-500 shrink-0 transition-transform ${
                         expandedId === inquiry.id ? 'rotate-180' : ''
                       }`}
                       fill="none"

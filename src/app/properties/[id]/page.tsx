@@ -266,7 +266,7 @@ export default function PropertyPage() {
                       )}
                       {uploading ? 'Uploading...' : 'Add Images'}
                     </button>
-                    <span className="text-xs text-secondary-400">{imageUrls.length}/20 images</span>
+                    <span className="text-xs text-secondary-500">{imageUrls.length}/20 images</span>
                   </div>
                   {uploadError && (
                     <p className="text-xs text-red-500 mt-2">{uploadError}</p>

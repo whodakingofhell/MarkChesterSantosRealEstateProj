@@ -198,7 +198,7 @@ export function Flyover3D({ lat, lng, label, range = 550, className = '', note }
         </div>
       )}
       {note && (
-        <figcaption className="absolute right-3 top-3 z-10 max-w-[70%] bg-ink/70 px-2 py-1 text-[11px] leading-snug text-ivory">
+        <figcaption className="absolute right-3 top-3 z-10 max-w-[70%] bg-ink/70 px-2 py-1 text-xs leading-snug text-ivory">
           {note}
         </figcaption>
       )}

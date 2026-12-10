@@ -133,10 +133,10 @@ export default async function BlogPostPage({ params }: Props) {
       <article className="container mx-auto px-4 py-8 max-w-3xl">
         <div className="bg-white dark:bg-secondary-800 rounded-lg shadow-md p-8">
           <div className="flex items-center gap-3 mb-4">
-            <span className="text-xs font-medium text-primary-600 bg-primary-100 dark:bg-primary-900/40 px-3 py-1 rounded-full">
+            <span className="text-xs font-medium text-primary-800 dark:text-primary-300 bg-primary-100 dark:bg-primary-900/40 px-3 py-1 rounded-full">
               {post.category}
             </span>
-            <span className="text-sm text-secondary-400">{post.date}</span>
+            <span className="text-sm text-secondary-500">{post.date}</span>
           </div>
 
           <h1 className="text-3xl md:text-4xl font-bold text-secondary-900 dark:text-white mb-4">

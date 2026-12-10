@@ -82,7 +82,8 @@ export default function Home() {
       <TypeStrip />
 
       {/* Style examples */}
-      <section aria-labelledby="styles-heading" className="border-t border-secondary-200 bg-secondary-50 dark:border-secondary-750 dark:bg-secondary-950">
+      <div aria-hidden="true" className="bg-secondary-50 pt-12 dark:bg-secondary-950"><div className="crest"><span /></div></div>
+      <section aria-labelledby="styles-heading" className="bg-secondary-50 dark:border-secondary-750 dark:bg-secondary-950">
         <div className="wrap py-20 sm:py-24">
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
             <h2 id="styles-heading" data-reveal className="font-serif text-4xl text-ink sm:text-5xl dark:text-white">The kind of homes we look for</h2>
@@ -109,14 +110,14 @@ export default function Home() {
 
       {/* 3D neighborhood teaser */}
       {(
-        <section aria-labelledby="flyover-teaser" className="bg-ink text-ivory dark:bg-black">
+        <section aria-labelledby="flyover-teaser" className="bg-ink text-ivory dark:bg-secondary-950">
           <div className="wrap grid gap-10 py-20 sm:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:items-center">
             <div data-reveal>
               <h2 id="flyover-teaser" className="font-serif text-4xl leading-tight sm:text-5xl">See the neighborhood before you visit</h2>
               <p className="mt-6 max-w-[52ch] leading-relaxed text-secondary-300">
                 Every listing with a map pin gets a 3D view. Circle the block, check the roads and see what&apos;s next door, right from the listing page.
               </p>
-              <p className="mt-4 text-sm text-secondary-400">Example area: Bonifacio Global City, Taguig. This is not a listing.</p>
+              <p className="mt-4 text-sm text-secondary-300">Example area: Bonifacio Global City, Taguig. This is not a listing.</p>
               <div className="mt-8"><Link href="/properties" className="inline-flex items-center justify-center bg-ivory px-6 py-3 text-sm font-medium tracking-wide text-ink transition-colors hover:bg-primary-200">Browse listings</Link></div>
             </div>
             <div data-reveal="image">
@@ -129,16 +130,16 @@ export default function Home() {
       {/* Appraisal */}
       <section id="appraisal" aria-labelledby="appraisal-heading" className="grid grid-cols-1 lg:grid-cols-2">
         <ExampleImage photo={appraisalPhoto} sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[4/3] lg:aspect-auto lg:min-h-[560px]" />
-        <div className="flex items-center bg-ink text-ivory dark:bg-black">
+        <div className="flex items-center bg-ink text-ivory dark:bg-secondary-950">
           <div className="max-w-xl px-6 py-16 sm:px-12 lg:px-16">
             <h2 id="appraisal-heading" data-reveal className="font-serif text-4xl leading-tight sm:text-5xl">Know what it&apos;s worth before you sign</h2>
             <p className="mt-6 leading-relaxed text-secondary-300">
               Selling, buying, settling an estate or applying for a loan? The platform tracks appraisal requests from inspection to final report, so a buyer or bank gets a clear market value.
             </p>
             <dl className="mt-10 grid grid-cols-1 gap-6 border-t border-white/15 pt-8 sm:grid-cols-3">
-              <div><dt className="font-serif text-xl">Residential</dt><dd className="mt-1 text-sm text-secondary-400">Houses, condos, townhouses</dd></div>
-              <div><dt className="font-serif text-xl">Land</dt><dd className="mt-1 text-sm text-secondary-400">Lots, farm and beachfront</dd></div>
-              <div><dt className="font-serif text-xl">Commercial</dt><dd className="mt-1 text-sm text-secondary-400">Retail, office, mixed use</dd></div>
+              <div><dt className="font-serif text-xl">Residential</dt><dd className="mt-1 text-sm text-secondary-300">Houses, condos, townhouses</dd></div>
+              <div><dt className="font-serif text-xl">Land</dt><dd className="mt-1 text-sm text-secondary-300">Lots, farm and beachfront</dd></div>
+              <div><dt className="font-serif text-xl">Commercial</dt><dd className="mt-1 text-sm text-secondary-300">Retail, office, mixed use</dd></div>
             </dl>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <a href="mailto:chesrakzxc@gmail.com?subject=Skyland%20Homes%20demo" className="inline-flex items-center justify-center bg-ivory px-6 py-3 text-sm font-medium tracking-wide text-ink transition-colors hover:bg-primary-200">Ask about this demo</a>
@@ -149,6 +150,7 @@ export default function Home() {
       </section>
 
       {/* About the demo */}
+      <div aria-hidden="true" className="pt-12"><div className="crest"><span /></div></div>
       <section aria-labelledby="broker-heading" className="wrap grid gap-10 py-20 sm:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <h2 id="broker-heading" data-reveal className="font-serif text-4xl text-ink sm:text-5xl dark:text-white">About this demo</h2>
         <div className="max-w-[62ch]">

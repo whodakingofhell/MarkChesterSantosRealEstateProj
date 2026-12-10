@@ -40,10 +40,10 @@ export default function BlogPage() {
                 </div>
                 <div className="p-6">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-xs font-medium text-primary-600 dark:text-primary-400 bg-primary-100 dark:bg-primary-900/40 px-2 py-0.5 rounded-full">
+                    <span className="text-xs font-medium text-primary-800 dark:text-primary-300 bg-primary-100 dark:bg-primary-900/40 px-2 py-0.5 rounded-full">
                       {post.category}
                     </span>
-                    <span className="text-xs text-secondary-400">{post.date}</span>
+                    <span className="text-xs text-secondary-500">{post.date}</span>
                   </div>
                   <h2 className="text-xl font-semibold text-secondary-900 dark:text-white mb-2 line-clamp-2">
                     {post.title}

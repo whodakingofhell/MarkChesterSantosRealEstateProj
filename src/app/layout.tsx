@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Cormorant_Garamond, Jost } from 'next/font/google';
+import { Playfair_Display, Manrope } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import '@/styles/globals.css';
 import { Providers } from '@/components/Providers';
@@ -12,14 +12,14 @@ import { StairWipe } from '@/components/studio/StairWipe';
 import { stairBootScript } from '@/components/studio/boot';
 import { Shortcuts } from '@/components/studio/Shortcuts';
 
-const serif = Cormorant_Garamond({
+const serif = Playfair_Display({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
   style: ['normal'],
   variable: '--font-serif',
   display: 'swap',
 });
-const sans = Jost({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+const sans = Manrope({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 
 export const metadata: Metadata = {
   title: {

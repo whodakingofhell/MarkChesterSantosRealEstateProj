@@ -131,7 +131,7 @@ function LoginForm() {
           <h1 className="text-center font-serif text-4xl font-medium text-secondary-900 dark:text-white">
             Skyland Homes
           </h1>
-          <p className="mt-1 text-center text-sm text-secondary-500 dark:text-secondary-500">
+          <p className="mt-1 text-center text-sm text-secondary-500 dark:text-secondary-400">
             Portfolio demo. Listings are examples.
           </p>
         </div>
