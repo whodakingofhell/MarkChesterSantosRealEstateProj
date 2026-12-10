@@ -18,43 +18,43 @@ Metro Manila remains the economic heart of the Philippines, with property values
 
 ### Key Trends
 
-1. **Rising Demand for Condominiums** — Urban professionals continue to prefer condo living for its convenience and proximity to business districts.
+1. **Rising Demand for Condominiums**: Urban professionals continue to prefer condo living for its convenience and proximity to business districts.
 
-2. **Suburban Migration** — More families are looking at areas outside Metro Manila for larger lots and better value.
+2. **Suburban Migration**: More families are looking at areas outside Metro Manila for larger lots and better value.
 
-3. **Mixed-Use Developments** — Integrated communities combining residential, commercial, and retail spaces are gaining popularity.
+3. **Mixed-Use Developments**: Integrated communities combining residential, commercial, and retail spaces are gaining popularity.
 
-4. **Sustainable Living** — Green buildings and eco-friendly developments are becoming a major selling point.
+4. **Sustainable Living**: Green buildings and eco-friendly developments are becoming a major selling point.
 
 ## Best Areas to Invest
 
 ### Budget: Under ₱3 Million
-- **Caloocan** — Affordable lots and house-and-lot packages
-- **Navotas** — Emerging area with good accessibility
-- **Malabon** — Residential lots with commercial potential
+- **Caloocan**: Affordable lots and house-and-lot packages
+- **Navotas**: Emerging area with good accessibility
+- **Malabon**: Residential lots with commercial potential
 
 ### Budget: ₱3-5 Million
-- **Valenzuela** — Growing residential area with improved infrastructure
-- **Quezon City** — Diverse options from condos to house-and-lot
-- **Mandaluyong** — Strategic location near business districts
+- **Valenzuela**: Growing residential area with improved infrastructure
+- **Quezon City**: Diverse options from condos to house-and-lot
+- **Mandaluyong**: Strategic location near business districts
 
 ### Budget: ₱5-10 Million
-- **Makati** — Premium condos and commercial properties
-- **BGC (Taguig)** — Modern high-rise living
-- **Ortigas** — Established business and residential hub
+- **Makati**: Premium condos and commercial properties
+- **BGC (Taguig)**: Modern high-rise living
+- **Ortigas**: Established business and residential hub
 
 ### Budget: ₱10 Million+
-- **Forbes Park** — Exclusive gated community
-- **Dasmarinas Village** — Prime residential area
-- **New Manila** — Heritage properties with modern upgrades
+- **Forbes Park**: Exclusive gated community
+- **Dasmarinas Village**: Prime residential area
+- **New Manila**: Heritage properties with modern upgrades
 
 ## Tips for First-Time Buyers
 
-1. **Get Pre-Approved** — Know your budget before browsing properties
-2. **Check the Location** — Accessibility, flood risk, and proximity to amenities
-3. **Verify Documents** — Ensure the property has clean title and proper permits
-4. **Hire a Licensed Broker** — A professional can negotiate better terms
-5. **Consider Resale Value** — Buy in areas with strong appreciation potential
+1. **Get Pre-Approved**: Know your budget before browsing properties
+2. **Check the Location**: Accessibility, flood risk, and proximity to amenities
+3. **Verify Documents**: Ensure the property has clean title and proper permits
+4. **Hire a Licensed Broker**: A professional can negotiate better terms
+5. **Consider Resale Value**: Buy in areas with strong appreciation potential
 
 ## Conclusion
 

@@ -174,7 +174,7 @@ export default function DashboardPage() {
                 <span className="text-2xl">⭐</span>
               </div>
               <div>
-                <p className="text-2xl font-bold text-secondary-900 dark:text-white">{stats.rating > 0 ? stats.rating.toFixed(1) : '—'}</p>
+                <p className="text-2xl font-bold text-secondary-900 dark:text-white">{stats.rating > 0 ? stats.rating.toFixed(1) : 'None yet'}</p>
                 <p className="text-sm text-secondary-600 dark:text-secondary-400">Rating</p>
               </div>
             </div>

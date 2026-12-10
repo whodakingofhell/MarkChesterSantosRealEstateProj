@@ -19,52 +19,52 @@
 ## Features
 
 ### Core Platform
-- **Property Listings Management** — Full CRUD for property listings with images, documents, and detailed specifications
-- **Broker & Appraiser Profiles** — Professional profiles with license verification, specializations, ratings, and reviews
-- **Transaction Tracking** — End-to-end transaction management with commission calculations
-- **Appraisal Workflow** — Scheduling, status tracking, and reporting for property appraisals
-- **Client Inquiries** — Client inquiry management with property type and budget preferences
-- **Contact System** — Contact form with email forwarding to broker/appraiser profiles
+- **Property Listings Management**: Full CRUD for property listings with images, documents, and detailed specifications
+- **Broker & Appraiser Profiles**: Professional profiles with license verification, specializations, ratings, and reviews
+- **Transaction Tracking**: End-to-end transaction management with commission calculations
+- **Appraisal Workflow**: Scheduling, status tracking, and reporting for property appraisals
+- **Client Inquiries**: Client inquiry management with property type and budget preferences
+- **Contact System**: Contact form with email forwarding to broker/appraiser profiles
 
 ### Authentication & Security
-- **JWT Authentication** — Secure login/register with bcrypt password hashing
-- **Role-Based Access Control (RBAC)** — Admin, Broker, Appraiser, and Client roles
-- **Email Verification** — Mandatory email verification before account activation
-- **Password Reset** — Secure token-based password reset with 1-hour expiry
-- **Account Lockout** — Automatic 15-minute lockout after 5 failed login attempts
-- **11-Layer Security Stack** — CSRF protection, rate limiting, input sanitization, HMAC API signing, audit logging
-- **Cloudflare Turnstile CAPTCHA** — Bot protection on registration and contact forms
-- **DB Audit Logging** — Complete audit trail of all security events stored in PostgreSQL
-- **Session Management** — Secure JWT sessions with `__Secure-` cookie prefix in production
-- **Server-Side Review Authentication** — Reviews require signed-in users to prevent fake review injection
-- **Full Zod Validation** — Property creation endpoint validates all input via Zod schemas
-- **Brute-Force Rate Limiting** — Password change uses stricter authLimiter (10/15min)
-- **Security Headers** — X-Frame-Options, X-Content-Type-Options, Cache-Control, X-Request-Id
+- **JWT Authentication**: Secure login/register with bcrypt password hashing
+- **Role-Based Access Control (RBAC)**: Admin, Broker, Appraiser, and Client roles
+- **Email Verification**: Mandatory email verification before account activation
+- **Password Reset**: Secure token-based password reset with 1-hour expiry
+- **Account Lockout**: Automatic 15-minute lockout after 5 failed login attempts
+- **11-Layer Security Stack**: CSRF protection, rate limiting, input sanitization, HMAC API signing, audit logging
+- **Cloudflare Turnstile CAPTCHA**: Bot protection on registration and contact forms
+- **DB Audit Logging**: Complete audit trail of all security events stored in PostgreSQL
+- **Session Management**: Secure JWT sessions with `__Secure-` cookie prefix in production
+- **Server-Side Review Authentication**: Reviews require signed-in users to prevent fake review injection
+- **Full Zod Validation**: Property creation endpoint validates all input via Zod schemas
+- **Brute-Force Rate Limiting**: Password change uses stricter authLimiter (10/15min)
+- **Security Headers**: X-Frame-Options, X-Content-Type-Options, Cache-Control, X-Request-Id
 
 ### User Experience
-- **Responsive Design** — Mobile-first responsive UI with Tailwind CSS
-- **Dark/Light Mode** — Theme toggle with system preference detection
-- **Multi-Language Support** — English, Filipino, Chinese with language switcher
-- **Public Profile Pages** — SEO-friendly professional profile pages with slug-based URLs
-- **FAQ, Privacy Policy, Terms of Service** — Legal and informational pages
-- **30-Minute Session Timeout** — Inactivity timer with 60-second warning notification
-- **AI Chatbot** — Floating FAQ chatbot widget for instant user support
-- **Background Tab Detection** — Auto-signout when browser tab is hidden for 60 seconds
+- **Responsive Design**: Mobile-first responsive UI with Tailwind CSS
+- **Dark/Light Mode**: Theme toggle with system preference detection
+- **Multi-Language Support**: English, Filipino, Chinese with language switcher
+- **Public Profile Pages**: SEO-friendly professional profile pages with slug-based URLs
+- **FAQ, Privacy Policy, Terms of Service**: Legal and informational pages
+- **30-Minute Session Timeout**: Inactivity timer with 60-second warning notification
+- **AI Chatbot**: Floating FAQ chatbot widget for instant user support
+- **Background Tab Detection**: Auto-signout when browser tab is hidden for 60 seconds
 
 ### Content & SEO
-- **Property Blog** — SEO-optimized blog with JSON-LD structured data
-- **Sample Articles** — Metro Manila market guide, buyer guide, investment guide
-- **Sitemap & Robots** — Auto-generated sitemap.xml and robots.txt
-- **Open Graph & Twitter Cards** — Social media sharing optimization
+- **Property Blog**: SEO-optimized blog with JSON-LD structured data
+- **Sample Articles**: Metro Manila market guide, buyer guide, investment guide
+- **Sitemap & Robots**: Auto-generated sitemap.xml and robots.txt
+- **Open Graph & Twitter Cards**: Social media sharing optimization
 
 ### DevOps & Quality
-- **Cloud Image Storage** — Cloudinary integration with auto-optimization (fallback to base64)
-- **Error Monitoring** — Sentry integration for production error tracking
-- **Playwright E2E Tests** — Automated testing for critical user flows
-- **Database Seeding** — Automated seed scripts for production and test accounts
-- **Email Notifications** — SMTP email integration via Nodemailer
-- **Health Check API** — `/api/health` endpoint for uptime monitoring
-- **Comprehensive Documentation** — Architecture docs, API specs, and user personas in `/docs`
+- **Cloud Image Storage**: Cloudinary integration with auto-optimization (fallback to base64)
+- **Error Monitoring**: Sentry integration for production error tracking
+- **Playwright E2E Tests**: Automated testing for critical user flows
+- **Database Seeding**: Automated seed scripts for production and test accounts
+- **Email Notifications**: SMTP email integration via Nodemailer
+- **Health Check API**: `/api/health` endpoint for uptime monitoring
+- **Comprehensive Documentation**: Architecture docs, API specs, and user personas in `/docs`
 
 ---
 
@@ -239,17 +239,17 @@ NALBAP-App/
 
 This platform implements an **11-layer security defense stack**:
 
-1. **Input Validation** — Zod schemas validate all incoming data
-2. **Input Sanitization** — XSS prevention on all user-generated content
-3. **CSRF Protection** — Cross-site request forgery tokens on state-changing requests
-4. **Rate Limiting** — Request throttling on API endpoints with IP validation
-5. **bcrypt Password Hashing** — 12-round salted hashes for all passwords
-6. **JWT Authentication** — Signed tokens with configurable expiration
-7. **Role-Based Access Control** — Granular permission checks per endpoint
-8. **HMAC API Signing** — Request integrity verification via HMAC signatures
-9. **Cloudflare Turnstile** — Bot protection on sensitive forms
-10. **Audit Logging** — Complete trail of all security events with IP and user agent
-11. **DB Audit Persistence** — Security events stored permanently in PostgreSQL AuditLog table
+1. **Input Validation**: Zod schemas validate all incoming data
+2. **Input Sanitization**: XSS prevention on all user-generated content
+3. **CSRF Protection**: Cross-site request forgery tokens on state-changing requests
+4. **Rate Limiting**: Request throttling on API endpoints with IP validation
+5. **bcrypt Password Hashing**: 12-round salted hashes for all passwords
+6. **JWT Authentication**: Signed tokens with configurable expiration
+7. **Role-Based Access Control**: Granular permission checks per endpoint
+8. **HMAC API Signing**: Request integrity verification via HMAC signatures
+9. **Cloudflare Turnstile**: Bot protection on sensitive forms
+10. **Audit Logging**: Complete trail of all security events with IP and user agent
+11. **DB Audit Persistence**: Security events stored permanently in PostgreSQL AuditLog table
 
 Additional protections:
 - Security headers via Next.js middleware (X-Frame-Options, CSP, X-Content-Type-Options, Cache-Control)
@@ -278,7 +278,7 @@ Additional protections:
 2. Import the project in [Vercel Dashboard](https://vercel.com/new)
 3. Configure environment variables in **Settings > Environment Variables**
 4. Set `NEXTAUTH_URL` to your production domain
-5. Deploy — Vercel auto-detects Next.js and configures the build
+5. Deploy: Vercel auto-detects Next.js and configures the build
 
 ```bash
 # Vercel CLI deployment

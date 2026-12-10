@@ -20,7 +20,7 @@ const faqs = [
   },
   {
     question: 'Is this platform free to use?',
-    answer: 'Yes, clients can browse properties and contact brokers/appraisers for free. Licensed professionals can create profiles to showcase their services and receive client inquiries.',
+    answer: 'Yes, clients can browse properties and contact brokers/appraisers for free. Licensed professionals can create profiles that list their services and receive client inquiries.',
   },
   {
     question: 'How do I register as a broker or appraiser?',

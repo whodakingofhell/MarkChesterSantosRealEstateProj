@@ -14,27 +14,27 @@ Real estate has long been one of the most reliable ways to build wealth. Here's 
 
 ## Why Invest in Real Estate?
 
-1. **Appreciation** — Property values tend to increase over time
-2. **Rental Income** — Generate passive monthly cash flow
-3. **Tangible Asset** — Unlike stocks, you can see and touch your investment
-4. **Leverage** — Use other people's money (bank loans) to buy property
-5. **Tax Benefits** — Deductible expenses for rental properties
+1. **Appreciation**: Property values tend to increase over time
+2. **Rental Income**: Generate passive monthly cash flow
+3. **Tangible Asset**: Unlike stocks, you can see and touch your investment
+4. **Bank financing**: Use a home loan so a smaller down payment controls a bigger property
+5. **Tax Benefits**: Deductible expenses for rental properties
 
 ## Types of Real Estate Investments
 
 ### Residential Rental
-- **Condos** — Easy to rent in business districts
-- **House and Lot** — Higher rental yields in suburban areas
-- **Townhouses** — Growing demand from young professionals
+- **Condos**: Easy to rent in business districts
+- **House and Lot**: Higher rental yields in suburban areas
+- **Townhouses**: Growing demand from young professionals
 
 ### Commercial Properties
-- **Office Spaces** — Stable long-term leases
-- **Retail Spaces** — Higher returns in prime locations
-- **Warehouses** — Growing demand from e-commerce
+- **Office Spaces**: Stable long-term leases
+- **Retail Spaces**: Higher returns in prime locations
+- **Warehouses**: Growing demand from e-commerce
 
 ### Land Banking
-- **Undeveloped Land** — Buy in growth corridors and wait for appreciation
-- **Agricultural Land** — Lower entry cost, long-term growth
+- **Undeveloped Land**: Buy in growth corridors and wait for appreciation
+- **Agricultural Land**: Lower entry cost, long-term growth
 
 ## Investment Strategy by Budget
 
@@ -54,11 +54,11 @@ Real estate has long been one of the most reliable ways to build wealth. Here's 
 
 ## Common Mistakes to Avoid
 
-1. **Buying Without Research** — Always do your homework
-2. **Over-Leveraging** — Don't borrow more than you can repay
-3. **Ignoring Location** — Location is the #1 factor in real estate
-4. **Skipping Inspection** — Always inspect before buying
-5. **Emotional Decisions** — Invest based on numbers, not feelings
+1. **Buying Without Research**: Always do your homework
+2. **Over-Leveraging**: Don't borrow more than you can repay
+3. **Ignoring Location**: Location is the #1 factor in real estate
+4. **Skipping Inspection**: Always inspect before buying
+5. **Emotional Decisions**: Invest based on numbers, not feelings
 
 ## Conclusion
 
