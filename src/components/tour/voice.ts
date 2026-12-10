@@ -46,12 +46,13 @@ export function stopSpeaking() {
  * onWord fires on each word boundary so the character's mouth can move.
  * Resolves when done or cancelled.
  */
-export async function speak(text: string, onWord?: () => void, signal?: AbortSignal): Promise<void> {
+export async function speak(text: string, onWord?: () => void, signal?: AbortSignal, muted?: () => boolean): Promise<void> {
   if (!voiceSupported()) return;
+  const stopped = () => !!signal?.aborted || !!muted?.();
   const voice = await pickVoice();
   const parts = text.match(/[^.!?]+[.!?]*/g)?.map((p) => p.trim()).filter(Boolean) ?? [text];
   for (const part of parts) {
-    if (signal?.aborted) return;
+    if (stopped()) return;
     await new Promise<void>((resolve) => {
       const u = new SpeechSynthesisUtterance(part);
       if (voice) u.voice = voice;
@@ -63,9 +64,13 @@ export async function speak(text: string, onWord?: () => void, signal?: AbortSig
       u.onend = () => resolve();
       u.onerror = () => resolve();
       signal?.addEventListener('abort', () => resolve(), { once: true });
+      // poll the mute switch so a click stops speech mid-sentence
+      const t = setInterval(() => { if (stopped()) { clearInterval(t); window.speechSynthesis.cancel(); resolve(); } }, 100);
+      u.addEventListener('end', () => clearInterval(t));
+      u.addEventListener('error', () => clearInterval(t));
       window.speechSynthesis.speak(u);
     });
-    if (signal?.aborted) return;
+    if (stopped()) return;
     await new Promise((r) => setTimeout(r, 160 + Math.random() * 140));
   }
 }

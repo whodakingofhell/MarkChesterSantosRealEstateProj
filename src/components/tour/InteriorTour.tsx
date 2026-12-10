@@ -72,7 +72,9 @@ export function InteriorTour(props: Props) {
     if (voiceOnRef.current && voiceSupported()) {
       let last = 0;
       flap = setInterval(() => setMouth(performance.now() - last < 260 ? (m) => !m : false), 110);
-      await speak(line.text, () => { last = performance.now(); }, signal);
+      await speak(line.text, () => { last = performance.now(); }, signal, () => !voiceOnRef.current);
+      // muted mid-line: leave the caption up long enough to read
+      if (!voiceOnRef.current && !signal.aborted) await new Promise((r) => setTimeout(r, 2500));
     } else {
       // no voice: give people time to read, mouth moves briefly
       flap = setInterval(() => setMouth((m) => !m), 140);
@@ -206,7 +208,7 @@ export function InteriorTour(props: Props) {
                 {isPlaying ? 'Pause tour' : 'Play tour'}
               </button>
               {voiceSupported() && (
-                <button type="button" aria-pressed={voiceOn} onClick={() => { setVoiceOn((v) => !v); if (voiceOn) stopSpeaking(); }}
+                <button type="button" aria-pressed={voiceOn} onClick={() => { const next = !voiceOn; voiceOnRef.current = next; setVoiceOn(next); if (!next) { stopSpeaking(); setMouth(false); } }}
                   className="rounded-full bg-white/90 px-3 py-1.5 text-xs font-medium text-ink shadow-sm ring-1 ring-black/5 dark:bg-secondary-900/90 dark:text-white">
                   {voiceOn ? 'Voice on' : 'Voice off'}
                 </button>
