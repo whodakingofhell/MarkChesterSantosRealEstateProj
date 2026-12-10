@@ -1,76 +1,88 @@
-// Spoken voice-over through the browser's own speech engine.
-// Prefers the natural/neural voices most browsers now ship.
+// Plays pre-recorded voice lines and reports a smoothed loudness level.
+// Mute takes effect immediately (the element is paused and muted).
+export class VoicePlayer {
+  private audio = new Audio();
+  private ctx: AudioContext | null = null;
+  private analyser: AnalyserNode | null = null;
+  private buf: Uint8Array<ArrayBuffer> | null = null;
+  private raf = 0;
+  private muted = false;
+  onLevel?: (v: number) => void;
 
-let chosen: SpeechSynthesisVoice | null = null;
+  constructor() {
+    this.audio.preload = 'auto';
+  }
 
-function score(v: SpeechSynthesisVoice) {
-  let s = 0;
-  if (/^en(-|_)?(PH)/i.test(v.lang)) s += 6;
-  else if (/^en(-|_)?(US|GB|AU)/i.test(v.lang)) s += 4;
-  else if (/^en/i.test(v.lang)) s += 2;
-  else return -1;
-  if (/natural|neural|online/i.test(v.name)) s += 8;
-  if (/google/i.test(v.name)) s += 5;
-  if (/samantha|ava|allison|jenny|aria|sonia|libby|michelle|emma|zira/i.test(v.name)) s += 3;
-  if (/compact|espeak|robot/i.test(v.name)) s -= 6;
-  return s;
-}
+  private wire() {
+    if (this.ctx) return;
+    try {
+      const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      this.ctx = new AC();
+      const src = this.ctx.createMediaElementSource(this.audio);
+      this.analyser = this.ctx.createAnalyser();
+      this.analyser.fftSize = 512;
+      src.connect(this.analyser);
+      this.analyser.connect(this.ctx.destination);
+      this.buf = new Uint8Array(new ArrayBuffer(this.analyser.fftSize));
+    } catch {
+      this.ctx = null;
+    }
+  }
 
-export function voiceSupported() {
-  return typeof window !== 'undefined' && 'speechSynthesis' in window;
-}
+  private meter = () => {
+    this.raf = requestAnimationFrame(this.meter);
+    if (!this.analyser || !this.buf) {
+      this.onLevel?.(this.audio.paused ? 0 : 0.35 + 0.25 * Math.sin(performance.now() / 120));
+      return;
+    }
+    this.analyser.getByteTimeDomainData(this.buf);
+    let sum = 0;
+    for (let i = 0; i < this.buf.length; i++) { const v = (this.buf[i] - 128) / 128; sum += v * v; }
+    this.onLevel?.(Math.min(1, Math.sqrt(sum / this.buf.length) * 5));
+  };
 
-export function pickVoice(): Promise<SpeechSynthesisVoice | null> {
-  if (!voiceSupported()) return Promise.resolve(null);
-  if (chosen) return Promise.resolve(chosen);
-  return new Promise((resolve) => {
-    const choose = () => {
-      const voices = window.speechSynthesis.getVoices();
-      if (!voices.length) return false;
-      chosen = [...voices].sort((a, b) => score(b) - score(a))[0] ?? null;
-      resolve(chosen);
-      return true;
-    };
-    if (choose()) return;
-    window.speechSynthesis.onvoiceschanged = () => choose();
-    setTimeout(() => { if (!chosen) resolve(null); }, 1500);
-  });
-}
+  preload(src: string) { const a = new Audio(); a.preload = 'auto'; a.src = src; }
 
-export function stopSpeaking() {
-  if (voiceSupported()) window.speechSynthesis.cancel();
-}
-
-/**
- * Speak a line sentence by sentence (short natural pauses between them).
- * onWord fires on each word boundary so the character's mouth can move.
- * Resolves when done or cancelled.
- */
-export async function speak(text: string, onWord?: () => void, signal?: AbortSignal, muted?: () => boolean): Promise<void> {
-  if (!voiceSupported()) return;
-  const stopped = () => !!signal?.aborted || !!muted?.();
-  const voice = await pickVoice();
-  const parts = text.match(/[^.!?]+[.!?]*/g)?.map((p) => p.trim()).filter(Boolean) ?? [text];
-  for (const part of parts) {
-    if (stopped()) return;
-    await new Promise<void>((resolve) => {
-      const u = new SpeechSynthesisUtterance(part);
-      if (voice) u.voice = voice;
-      u.lang = voice?.lang || 'en-US';
-      // a touch slower and warmer than default; small variation per sentence
-      u.rate = 0.96 + Math.random() * 0.06;
-      u.pitch = 1.02 + Math.random() * 0.06;
-      u.onboundary = () => onWord?.();
-      u.onend = () => resolve();
-      u.onerror = () => resolve();
-      signal?.addEventListener('abort', () => resolve(), { once: true });
-      // poll the mute switch so a click stops speech mid-sentence
-      const t = setInterval(() => { if (stopped()) { clearInterval(t); window.speechSynthesis.cancel(); resolve(); } }, 100);
-      u.addEventListener('end', () => clearInterval(t));
-      u.addEventListener('error', () => clearInterval(t));
-      window.speechSynthesis.speak(u);
+  /** Resolves when the line ends, is stopped, or is muted. */
+  play(src: string, signal: AbortSignal): Promise<void> {
+    this.stop();
+    if (this.muted) return Promise.resolve();
+    this.wire();
+    this.ctx?.resume().catch(() => {});
+    this.audio.src = src;
+    this.audio.muted = false;
+    return new Promise((res) => {
+      const done = () => {
+        this.audio.removeEventListener('ended', done);
+        this.audio.removeEventListener('error', done);
+        this.audio.removeEventListener('pause', done);
+        cancelAnimationFrame(this.raf);
+        this.onLevel?.(0);
+        res();
+      };
+      this.audio.addEventListener('ended', done);
+      this.audio.addEventListener('error', done);
+      this.audio.addEventListener('pause', done);
+      signal.addEventListener('abort', () => this.stop(), { once: true });
+      this.audio.play().then(() => { this.raf = requestAnimationFrame(this.meter); }).catch(done);
     });
-    if (stopped()) return;
-    await new Promise((r) => setTimeout(r, 160 + Math.random() * 140));
+  }
+
+  stop() {
+    if (!this.audio.paused) this.audio.pause();
+    cancelAnimationFrame(this.raf);
+    this.onLevel?.(0);
+  }
+
+  setMuted(m: boolean) {
+    this.muted = m;
+    this.audio.muted = m;
+    if (m) this.stop();
+  }
+
+  dispose() {
+    this.stop();
+    this.audio.removeAttribute('src');
+    this.ctx?.close().catch(() => {});
   }
 }

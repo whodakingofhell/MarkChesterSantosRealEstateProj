@@ -64,29 +64,29 @@ export function buildNarration(layout: Layout, l: NarrationInput): Record<string
       const dims = `${Math.round(p.w)} by ${Math.round(p.d)} meters`;
       switch (s.id) {
         case 'overview':
-          return `${pick(r, ['Hi! Okay, so', 'Hey there. Alright,', 'Hello! So'])} this is the lot in ${place}. ${l.lotArea ? `It's ${l.lotArea.toLocaleString()} square meters, so roughly ${dims}.` : ''} Quick note: I drew this from the listing details, so treat the shape as a sketch, not a survey. Want to start from the road?`;
+          return `${pick(r, ['Good day, and welcome.', 'Welcome.', 'Good day.'])} This is the lot in ${place}. ${l.lotArea ? `${l.lotArea.toLocaleString()} square meters, roughly ${dims}.` : ''} A word of caution: these views are an illustration built from the listing details, not a survey or photographs. Shall we begin at the road?`;
         case 'road': {
           const access = featureFor(f, /slex|road|access|highway/i);
-          return `This is what you'd see pulling up${st ? ` on ${st}` : ''}. ${access ? `The listing says it's ${soft(access)}, which` : 'Road access'} matters a lot if you're planning to build. Those posts mark the corners.`;
+          return `This is the approach${st ? ` from ${st}` : ''}. ${access ? `The listing notes it is ${soft(access)}, which` : 'Road access'} matters a great deal if you intend to build. The posts mark the corners.`;
         }
         case 'center': {
-          const util = [featureFor(f, /electric/i), featureFor(f, /water/i)].filter(Boolean);
-          return `Now we're standing in the middle. ${util.length ? `Good news, ${util.map((x) => soft(x!)).join(' and ')} per the listing.` : 'Bring a surveyor here before you commit, honestly.'} ${p.trees > 5 ? "And yeah, those trees stay, they're part of the charm." : ''}`;
+          const util = [featureFor(f, /electric/i) && 'electricity', featureFor(f, /water/i) && 'a water source'].filter(Boolean);
+          return `We are now at the middle of the lot. ${util.length ? `According to the listing, ${util.join(' and ')} ${util.length > 1 ? 'are' : 'is'} available.` : 'I would bring a surveyor here before committing.'} ${p.trees > 5 ? 'The trees, I am told, are part of the charm.' : ''}`;
         }
         case 'shore':
-          return `${pick(r, ['Okay, this is my favorite part.', "Alright, here's the view."])} That's the water, right at the edge of the lot. ${featureFor(f, /white sand/i) ? 'White sand, like the listing says.' : ''} Imagine mornings out here.`;
+          return `${pick(r, ['And here is the view.', 'Now, the shoreline.'])} The water sits right at the edge of the lot. ${featureFor(f, /white sand/i) ? 'White sand, as the listing promises.' : ''} Mornings here would be rather pleasant.`;
         case 'corner':
-          return `Last stop, the back corner. From here you can see the whole width. At ${peso(l.price)}, ${l.lotArea ? `that's about ${Math.round(l.price / l.lotArea).toLocaleString()} pesos a square meter.` : 'it is worth comparing with nearby lots.'} Want to message the broker?`;
+          return `Finally, the far corner, where you can take in the full width. At ${peso(l.price)}, ${l.lotArea ? `that comes to about ${Math.round(l.price / l.lotArea).toLocaleString()} pesos a square meter.` : 'it is worth comparing with nearby lots.'} Shall I put you in touch with the broker?`;
       }
     }
-    // interior / commercial overview
-    const floors = layout.floorsCount > 1 ? `two floors, about ${Math.round((l.floorArea || 0) / 2)} square meters each` : `${l.floorArea ? `${l.floorArea} square meters` : 'one floor'}`;
+    const floors = layout.floorsCount > 1 ? `two floors, about ${Math.round((l.floorArea || 0) / 2)} square meters each` : `${l.floorArea ? `${l.floorArea} square meters` : 'a single floor'}`;
+    const caution = 'A word of caution: these rooms are an illustration built from the listing details, not photographs of the property.';
     if (layout.mode === 'commercial') {
-      return `${pick(r, ['Hi! So', 'Hello! Okay,'])} this is the space in ${place}${st ? `, along ${st}` : ''}. ${floors}, open plan. Heads-up, this is an illustrative layout from the listing details, not the actual floor plan. Shall we walk in?`;
+      return `${pick(r, ['Good day, and welcome.', 'Welcome.'])} This is the space in ${place}${st ? `, on ${st}` : ''}. ${floors}, open plan. ${caution} Shall we step inside?`;
     }
     const beds = l.bedrooms ? `${l.bedrooms} bedroom${l.bedrooms > 1 ? 's' : ''}` : 'a studio layout';
-    const view = layout.outlook === 'city' && layout.elevation ? `We're up around the ${Math.round(layout.elevation / 3)}th floor here.` : '';
-    return `${pick(r, ['Hi! Welcome in.', 'Hey, glad you stopped by.', 'Hello! Come on in.'])} So this is ${l.title.toLowerCase().startsWith('the') ? '' : 'the '}${l.title}. ${beds}, ${floors}. ${view} Quick heads-up, I built this layout from the listing details, so it's a guide, not the real floor plan. Where do you want to start?`;
+    const view = layout.outlook === 'city' && layout.elevation ? `We are roughly ${Math.round(layout.elevation / 3)} floors up.` : '';
+    return `${pick(r, ['Good day, and welcome.', 'Welcome. Do come in.', 'Good day.'])} This is ${l.title.toLowerCase().startsWith('the') ? '' : 'the '}${l.title}. ${beds}, ${floors}. ${view} ${caution} Where would you like to begin?`;
   }
 
   function roomLine(room: Room, s: TourStop): string {
@@ -94,43 +94,44 @@ export function buildNarration(layout: Layout, l: NarrationInput): Record<string
     switch (room.kind) {
       case 'living': {
         const glass = featureFor(f, /floor-to-ceiling|glass|window/i);
-        const out = layout.outlook === 'city' ? 'the city' : layout.outlook === 'sea' ? 'the water' : layout.garden ? 'the garden' : 'the street';
-        return `${pick(r, ['Okay, so this is the living room.', 'Alright, living room first.', 'So here we are, the living room.'])} It's ${size}. ${glass ? `See the ${soft(glass)}? That's straight from the listing, and it` : 'The light'} pulls your eye out to ${out}. ${pick(r, ["I'd put the sofa right where it is, honestly.", 'Easy room to host in.', 'Picture a slow Sunday here.'])}`;
+        const out = layout.outlook === 'sea' ? 'the water' : layout.garden ? 'the garden' : layout.outlook === 'city' ? 'the city' : 'the street';
+        return `${pick(r, ['This is the living room,', 'We begin in the living room,', 'The living room,'])} ${size}. ${glass ? `The ${soft(glass)} come straight from the listing, and they` : 'The light'} draw the eye out to ${out}. ${pick(r, ['A comfortable room for entertaining.', 'Rather good for a quiet Sunday.', 'Plenty of room for guests.'])}`;
       }
       case 'dining':
-        return `Dining's right next to it, ${size}. ${pick(r, ['Six chairs fit without anyone bumping elbows.', "It's open to the living room, so nobody's stuck in a corner.", 'Good spot for long family lunches.'])}`;
+        return `The dining room, ${size}, open to the living area. ${pick(r, ['Six can dine without bumping elbows.', 'Well suited to long family lunches.', 'Nobody is tucked away in a corner here.'])}`;
       case 'kitchen': {
         const k = featureFor(f, /kitchen|modular|island|pantry/i);
-        return `${pick(r, ['And here’s the kitchen.', 'Kitchen time.', 'Now, the kitchen.'])} ${k ? `The listing mentions a ${soft(k)}, so I gave it a proper island.` : `It's ${size}, enough counter for two people cooking.`} ${pick(r, ['You can keep an eye on the dining table from the stove.', 'Window over the sink, which I love.', ''])}`;
+        const island = room.d > 4.2 && room.w > 3.6;
+        return `${pick(r, ['And the kitchen,', 'Now, the kitchen,'])} ${size}. ${k ? `The listing mentions a ${soft(k)}.` : ''} ${island ? 'There is room for an island, so two can cook at once.' : 'A sensible run of counter along the wall.'}`;
       }
       case 'garage': {
         const cars = l.carGarage || 1;
-        return `This is the garage. ${cars > 1 ? `Room for ${cars} cars` : 'Room for one car'}, ${featureFor(f, /garage|parking/i) ? 'just like the listing says.' : 'plus some storage.'} ${pick(r, ['No more parking on the street.', 'Handy when it rains, right?'])}`;
+        return `The garage. ${cars > 1 ? `Room for ${cars} cars` : 'Room for one car'}, ${featureFor(f, /garage|parking/i) ? 'as the listing states.' : 'with a little storage.'} ${pick(r, ['Most welcome in the rainy season.', 'No more parking on the street.'])}`;
       }
       case 'lanai':
-        return `Out here's the lanai. ${layout.privatePool ? "And that's the pool." : layout.garden ? `${featureFor(f, /garden|landscap/i) ? cap(soft(featureFor(f, /garden|landscap/i)!)) : 'The garden'} is right there.` : ''} ${pick(r, ['Morning coffee spot, for sure.', 'This is where weekends happen.'])}`;
+        return `This is the lanai. ${layout.privatePool ? 'And the pool beside it.' : layout.garden ? `${featureFor(f, /garden|landscap/i) ? `The ${soft(featureFor(f, /garden|landscap/i)!)}` : 'The garden'} is just beyond.` : ''} ${pick(r, ['An ideal spot for morning coffee.', 'Weekends would be spent out here, I suspect.'])}`;
       case 'balcony':
-        return `Step out to the balcony. ${layout.outlook === 'city' ? `That's ${place} out there.` : 'Nice breeze out here.'} ${featureFor(f, /near|walking/i) ? `${cap(soft(featureFor(f, /near|walking/i)!))}, by the way.` : ''}`;
+        return `The balcony. ${layout.outlook === 'city' ? `That is ${place} before you.` : 'A pleasant breeze out here.'}`;
       case 'bedroom': {
         const master = /1$/.test(room.label) || room.label === 'Bedroom';
         return master
-          ? `${s.floor > 0 ? 'Upstairs now. ' : ''}${pick(r, ['This is the main bedroom,', 'Here’s the master bedroom,', 'Main bedroom,'])} ${size}. ${pick(r, ['Quiet side of the house.', 'Fits a king bed and still feels roomy.', 'Morning light comes in from this side.'])}${(l.bedrooms || 0) > 1 ? ` There are ${l.bedrooms! - 1} more bedroom${l.bedrooms! > 2 ? 's' : ''} down the hall.` : ''}`
-          : `${room.label}, ${size}. ${pick(r, ['Good for a kid or a guest room.', 'Works as a home office too.', 'Plenty of closet space.'])}`;
+          ? `${s.floor > 0 ? 'Upstairs now. ' : ''}${pick(r, ['This is the main bedroom,', 'The principal bedroom,'])} ${size}. ${pick(r, ['It sits on the quieter side of the house.', 'A king bed fits with room to spare.'])}${(l.bedrooms || 0) > 1 ? ` There ${l.bedrooms! > 2 ? 'are' : 'is'} ${l.bedrooms! - 1} more bedroom${l.bedrooms! > 2 ? 's' : ''} along the hall.` : ''}`
+          : `${room.label}, ${size}. ${pick(r, ['Well suited to a guest or a child.', 'It could serve as a home office just as well.', 'A calm, simple room.'])}`;
       }
       case 'bath':
         return room.label === 'Powder room'
-          ? `Quick one, the powder room. Guests won't need to go upstairs.`
-          : `${room.label.startsWith('Restroom') ? 'Restrooms are here' : 'And the bathroom'}, ${size}. ${l.bathrooms && l.bathrooms > 1 ? `There are ${l.bathrooms} in total.` : ''} ${pick(r, ['Walk-in shower, glass panel.', 'Double sink, so no fighting in the morning.', 'Simple and bright.'])}`;
+          ? 'The powder room, so guests needn\'t go upstairs.'
+          : `${room.label.startsWith('Restroom') ? 'The restrooms' : 'The bathroom'}, ${size}. ${l.bathrooms && l.bathrooms > 1 ? `There are ${l.bathrooms} in total.` : ''} ${room.label.startsWith('Restroom') ? 'Kept simple and easy to clean.' : pick(r, ['A walk-in shower behind a glass panel.', 'Bright and simple.'])}`;
       case 'showroom': {
         const foot = featureFor(f, /foot traffic|frontage|visib|ground floor/i);
-        return `This is the main floor, ${size}. ${foot ? `${cap(soft(foot))}, so the glass frontage really works for you.` : 'Big open floor, set it up however you like.'} ${featureFor(f, /air|\bAC\b/) ? `${cap(soft(featureFor(f, /air|\bAC\b/)!))} too.` : ''}`;
+        return `The main floor, ${size}. ${foot ? `${cap(soft(foot))}, so the glass frontage works hard for you.` : 'A generous open floor to arrange as you wish.'} ${featureFor(f, /air|\bAC\b/) ? `${cap(soft(featureFor(f, /air|\bAC\b/)!))} as well.` : ''}`;
       }
       case 'pantry':
-        return `Small pantry in the back. Staff can take a break without walking through the front.`;
+        return 'A small pantry at the back, so staff can take a break away from the front.';
       case 'office':
         return room.floor > 0
-          ? `This is the family room upstairs, ${size}. ${pick(r, ['Movie nights.', 'Kids can play here while you work.'])}`
-          : `Back office, ${size}. ${featureFor(f, /fiber|internet/i) ? `${cap(soft(featureFor(f, /fiber|internet/i)!))}, so video calls are fine.` : 'Enough for two desks.'}`;
+          ? `The family room upstairs, ${size}, set up here as a study. ${pick(r, ['Quiet enough for proper work.', 'A good room for reading.'])}`
+          : `The back office, ${size}. ${featureFor(f, /fiber|internet/i) ? `${cap(soft(featureFor(f, /fiber|internet/i)!))}, so video calls are no trouble.` : 'Enough for two desks.'}`;
       default:
         return `${room.label}, ${size}.`;
     }

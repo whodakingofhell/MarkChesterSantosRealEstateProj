@@ -3,235 +3,306 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { buildLayout, type ListingInput } from '@/lib/tour/layout';
 import { buildNarration, type NarrationInput } from '@/lib/tour/narration';
-import { Guide, type GuideMood } from './Guide';
-import { speak, stopSpeaking, voiceSupported } from './voice';
+import { VoiceRing } from './VoiceRing';
+import { FloorMap } from './FloorMap';
+import { VoicePlayer } from './voice';
 import type { TourScene } from './TourScene';
+import type { PanoViewer } from './PanoViewer';
 
 type Props = NarrationInput & ListingInput;
+
+// Rendered assets live in /public/tour/<listingId>/manifest.json (made by scripts/tour).
+interface ManifestStop { pano?: string; audio?: string; text?: string; heading?: number; pos?: [number, number] }
+interface Manifest { version: number; voice?: string; stops: Record<string, ManifestStop> }
 
 export function InteriorTour(props: Props) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const layout = useMemo(() => buildLayout(props), [props.id]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const lines = useMemo(() => buildNarration(layout, props), [layout]);
-  const stops = layout.stops;
+  const allStops = layout.stops;
+  const base = `/tour/${props.id}/`;
 
   const host = useRef<HTMLDivElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const scene = useRef<TourScene | null>(null);
+  const pano = useRef<PanoViewer | null>(null);
+  const voice = useRef<VoicePlayer | null>(null);
   const abort = useRef<AbortController | null>(null);
   const playing = useRef(false);
 
+  const [manifest, setManifest] = useState<Manifest | null | undefined>(undefined);
   const [open, setOpen] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [current, setCurrent] = useState(stops[0].id);
-  const [voiceOn, setVoiceOn] = useState(true);
+  const [current, setCurrent] = useState(allStops[0].id);
+  const [muted, setMuted] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [mood, setMood] = useState<GuideMood>('wave');
-  const [mouth, setMouth] = useState(false);
-  const [caption, setCaption] = useState(lines[stops[0].id].text);
-  const [bubbleKey, setBubbleKey] = useState(0);
-  const voiceOnRef = useRef(voiceOn);
-  voiceOnRef.current = voiceOn;
+  const [speaking, setSpeaking] = useState(false);
+  const [level, setLevel] = useState(0);
+  const [yaw, setYaw] = useState(0);
+  const mutedRef = useRef(muted);
+
+  // which stops can be shown: with panoramas, the overview is spoken over the first room
+  const hasPano = !!manifest && Object.values(manifest.stops).some((s) => s.pano);
+  const stops = useMemo(() => (hasPano ? allStops.filter((s) => s.id === 'overview' || manifest!.stops[s.id]?.pano) : allStops), [hasPano, allStops, manifest]);
+  const firstView = hasPano ? stops.find((s) => manifest!.stops[s.id]?.pano)!.id : allStops[0].id;
+  const viewOf = useCallback((id: string) => (hasPano && !manifest!.stops[id]?.pano ? firstView : id), [hasPano, manifest, firstView]);
 
   const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // load three.js only when the tour is opened
+  // look for rendered rooms + recorded voice (cheap JSON, fetched when the section mounts)
   useEffect(() => {
-    if (!open || scene.current || !host.current) return;
-    let cancelled = false;
-    setLoading(true);
-    import('./TourScene')
-      .then(({ TourScene }) => {
-        if (cancelled || !host.current) return;
-        const dark = document.documentElement.classList.contains('dark');
-        scene.current = new TourScene(host.current, layout, { reducedMotion: reduced, dark });
-        setLoading(false);
-      })
-      .catch(() => { setFailed(true); setLoading(false); });
-    return () => { cancelled = true; };
-  }, [open, layout, reduced]);
+    let off = false;
+    fetch(`${base}manifest.json`).then((r) => (r.ok ? r.json() : null)).then((m) => { if (!off) setManifest(m); }).catch(() => { if (!off) setManifest(null); });
+    return () => { off = true; };
+  }, [base]);
 
-  // pause rendering offscreen; clean up
+  // load the viewer only when the tour is opened
+  useEffect(() => {
+    if (!open || !host.current || manifest === undefined || pano.current || scene.current) return;
+    let cancelled = false;
+    const el = host.current;
+    (hasPano
+      ? import('./PanoViewer').then(({ PanoViewer }) => {
+          if (cancelled) return;
+          const v = new PanoViewer(el, { reducedMotion: reduced });
+          v.onLook = (y) => setYaw(y);
+          pano.current = v;
+        })
+      : import('./TourScene').then(({ TourScene }) => {
+          if (cancelled) return;
+          const dark = document.documentElement.classList.contains('dark');
+          scene.current = new TourScene(el, layout, { reducedMotion: reduced, dark });
+        })
+    ).then(() => { if (!cancelled) setReady(true); }).catch(() => { if (!cancelled) setFailed(true); });
+    return () => { cancelled = true; };
+  }, [open, manifest, hasPano, layout, reduced]);
+
   useEffect(() => {
     const el = wrap.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => scene.current?.setRunning(e.isIntersecting), { threshold: 0.05 });
+    const io = new IntersectionObserver(([e]) => {
+      scene.current?.setRunning(e.isIntersecting);
+      pano.current?.setRunning(e.isIntersecting);
+      if (!e.isIntersecting) { playing.current = false; setIsPlaying(false); abort.current?.abort(); }
+    }, { threshold: 0.05 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  useEffect(() => () => { abort.current?.abort(); stopSpeaking(); scene.current?.dispose(); scene.current = null; }, []);
+  useEffect(() => () => {
+    abort.current?.abort();
+    voice.current?.dispose();
+    scene.current?.dispose();
+    pano.current?.dispose();
+    scene.current = null; pano.current = null;
+  }, []);
+
+  const wait = (ms: number, signal: AbortSignal) => new Promise<void>((r) => {
+    const t = setTimeout(r, ms);
+    signal.addEventListener('abort', () => { clearTimeout(t); r(); }, { once: true });
+  });
 
   const say = useCallback(async (id: string, signal: AbortSignal) => {
-    const line = lines[id];
-    setCaption(line.text);
-    setBubbleKey((k) => k + 1);
-    setMood('talk');
-    let flap: ReturnType<typeof setInterval> | null = null;
-    if (voiceOnRef.current && voiceSupported()) {
-      let last = 0;
-      flap = setInterval(() => setMouth(performance.now() - last < 260 ? (m) => !m : false), 110);
-      await speak(line.text, () => { last = performance.now(); }, signal, () => !voiceOnRef.current);
-      // muted mid-line: leave the caption up long enough to read
-      if (!voiceOnRef.current && !signal.aborted) await new Promise((r) => setTimeout(r, 2500));
-    } else {
-      // no voice: give people time to read, mouth moves briefly
-      flap = setInterval(() => setMouth((m) => !m), 140);
-      await new Promise<void>((r) => {
-        const t = setTimeout(r, Math.min(9000, 1400 + line.text.length * 38));
-        signal.addEventListener('abort', () => { clearTimeout(t); r(); }, { once: true });
-      });
+    const line = { text: manifest?.stops[id]?.text ?? lines[id].text };
+    const audio = manifest?.stops[id]?.audio;
+    setSpeaking(true);
+    if (audio && !mutedRef.current) {
+      if (!voice.current) { voice.current = new VoicePlayer(); voice.current.onLevel = setLevel; }
+      await voice.current.play(base + audio, signal);
     }
-    if (flap) clearInterval(flap);
-    setMouth(false);
-    if (!signal.aborted) setMood(line.suggest.length ? 'point' : 'idle');
-  }, [lines]);
+    // no recording, or muted: leave time to read the caption
+    if (!signal.aborted && (!audio || mutedRef.current)) await wait(Math.min(9000, 1600 + line.text.length * 42), signal);
+    setSpeaking(false);
+  }, [lines, manifest, base]);
 
-  const go = useCallback(async (id: string, opts: { speak?: boolean } = {}) => {
+  const go = useCallback(async (id: string) => {
     abort.current?.abort();
-    stopSpeaking();
+    voice.current?.stop();
     const ctrl = new AbortController();
     abort.current = ctrl;
-    const stop = stops.find((s) => s.id === id)!;
     setCurrent(id);
-    setMood('think');
-    await scene.current?.goTo(stop);
+    const view = viewOf(id);
+    if (pano.current && manifest) {
+      await pano.current.show({ id: view, src: base + manifest.stops[view].pano!, heading: manifest.stops[view].heading ?? 0 });
+      setYaw(0);
+      // warm up the next room
+      const i = stops.findIndex((s) => s.id === id);
+      const nxt = stops[i + 1] && manifest.stops[viewOf(stops[i + 1].id)];
+      if (nxt?.pano) pano.current.preload(base + nxt.pano);
+      if (nxt?.audio) voice.current?.preload(base + nxt.audio);
+    } else if (scene.current) {
+      await scene.current.goTo(allStops.find((s) => s.id === id)!);
+    }
     if (ctrl.signal.aborted) return ctrl.signal;
-    if (opts.speak !== false) await say(id, ctrl.signal);
+    await say(id, ctrl.signal);
     return ctrl.signal;
-  }, [stops, say]);
+  }, [viewOf, manifest, base, stops, allStops, say]);
 
   const playFrom = useCallback(async (startIndex: number) => {
     playing.current = true;
     setIsPlaying(true);
+    pano.current?.setDrift(true);
     for (let i = startIndex; i < stops.length; i++) {
       const signal = await go(stops[i].id);
       if (signal.aborted || !playing.current) return;
-      await new Promise((r) => setTimeout(r, 600));
+      await new Promise((r) => setTimeout(r, 700));
       if (!playing.current) return;
     }
     playing.current = false;
     setIsPlaying(false);
+    pano.current?.setDrift(false);
   }, [stops, go]);
 
   const pause = () => {
     playing.current = false;
     setIsPlaying(false);
     abort.current?.abort();
-    stopSpeaking();
-    setMouth(false);
-    setMood('idle');
+    voice.current?.stop();
+    pano.current?.setDrift(false);
+    setSpeaking(false);
   };
 
   const start = async () => {
+    // create the audio element inside the click so mobile browsers allow playback
+    if (!voice.current) { voice.current = new VoicePlayer(); voice.current.onLevel = setLevel; }
     setOpen(true);
-    setMood('wave');
-    // wait for the scene, then say hello from the overview
-    const wait = () => new Promise<void>((r) => { const t0 = Date.now(); const t = setInterval(() => { if (scene.current || Date.now() - t0 > 15000) { clearInterval(t); r(); } }, 80); });
-    await wait();
-    if (scene.current) playFrom(0);
   };
+  // begin once the viewer is ready
+  const started = useRef(false);
+  useEffect(() => {
+    if (ready && open && !started.current) { started.current = true; playFrom(0); }
+  }, [ready, open, playFrom]);
 
   const pick = (id: string) => {
     playing.current = false;
     setIsPlaying(false);
+    pano.current?.setDrift(false);
     go(id);
   };
 
+  const toggleMute = () => {
+    const next = !muted;
+    mutedRef.current = next;
+    setMuted(next);
+    voice.current?.setMuted(next);
+  };
+
   const idx = stops.findIndex((s) => s.id === current);
-  const line = lines[current];
-  const label = (id: string) => stops.find((s) => s.id === id)?.label ?? '';
+  const line = { ...lines[current], text: manifest?.stops[current]?.text ?? lines[current].text };
+  const label = (id: string) => allStops.find((s) => s.id === id)?.label ?? '';
+  const view = viewOf(current);
+  const ms = manifest?.stops[view];
+  const curStop = allStops.find((s) => s.id === view)!;
+  const nextIds = line.suggest.filter((id) => stops.some((s) => s.id === id));
+  const hasVoice = !!manifest && Object.values(manifest.stops).some((s) => s.audio);
+  const plot = layout.mode === 'plot';
 
   return (
     <div ref={wrap} className="min-w-0 max-w-full">
-      <div className="relative overflow-hidden border border-secondary-200 bg-secondary-100 dark:border-secondary-750 dark:bg-secondary-850">
-        <div ref={host} className="relative aspect-[3/4] w-full overflow-hidden sm:aspect-[16/10]" />
+      <div className="relative overflow-hidden border border-secondary-200 bg-[#1a1a18] dark:border-secondary-750">
+        <div ref={host} className="relative aspect-[3/4] w-full overflow-hidden sm:aspect-[16/9]" />
 
         {!open && (
-          <div className="absolute inset-0 grid place-items-center bg-gradient-to-b from-transparent to-black/5 p-6 text-center">
+          <div className="absolute inset-0 grid place-items-center bg-[#1a1a18] p-6 text-center text-white">
             <div className="max-w-md">
-              <Guide mood="wave" mouthOpen={false} className="mx-auto h-36 w-auto" />
-              <p className="mt-3 font-serif text-2xl text-ink dark:text-white">
-                {layout.mode === 'plot' ? 'Walk the lot with Mika' : 'Tour the inside with Mika'}
+              <VoiceRing level={0} speaking={false} className="mx-auto h-24 w-24" />
+              <p className="mt-4 font-serif text-2xl">{plot ? 'Walk the lot' : 'Step inside'}</p>
+              <p className="mt-2 text-sm text-white/70">
+                {plot
+                  ? `A guided walk around this ${props.lotArea ? `${props.lotArea.toLocaleString()} sqm ` : ''}lot, ${stops.length - 1} stops.`
+                  : `A guided walk through ${stops.length - 1} rooms, laid out from this listing's own details.`}
               </p>
-              <p className="mt-2 text-sm text-secondary-600 dark:text-secondary-400">
-                {layout.mode === 'plot'
-                  ? `A 3D walk around this ${props.lotArea ? `${props.lotArea.toLocaleString()} sqm ` : ''}lot, with a spoken guide.`
-                  : `A 3D walk through ${stops.length - 1} stops, laid out from this listing's own details, with a spoken guide.`}
-              </p>
-              <button type="button" onClick={start} className="btn-primary mt-5">Start the tour</button>
-              <p className="mt-3 text-xs text-secondary-500">Turn your sound on. You can switch the voice off any time.</p>
+              <button type="button" onClick={start} disabled={manifest === undefined} className="btn-primary mt-5">Start the tour</button>
+              <p className="mt-3 text-xs text-white/50">{hasVoice ? 'Narrated. Turn your sound on, or mute it any time.' : 'Captions only for this listing.'}</p>
             </div>
           </div>
         )}
 
-        {open && loading && (
-          <div className="absolute inset-0 grid place-items-center text-sm text-secondary-600">Setting up the rooms…</div>
+        {open && !ready && !failed && (
+          <div className="absolute inset-0 grid place-items-center text-sm text-white/70">Preparing the rooms…</div>
         )}
         {failed && (
-          <div className="absolute inset-0 grid place-items-center p-6 text-center text-sm text-secondary-600">
-            This device can&apos;t show the 3D tour. Try a newer browser.
+          <div className="absolute inset-0 grid place-items-center p-6 text-center text-sm text-white/70">
+            This device can&apos;t show the tour. Try a newer browser.
           </div>
         )}
 
-        {open && !failed && (
+        {open && ready && !failed && (
           <>
-            {/* guide + speech bubble */}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end gap-2 p-3 sm:p-4">
-              <Guide mood={mood} mouthOpen={mouth} className="h-24 w-auto shrink-0 drop-shadow sm:h-32" />
-              <div key={bubbleKey} className="tour-bubble-enter pointer-events-auto relative mb-5 max-w-md rounded-2xl bg-white/95 p-3 text-[13px] leading-relaxed sm:text-sm text-ink shadow-sm ring-1 ring-black/5 backdrop-blur sm:p-4 dark:bg-secondary-900/95 dark:text-secondary-100 dark:ring-white/10">
-                <span className="absolute -left-1.5 bottom-4 h-3 w-3 rotate-45 bg-white/95 dark:bg-secondary-900/95" aria-hidden="true" />
-                <p aria-live="polite">{caption}</p>
-                {!isPlaying && line.suggest.length > 0 && mood !== 'talk' && mood !== 'think' && (
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {line.suggest.map((id, i) => (
-                      <button key={id} type="button" onClick={() => pick(id)}
-                        className={`rounded-full px-3 py-1.5 text-xs font-medium ${i === 0 ? 'bg-ink text-ivory dark:bg-primary-300 dark:text-ink' : 'border border-secondary-300 text-secondary-700 hover:border-ink dark:border-secondary-600 dark:text-secondary-200'}`}>
-                        {i === 0 ? `Next: ${label(id)}` : label(id)}
-                      </button>
-                    ))}
-                    {idx > 0 && (
-                      <button type="button" onClick={() => playFrom(idx + 1 < stops.length ? idx + 1 : 0)} className="rounded-full px-3 py-1.5 text-xs text-secondary-600 underline underline-offset-2 dark:text-secondary-300">
-                        Keep the tour going
-                      </button>
-                    )}
-                  </div>
-                )}
+            {/* floor plan */}
+            {(ms?.pos || !hasPano) && (
+              <div className="pointer-events-auto absolute left-3 top-3 hidden h-28 w-36 rounded-md bg-black/55 p-1.5 ring-1 ring-white/10 backdrop-blur-sm sm:block">
+                <FloorMap
+                  layout={layout}
+                  floor={curStop.floor}
+                  current={view}
+                  pos={ms?.pos}
+                  heading={ms?.heading !== undefined ? ms.heading - yaw : undefined}
+                  onPick={pick}
+                />
               </div>
-            </div>
+            )}
 
             {/* top controls */}
             <div className="absolute right-3 top-3 flex gap-2">
-              <button type="button" onClick={() => (isPlaying ? pause() : playFrom(idx >= stops.length - 1 ? 0 : idx))}
-                className="rounded-full bg-white/90 px-3 py-1.5 text-xs font-medium text-ink shadow-sm ring-1 ring-black/5 dark:bg-secondary-900/90 dark:text-white">
-                {isPlaying ? 'Pause tour' : 'Play tour'}
+              <button type="button" onClick={() => (isPlaying ? pause() : playFrom(idx >= stops.length - 1 ? 0 : idx + (speaking ? 0 : 1)))}
+                className="rounded-full bg-black/60 px-3 py-1.5 text-xs font-medium text-white ring-1 ring-white/15 backdrop-blur-sm">
+                {isPlaying ? 'Pause' : 'Play tour'}
               </button>
-              {voiceSupported() && (
-                <button type="button" aria-pressed={voiceOn} onClick={() => { const next = !voiceOn; voiceOnRef.current = next; setVoiceOn(next); if (!next) { stopSpeaking(); setMouth(false); } }}
-                  className="rounded-full bg-white/90 px-3 py-1.5 text-xs font-medium text-ink shadow-sm ring-1 ring-black/5 dark:bg-secondary-900/90 dark:text-white">
-                  {voiceOn ? 'Voice on' : 'Voice off'}
+              {hasVoice && (
+                <button type="button" aria-pressed={muted} onClick={toggleMute}
+                  className="rounded-full bg-black/60 px-3 py-1.5 text-xs font-medium text-white ring-1 ring-white/15 backdrop-blur-sm">
+                  {muted ? 'Sound off' : 'Sound on'}
                 </button>
               )}
+            </div>
+
+            {/* guide: voice ring + caption + next steps */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/40 to-transparent p-3 pt-10 sm:p-4 sm:pt-12">
+              <div className="flex items-end gap-3">
+                <VoiceRing level={level} speaking={speaking} className="h-12 w-12 shrink-0 sm:h-14 sm:w-14" />
+                <div className="pointer-events-auto min-w-0 max-w-xl text-white">
+                  <p className="text-[11px] uppercase tracking-[0.18em] text-[#e8d3a4]">{label(current)}</p>
+                  <p aria-live="polite" className="mt-1 text-[13px] leading-relaxed sm:text-sm">{line.text}</p>
+                  {!isPlaying && !speaking && nextIds.length > 0 && (
+                    <div className="mt-2.5 flex flex-wrap gap-2">
+                      {nextIds.map((id, i) => (
+                        <button key={id} type="button" onClick={() => pick(id)}
+                          className={`rounded-full px-3 py-1.5 text-xs font-medium ${i === 0 ? 'bg-[#e8d3a4] text-ink' : 'border border-white/40 text-white hover:border-white'}`}>
+                          {i === 0 ? `Next: ${label(id)}` : label(id)}
+                        </button>
+                      ))}
+                      {idx > 0 && idx + 1 < stops.length && (
+                        <button type="button" onClick={() => playFrom(idx + 1)} className="rounded-full px-3 py-1.5 text-xs text-white/80 underline underline-offset-2">
+                          Continue the tour
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
           </>
         )}
       </div>
 
-      {/* room picker */}
       {open && !failed && (
         <nav aria-label="Tour stops" className="mt-3 flex gap-2 overflow-x-auto pb-1">
           {stops.map((s, i) => (
             <button key={s.id} type="button" onClick={() => pick(s.id)} aria-current={s.id === current ? 'step' : undefined}
               className={`shrink-0 whitespace-nowrap border px-3 py-2 text-sm transition-colors ${s.id === current ? 'border-ink bg-ink text-ivory dark:border-primary-300 dark:bg-primary-300 dark:text-ink' : 'border-secondary-300 text-secondary-700 hover:border-ink dark:border-secondary-700 dark:text-secondary-300'}`}>
               <span className="mr-1.5 text-xs opacity-60">{String(i + 1).padStart(2, '0')}</span>
-              {s.label}{layout.floorsCount > 1 && s.id !== 'overview' ? <span className="ml-1 text-xs opacity-60">{s.floor ? '2F' : '1F'}</span> : null}
+              {s.id === 'overview' ? 'Welcome' : s.label}{layout.floorsCount > 1 && s.id !== 'overview' ? <span className="ml-1 text-xs opacity-60">{s.floor ? '2F' : '1F'}</span> : null}
             </button>
           ))}
         </nav>
       )}
       <p className="mt-2 text-xs text-secondary-500">
-        Illustrative 3D {layout.mode === 'plot' ? 'view of the lot' : 'layout'}, built from this listing&apos;s details. Not the actual {layout.mode === 'plot' ? 'survey' : 'interior'}. Drag to look around.
+        {hasPano
+          ? `Illustrative 3D render${plot ? ' of the lot' : 's'}, built from this listing's details. Not photographs of the actual ${plot ? 'property' : 'interior'}. Drag to look around.`
+          : `Illustrative 3D ${plot ? 'view of the lot' : 'layout'}, built from this listing's details. Not the actual ${plot ? 'survey' : 'interior'}. Drag to look around.`}
+        {hasVoice ? ' Narration is a computer-generated voice.' : ''}
       </p>
     </div>
   );
