@@ -23,12 +23,12 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-          <div style={{ width: 56, height: 56, border: '2px solid #866737', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 30, color: '#866737' }}>S</div>
+          <div style={{ width: 56, height: 56, border: '2px solid #926B26', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 30, color: '#926B26' }}>S</div>
           <div style={{ fontSize: 30, letterSpacing: 1 }}>Skyland Homes</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           <div style={{ fontSize: 76, lineHeight: 1.05, maxWidth: 940 }}>Property listings and appraisal for the Philippines</div>
-          <div style={{ fontSize: 30, color: '#5C564F', fontFamily: 'sans-serif' }}>Portfolio demo by Mark Chester Santos. Listings are examples.</div>
+          <div style={{ fontSize: 30, color: '#5E5A52', fontFamily: 'sans-serif' }}>Portfolio demo by Mark Chester Santos. Listings are examples.</div>
         </div>
         <div style={{ height: 2, width: '100%', background: '#E6E1D8' }} />
       </div>

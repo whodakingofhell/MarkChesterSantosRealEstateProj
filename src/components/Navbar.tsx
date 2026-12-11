@@ -133,7 +133,7 @@ export function Navbar() {
   );
 
   return (
-    <header className="relative z-50 bg-white dark:bg-secondary-900">
+    <header className="relative z-50 bg-ivory dark:bg-secondary-900">
       <div className="bg-ink text-ivory dark:bg-secondary-950">
         <p className="wrap py-2 text-center text-xs tracking-wide">
           Portfolio demo by Mark Chester Santos. Listings are examples.{' '}

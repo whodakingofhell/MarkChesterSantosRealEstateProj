@@ -74,11 +74,11 @@ export async function POST(request: NextRequest) {
         <style>
           body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
           .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-          .header { background: #0ea5e9; color: white; padding: 20px; text-align: center; }
+          .header { background: #304A40; color: white; padding: 20px; text-align: center; }
           .content { padding: 20px; }
-          .btn { display: inline-block; background: #0ea5e9; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; }
-          .note { background: #f0f9ff; border-left: 4px solid #0ea5e9; padding: 12px; margin: 16px 0; font-size: 14px; color: #475569; }
-          .footer { text-align: center; padding: 20px; color: #64748b; font-size: 12px; }
+          .btn { display: inline-block; background: #304A40; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; }
+          .note { background: #E6F1EB; border-left: 4px solid #304A40; padding: 12px; margin: 16px 0; font-size: 14px; color: #47433B; }
+          .footer { text-align: center; padding: 20px; color: #5E5A52; font-size: 12px; }
         </style>
       </head>
       <body>

@@ -28,7 +28,7 @@ export function FloorMap({ layout, floor, current, pos, heading, onPick }: {
         <>
           <rect x={-pad} y={D + 2} width={W + 2 * pad} height={4} fill="#7fb3c4" opacity="0.5" />
           <rect x={-pad} y={-7.5} width={W + 2 * pad} height={3} fill="#9a9a96" opacity="0.5" />
-          <rect x={0} y={0} width={W} height={D} fill="none" stroke="#c9a96e" strokeWidth={0.35} strokeDasharray="1 0.8" />
+          <rect x={0} y={0} width={W} height={D} fill="none" stroke="#CFA054" strokeWidth={0.35} strokeDasharray="1 0.8" />
         </>
       ) : rooms.map((rm) => {
         const s = stopFor(rm.id);
@@ -48,7 +48,7 @@ export function FloorMap({ layout, floor, current, pos, heading, onPick }: {
             d={`M0 0 L${Math.sin(heading - cone) * r} ${Math.cos(heading - cone) * r} A${r} ${r} 0 0 0 ${Math.sin(heading + cone) * r} ${Math.cos(heading + cone) * r} Z`}
             fill="rgba(201,169,110,0.45)"
           />
-          <circle r={Math.max(W, D) * 0.022} fill="#f6e7c4" stroke="#141413" strokeWidth={Math.max(W, D) * 0.006} />
+          <circle r={Math.max(W, D) * 0.022} fill="#EBDAC1" stroke="#141413" strokeWidth={Math.max(W, D) * 0.006} />
         </g>
       )}
     </svg>

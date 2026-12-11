@@ -82,8 +82,8 @@ function formatArea(area: number): string {
 }
 
 function getPlaceholderImage(type: string): string {
-  const label = type.replace(/_/g, ' ');
-  return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450"><rect fill="#F3F0EA" width="600" height="450"/><path d="M240 250 L300 200 L360 250 V300 H240 Z" fill="none" stroke="#A39B90" stroke-width="2"/><text fill="#5C564F" font-family="Georgia, serif" font-size="22" x="300" y="345" text-anchor="middle">${label}</text><text fill="#776F66" font-family="system-ui" font-size="12" letter-spacing="2" x="300" y="370" text-anchor="middle">PHOTOS COMING SOON</text></svg>`)}`;
+  const label = type.replace(/_/g, ' ').replace(/[<>&"']/g, '');
+  return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450"><rect fill="#F3F0EA" width="600" height="450"/><path d="M240 250 L300 200 L360 250 V300 H240 Z" fill="none" stroke="#A39B90" stroke-width="2"/><text fill="#5E5A52" font-family="Georgia, serif" font-size="22" x="300" y="345" text-anchor="middle">${label}</text><text fill="#776F66" font-family="system-ui" font-size="12" letter-spacing="2" x="300" y="370" text-anchor="middle">PHOTOS COMING SOON</text></svg>`)}`;
 }
 
 export default function PropertiesPage() {

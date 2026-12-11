@@ -11,6 +11,7 @@ import { MotionObserver } from '@/components/MotionObserver';
 import { StairWipe } from '@/components/studio/StairWipe';
 import { stairBootScript } from '@/components/studio/boot';
 import { Shortcuts } from '@/components/studio/Shortcuts';
+import { TiltSpotlight } from '@/components/studio/TiltSpotlight';
 
 const serif = Playfair_Display({
   subsets: ['latin'],
@@ -105,6 +106,7 @@ export default function RootLayout({
           <MotionObserver />
           <Chatbot />
           <Shortcuts />
+          <TiltSpotlight />
           <StairWipe />
         </Providers>
         <Analytics />
