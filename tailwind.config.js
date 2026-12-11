@@ -7,6 +7,8 @@ module.exports = {
   content: ['./src/**/*.{js,ts,jsx,tsx,mdx}'],
   theme: {
     extend: {
+      // Focus ring = colorway --color-focus-ring (replaces Tailwind's stock blue).
+      ringColor: { DEFAULT: '#4D7F6A' },
       colors: {
         // Evergreen colorway: deep evergreen (`primary`) on ivory, warm neutral
         // scale (`secondary`). Brass spark lives in globals.css for rules and icons only.
