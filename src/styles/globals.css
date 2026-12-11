@@ -248,3 +248,31 @@ html.js [data-reveal].is-in { opacity: 1; transform: none; }
   .stair { display: none; }
   .cw, .cw-in, .strip > li { animation: none; }
 }
+
+/* 3D scene behind the intro (src/components/studio/SceneBackdrop.tsx) */
+.scene-bg { --scene-base: #F4EFE4; --scene-veil: #FBF8F1; --scene-line: #CFC8BA; --scene-hover: #F4EFE4; }
+.dark .scene-bg { --scene-base: #0A1122; --scene-veil: #0A1122; --scene-line: #343F5C; --scene-hover: #1C2741; }
+/* The intro's own fill would hide the scene, so it steps aside while the loop plays. */
+.scene-bg[data-live] .scene-bg-lead > section { background: transparent; }
+.scene-bg { position: relative; isolation: isolate; }
+.scene-bg-layer { position: absolute; inset: 0; z-index: 0; }
+.scene-bg-sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--scene-base); }
+.scene-bg-media { position: absolute; inset: -24px; will-change: transform; }
+.scene-bg-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+/* Scrim keeps the hero text above 4.5:1 and clears once the hero scrolls away. */
+.scene-bg-scrim { position: absolute; inset: 0; background:
+  linear-gradient(90deg, color-mix(in srgb, var(--scene-veil) 94%, transparent) 0%, color-mix(in srgb, var(--scene-veil) 86%, transparent) 52%, color-mix(in srgb, var(--scene-veil) 62%, transparent) 100%),
+  linear-gradient(to top, var(--scene-veil) 0%, transparent 16%); }
+.scene-bg-lead { position: relative; z-index: 1; }
+.scene-bg-reveal { position: relative; z-index: 1; }
+.scene-bg-pin { display: grid; gap: 1rem; padding: 1.5rem max(1.25rem, calc((100vw - 80rem) / 2)) 2.5rem; max-width: none; margin-inline: auto; }
+.scene-bg-still { display: block; width: 100%; height: auto; border-radius: 6px; }
+.scene-bg-cap { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+.scene-bg-open { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 999px; border: 1px solid var(--scene-line); font-size: .875rem; transition: background-color .2s ease; }
+.scene-bg-open:hover { background: var(--scene-hover); }
+.scene-bg[data-live] .scene-bg-reveal { height: 150svh; }
+.scene-bg[data-live] .scene-bg-pin { position: sticky; top: 0; height: 100svh; max-width: none; align-content: end; padding-bottom: clamp(1.5rem, 4vw, 3rem); color: #FBF8F1; }
+.scene-bg[data-live] .scene-bg-pin::before { content: ""; position: absolute; inset: auto 0 0 0; height: 46%; background: linear-gradient(to top, rgb(10 17 34 / .84), transparent); z-index: -1; }
+.scene-bg[data-live] .scene-bg-open { margin-left: auto; border-color: transparent; background: rgb(251 248 241 / .14); }
+.scene-bg[data-live] .scene-bg-open:hover { background: rgb(251 248 241 / .26); }
+.scene-bg[data-live] .scene-bg-open:focus-visible { outline-color: #FBF8F1; }

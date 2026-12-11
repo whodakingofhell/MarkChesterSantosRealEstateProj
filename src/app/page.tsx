@@ -10,6 +10,7 @@ import { ChipWords } from '@/components/studio/ChipWords';
 import { HouseStage } from '@/components/studio/HouseStage';
 import { TypeStrip } from '@/components/studio/TypeStrip';
 import { AreaPile } from '@/components/studio/AreaPile';
+import { SceneBackdrop } from '@/components/studio/SceneBackdrop';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
@@ -48,36 +49,43 @@ export default function Home() {
       </section>
 
       {/* Intro + search + 3D model */}
-      <section className="bg-secondary-50 dark:bg-secondary-950">
-        <div className="wrap grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-          <div>
-            <ChipWords
-              className="max-w-3xl font-serif text-5xl leading-[1.05] text-ink sm:text-6xl lg:text-7xl dark:text-white"
-              words={[{ w: 'Find' }, { w: 'the' }, { w: 'home' }, { w: "you'll" }, { w: 'want' }, { w: 'to' }, { w: 'stay', tone: 'gold' }, { w: 'in' }]}
-            />
-            <p className="mt-6 max-w-[60ch] text-base leading-relaxed text-secondary-600 sm:text-lg dark:text-secondary-300">
-              Houses, condos, lots and beachfront across the Philippines, with filters that get you to a shortlist fast. This is a portfolio demo, so the listings are examples.
-            </p>
+      <SceneBackdrop
+        base="/3d/bground" themes="class" href="/watch/gallery-scene"
+        title="The Skyland gallery, in 3D"
+        note="The scene behind this page. 3D loop made in Blender for this site."
+        alt="3D render of a gold key turning on a stepped marble and navy plinth, in front of an arched navy colonnade."
+      >
+        <section className="bg-secondary-50 dark:bg-secondary-950">
+          <div className="wrap grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+            <div>
+              <ChipWords
+                className="max-w-3xl font-serif text-5xl leading-[1.05] text-ink sm:text-6xl lg:text-7xl dark:text-white"
+                words={[{ w: 'Find' }, { w: 'the' }, { w: 'home' }, { w: "you'll" }, { w: 'want' }, { w: 'to' }, { w: 'stay', tone: 'gold' }, { w: 'in' }]}
+              />
+              <p className="mt-6 max-w-[60ch] text-base leading-relaxed text-secondary-600 sm:text-lg dark:text-secondary-300">
+                Houses, condos, lots and beachfront across the Philippines, with filters that get you to a shortlist fast. This is a portfolio demo, so the listings are examples.
+              </p>
 
-            <form action="/properties" method="get" role="search" className="mt-10 grid max-w-3xl grid-cols-1 border border-secondary-300 bg-white text-left sm:grid-cols-[minmax(0,1fr)_minmax(0,11rem)_auto] dark:border-secondary-700 dark:bg-secondary-900">
-              <label className="block border-b border-secondary-200 px-5 py-3 sm:border-b-0 sm:border-r dark:border-secondary-700">
-                <span className="block text-xs text-secondary-500">Where</span>
-                <input name="query" type="search" placeholder="City, province or property name" className="w-full bg-transparent py-1 text-base text-ink placeholder-secondary-400 focus:outline-none dark:text-white" />
-              </label>
-              <label className="block border-b border-secondary-200 px-5 py-3 sm:border-b-0 dark:border-secondary-700">
-                <span className="block text-xs text-secondary-500">Type</span>
-                <select name="type" defaultValue="" className="w-full bg-transparent py-1 text-base text-ink focus:outline-none dark:text-white dark:[&>option]:bg-secondary-900">
-                  {SEARCH_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
-                </select>
-              </label>
-              <button type="submit" className="btn-prompt min-h-[56px] sm:px-6"><span className="pr" aria-hidden="true">&gt;/</span> Search</button>
-            </form>
+              <form action="/properties" method="get" role="search" className="mt-10 grid max-w-3xl grid-cols-1 border border-secondary-300 bg-white text-left sm:grid-cols-[minmax(0,1fr)_minmax(0,11rem)_auto] dark:border-secondary-700 dark:bg-secondary-900">
+                <label className="block border-b border-secondary-200 px-5 py-3 sm:border-b-0 sm:border-r dark:border-secondary-700">
+                  <span className="block text-xs text-secondary-500">Where</span>
+                  <input name="query" type="search" placeholder="City, province or property name" className="w-full bg-transparent py-1 text-base text-ink placeholder-secondary-400 focus:outline-none dark:text-white" />
+                </label>
+                <label className="block border-b border-secondary-200 px-5 py-3 sm:border-b-0 dark:border-secondary-700">
+                  <span className="block text-xs text-secondary-500">Type</span>
+                  <select name="type" defaultValue="" className="w-full bg-transparent py-1 text-base text-ink focus:outline-none dark:text-white dark:[&>option]:bg-secondary-900">
+                    {SEARCH_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
+                  </select>
+                </label>
+                <button type="submit" className="btn-prompt min-h-[56px] sm:px-6"><span className="pr" aria-hidden="true">&gt;/</span> Search</button>
+              </form>
 
-            <div className="mt-8"><HomeActions /></div>
+              <div className="mt-8"><HomeActions /></div>
+            </div>
+            <HouseStage className="w-full" />
           </div>
-          <HouseStage className="w-full" />
-        </div>
-      </section>
+        </section>
+      </SceneBackdrop>
 
       <TypeStrip />
 
