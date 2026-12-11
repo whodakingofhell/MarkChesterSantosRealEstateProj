@@ -195,10 +195,10 @@ html.js [data-reveal].is-in { opacity: 1; transform: none; }
 .keys-hint { display: inline-flex; align-items: center; gap: .4rem; min-height: 40px; padding: 0 .5rem; font-size: .75rem; color: #5E5A52; }
 .keys-hint:hover { color: #1B1914; }
 .dark .keys-hint:hover { color: #fff; }
-.keys-panel { margin: auto; width: min(92vw, 24rem); background: #F9F7EF; color: #1B1914; box-shadow: 0 30px 80px -30px rgb(20 33 61 / .5); }
+.keys-panel { margin: auto; width: min(92vw, 24rem); background: #F9F7EF; color: #1B1914; box-shadow: 0 30px 80px -30px rgb(27 25 20 / .5); }
 .dark .keys-panel { background: #120F09; color: #F0EEE7; }
 .keys-panel[open] { animation: cw-drop 220ms ease; }
-.keys-panel::backdrop { background: rgb(20 33 61 / .5); }
+.keys-panel::backdrop { background: rgb(27 25 20 / .5); }
 
 .stair { position: fixed; inset: 0; z-index: 90; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); pointer-events: none; }
 .stair > span { background: #120F09; transform-origin: 50% 0; animation: stair-up 560ms cubic-bezier(.7,0,.2,1) both; animation-delay: calc(var(--i) * 45ms); }
@@ -272,7 +272,7 @@ html.js [data-reveal].is-in { opacity: 1; transform: none; }
 .scene-bg-open:hover { background: var(--scene-hover); }
 .scene-bg[data-live] .scene-bg-reveal { height: 150svh; }
 .scene-bg[data-live] .scene-bg-pin { position: sticky; top: 0; height: 100svh; max-width: none; align-content: end; padding-bottom: clamp(1.5rem, 4vw, 3rem); color: #F9F7EF; }
-.scene-bg[data-live] .scene-bg-pin::before { content: ""; position: absolute; inset: auto 0 0 0; height: 46%; background: linear-gradient(to top, rgb(10 17 34 / .84), transparent); z-index: -1; }
+.scene-bg[data-live] .scene-bg-pin::before { content: ""; position: absolute; inset: auto 0 0 0; height: 46%; background: linear-gradient(to top, rgb(12 10 6 / .84), transparent); z-index: -1; }
 .scene-bg[data-live] .scene-bg-open { margin-left: auto; border-color: transparent; background: rgb(251 248 241 / .14); }
 .scene-bg[data-live] .scene-bg-open:hover { background: rgb(251 248 241 / .26); }
 .scene-bg[data-live] .scene-bg-open:focus-visible { outline-color: #F9F7EF; }

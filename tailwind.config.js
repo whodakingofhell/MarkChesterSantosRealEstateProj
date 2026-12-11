@@ -74,8 +74,8 @@ module.exports = {
         DEFAULT: '0 0 0 1px var(--hairline)',
         md: '0 0 0 1px var(--hairline)',
         lg: '0 0 0 1px var(--hairline-strong)',
-        xl: '0 0 0 1px var(--hairline-strong), 0 12px 32px -16px rgba(20,33,61,.25)',
-        '2xl': '0 0 0 1px var(--hairline-strong), 0 24px 48px -24px rgba(20,33,61,.3)',
+        xl: '0 0 0 1px var(--hairline-strong), 0 12px 32px -16px rgba(27,25,20,.25)',
+        '2xl': '0 0 0 1px var(--hairline-strong), 0 24px 48px -24px rgba(27,25,20,.3)',
       },
       letterSpacing: {
         luxe: '0.18em',
