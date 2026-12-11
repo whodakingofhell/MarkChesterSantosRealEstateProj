@@ -47,7 +47,7 @@ function formatPrice(price: number): string {
 
 function getPlaceholderImage(type: string): string {
   const label = type.replace(/_/g, ' ');
-  return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect fill="#F3F0EA" width="800" height="500"/><path d="M340 270 L400 220 L460 270 V320 H340 Z" fill="none" stroke="#A39B90" stroke-width="2"/><text fill="#5C564F" font-family="Georgia, serif" font-size="28" x="400" y="370" text-anchor="middle">${label}</text><text fill="#776F66" font-family="system-ui" font-size="13" letter-spacing="2" x="400" y="398" text-anchor="middle">PHOTOS COMING SOON</text></svg>`)}`;
+  return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect fill="#F3F0EA" width="800" height="500"/><path d="M340 270 L400 220 L460 270 V320 H340 Z" fill="none" stroke="#A39B90" stroke-width="2"/><text fill="#5E5A52" font-family="Georgia, serif" font-size="28" x="400" y="370" text-anchor="middle">${label}</text><text fill="#776F66" font-family="system-ui" font-size="13" letter-spacing="2" x="400" y="398" text-anchor="middle">PHOTOS COMING SOON</text></svg>`)}`;
 }
 
 export default function PropertyPage() {
