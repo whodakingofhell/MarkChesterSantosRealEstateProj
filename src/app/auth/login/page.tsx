@@ -70,8 +70,14 @@ function LoginForm() {
       const checkRes = await fetch('/api/auth/check-email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim().toLowerCase() }),
+        body: JSON.stringify({ email: email.trim().toLowerCase(), password }),
       });
+      if (checkRes.status === 429) {
+        const limited = await checkRes.json().catch(() => ({}));
+        setError(limited.error || 'Too many sign-in attempts. Please try again in 15 minutes.');
+        setIsLoading(false);
+        return;
+      }
       const checkData = await checkRes.json();
 
       if (checkData.exists && !checkData.isEmailVerified) {
