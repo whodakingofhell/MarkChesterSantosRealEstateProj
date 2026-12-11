@@ -276,3 +276,7 @@ html.js [data-reveal].is-in { opacity: 1; transform: none; }
 .scene-bg[data-live] .scene-bg-open { margin-left: auto; border-color: transparent; background: rgb(251 248 241 / .14); }
 .scene-bg[data-live] .scene-bg-open:hover { background: rgb(251 248 241 / .26); }
 .scene-bg[data-live] .scene-bg-open:focus-visible { outline-color: #F9F7EF; }
+
+/* Colorway contrast: muted text roles use the text-muted token in dark mode */
+.dark .text-secondary-500, .dark .text-secondary-600 { color: #ADA9A0; }
+.dark .keys-hint { color: #ADA9A0; }
