@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Playfair_Display, Manrope } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import '@/styles/globals.css';
 import { Providers } from '@/components/Providers';
 import { Navbar } from '@/components/Navbar';
@@ -110,6 +111,7 @@ export default function RootLayout({
           <StairWipe />
         </Providers>
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
